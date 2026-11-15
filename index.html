@@ -1,950 +1,689 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>臺鐵45天內加班或班次調整資訊</title>
-  <style>
-    /* --- 1. 全域風格與系統原生字體 --- */
-    * { box-sizing: border-box; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>臺鐵45天內加班或班次調整資訊</title>
+    <style>
+        :root {
+            --primary-color: #00695c;
+            --secondary-color: #e0f2f1;
+            --accent-color: #ff6f00;
+            --danger-color: #d32f2f;
+            --success-color: #388e3c;
+            --bg-color: #fafafa;
+            --card-bg: #ffffff;
+            --text-main: #333;
+            --text-muted: #666;
+            --border-radius: 8px;
+            --shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
 
-    body {
-      margin: 0;
-      background: var(--bg-color);
-      color: var(--text-color);
-      font-family: var(--font-sans);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      transition: background 0.3s, color 0.3s;
-      overflow-x: auto;
-    }
+        body {
+            font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
 
-    .time-info, .update-time {
-      font-family: var(--font-mono);
-    }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
 
-    /* --- 2. 顏色變數（深色模式預設） --- */
-    :root {
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      --font-mono: 'Noto Sans Mono', ui-monospace, 'SFMono-Regular', 'Roboto Mono', Consolas, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', monospace;
-      --bg-color: #121212;
-      --card-bg: #1e1e1e;
-      --text-color: #e0e0e0;
-      --text-main: #ffffff;
-      --text-muted: #aaa;
-      --text-hint: #888;
-      --border-color: #333;
-      
-      --accent-color: #ff9800;
-      --accent-hover: #e68a00;
-      
-      --input-bg: #252525;
-      --input-border: #444;
-      
-      --toggle-btn-bg: #ffffff;
-      --toggle-btn-text: #121212;
-    }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--primary-color);
+        }
 
-    /* 淺色模式主題變數 */
-    body.light-mode {
-      --bg-color: #f5f5f7;
-      --card-bg: #ffffff;
-      --text-color: #333333;
-      --text-main: #111111;
-      --text-muted: #555555;
-      --text-hint: #777777;
-      --border-color: #dddddd;
-      
-      --accent-color: #e67e22; 
-      --accent-hover: #d35400;
-      
-      --input-bg: #fdfdfd;
-      --input-border: #cccccc;
-      
-      --toggle-btn-bg: #111111;
-      --toggle-btn-text: #ffffff;
-    }
+        h1 {
+            color: var(--primary-color);
+            margin: 0;
+            font-size: 1.8rem;
+        }
 
-    /* 主容器與頂部元件寬度 */
-    .container { width: 100%; margin: 0 auto; }
-    .top-controls { display: flex; justify-content: flex-end; margin-bottom: -5px; width: 100%; }
+        .meta-info {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
 
-    .theme-toggle-btn {
-      background: var(--toggle-btn-bg); color: var(--toggle-btn-text);
-      border: none; width: 36px; height: 36px; border-radius: 50%;
-      font-size: 0.85rem; cursor: pointer; font-weight: bold;
-      display: flex; align-items: center; justify-content: center;
-      transition: all 0.2s ease; box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-    }
-    .theme-toggle-btn:active { transform: scale(0.9); }
+        /* Controls Section */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
 
-    header {
-      display: flex; justify-content: space-between; align-items: flex-end;
-      border-bottom: 2px solid var(--accent-color); padding-bottom: 12px;
-      margin-bottom: 16px; gap: 20px; width: 100%;
-    }
+        .control-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
 
-    h1 { margin: 0; font-size: 1.4rem; color: var(--accent-color); font-weight: 800; }
-    .update-time { font-size: 0.8rem; color: var(--text-hint); white-space: nowrap; }
+        input[type="text"], select {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
 
-    .filter-bar { display: flex; gap: 16px; margin-bottom: 20px; width: 100%; }
-    .filter-group { display: flex; flex-direction: column; gap: 6px; flex: 1; }
-    .filter-label { font-size: 0.85rem; color: var(--accent-color); font-weight: bold; }
+        button {
+            padding: 8px 16px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.2s;
+        }
 
-    .search-input {
-      width: 100%; background: var(--input-bg); border: 1px solid var(--border-color);
-      color: var(--text-main); padding: 10px 12px; border-radius: 8px;
-      font-size: 0.9rem; outline: none; transition: border-color 0.2s ease, background 0.3s, color 0.3s;
-    }
-    .search-input:focus { border-color: var(--accent-color); }
+        button:hover {
+            background-color: #004d40;
+        }
 
-    .sort-btn-group { display: flex; gap: 8px; width: 100%; }
-    .sort-btn {
-      flex: 1; background: var(--input-bg); border: 1px solid var(--border-color);
-      color: var(--text-muted); padding: 10px 12px; border-radius: 8px;
-      font-size: 0.85rem; font-weight: bold; cursor: pointer;
-      transition: all 0.2s ease; text-align: center; white-space: nowrap;
-    }
-    .sort-btn:hover { border-color: var(--accent-color); color: var(--text-main); }
-    .sort-btn.active {
-      background: var(--accent-color); border-color: var(--accent-color);
-      color: #121212; box-shadow: 0 0 10px rgba(255, 152, 0, 0.4);
-    }
+        /* Heatmap Section */
+        .heatmap-section {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            overflow-x: auto;
+        }
 
-    #train-list { width: 100%; display: flex; flex-direction: column; align-items: stretch; }
+        .heatmap-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+            color: var(--primary-color);
+        }
 
-    .train-card {
-      background: var(--card-bg); border: 1px solid var(--border-color);
-      border-radius: 12px; padding: 18px 20px; margin-bottom: 16px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15); display: flex; gap: 20px;
-      align-items: flex-start; width: fit-content; margin-left: auto; margin-right: auto;
-      transition: background 0.3s, border-color 0.3s;
-    }
-    
-    .train-info-sidebar {
-      width: 255px; min-width: 255px; flex-shrink: 0;
-      display: flex; flex-direction: column; gap: 6px;
-      padding-right: 16px; border-right: 1px dashed var(--border-color);
-    }
-    
-    /* 車次號碼：設定 flex 讓圖示跟文字可以完美對齊 */
-    .train-no { 
-      font-size: 1.8rem; 
-      font-weight: 900; 
-      line-height: 1.1; 
-      display: flex; 
-      align-items: center; 
-    }
+        .legend {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+            align-items: center;
+        }
 
-    .badge-group { display: flex; gap: 6px; flex-wrap: wrap; }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
 
-    /* 車種標籤 */
-    .train-type-badge, .line-type-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 10px 4px 8px; border-radius: 4px;
-      font-size: 0.78rem; font-weight: bold; color: #ffffff; line-height: 1.3;
-    }
+        .legend-box {
+            width: 15px;
+            height: 15px;
+            border-radius: 2px;
+        }
 
-    /* ✨ 車次旁邊的專屬主題色圖示（遮罩魔法） */
-    .train-no-icon {
-      width: 1em;
-      height: 1em;
-      vertical-align: -0.05em;
-      margin-right: 8px; /* 與車次號碼的距離 */
-      flex-shrink: 0;
-      
-      /* 用遮罩的方式，讓圖示直接變成外層設定的主題色 */
-      background-color: currentColor; 
-      -webkit-mask-size: contain; mask-size: contain;
-      -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-      -webkit-mask-position: center; mask-position: center;
-    }
+        table.heatmap-table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 800px; /* Ensure scroll on mobile if needed */
+            font-size: 0.8rem;
+        }
 
-    .line-type-badge { background: #555555; }
-    .train-route { font-size: 1.1rem; font-weight: 700; color: var(--text-main); margin-top: 4px; }
-    
-    .train-dates {
-      font-size: 0.75rem; color: var(--text-muted); background: var(--input-bg);
-      padding: 4px 8px; border-radius: 4px; margin-top: 6px; display: block; word-break: break-all;
-    }
-    .train-dates-title { font-weight: bold; padding-bottom: 4px; border-bottom: 1px solid var(--border-color, rgba(128,128,128,0.4)); margin-bottom: 4px; }
-    .train-dates-row + .train-dates-row { margin-top: 2px; }
+        table.heatmap-table th, table.heatmap-table td {
+            border: 1px solid #eee;
+            text-align: center;
+            padding: 4px;
+        }
 
-    .train-note {
-      font-size: 0.75rem; color: var(--accent-color); background: var(--input-bg);
-      padding: 4px 8px; border-radius: 4px; margin-top: 4px; word-break: break-all;
-      border-left: 3px solid var(--accent-color); line-height: 1.4;
-    }
+        table.heatmap-table th {
+            background-color: #f5f5f5;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
 
-    .stops-wrapper { flex: 1; }
-    .stops-grid { display: grid; grid-template-columns: repeat(4, max-content); gap: 8px; }
+        table.heatmap-table td.time-label {
+            text-align: left;
+            font-weight: bold;
+            background-color: #fff;
+            white-space: nowrap;
+            padding-left: 10px;
+        }
 
-    .stop-item {
-      background: var(--input-bg); border: 1px solid var(--border-color);
-      border-radius: 6px; padding: 8px 12px; font-size: 0.85rem;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px; white-space: nowrap;
-    }
-    
-    .station-name { font-weight: bold; color: var(--text-main); white-space: nowrap; }
-    .time-info { font-size: 0.75rem; white-space: nowrap; }
-    .toggle-btn { display: none; }
+        .heat-cell {
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+        
+        .heat-cell:hover {
+            outline: 2px solid #333;
+            z-index: 2;
+            position: relative;
+        }
 
-    @media (max-width: 768px) {
-      body { padding: 12px; }
-      .container, header, .filter-bar { width: 100% !important; min-width: 100%; }
-      header, .filter-bar { flex-direction: column; align-items: stretch; }
-      .train-card { width: 100% !important; flex-direction: column; align-items: stretch; gap: 12px; padding: 16px; margin-left: 0 !important; margin-right: 0 !important; }
-      .train-info-sidebar { width: 100%; border-right: none; border-bottom: 1px dashed var(--border-color); padding-right: 0; padding-bottom: 12px; }
-      .toggle-btn { display: flex; width: 100%; background: var(--input-bg); color: var(--text-muted); border: 1px solid var(--border-color); border-radius: 6px; padding: 8px 12px; font-size: 0.85rem; font-weight: bold; cursor: pointer; justify-content: space-between; align-items: center; margin-top: 4px; }
-      .toggle-btn .icon { font-size: 0.75rem; color: var(--accent-color); transition: transform 0.2s ease; }
-      .stops-wrapper { display: none; margin-top: 8px; padding-top: 8px; }
-      .stops-wrapper.active { display: block; }
-      .stops-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
-      .stop-item { padding: 6px 8px; font-size: 0.72rem; white-space: nowrap; gap: 4px; }
-      .station-name { white-space: nowrap; }
-      .time-info { font-size: 0.7rem; white-space: nowrap; }
-    }
+        /* Train List Section */
+        .train-list-container {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
 
-    .status-msg { text-align: center; padding: 40px; color: var(--text-hint); font-size: 1rem; }
+        .section-header {
+            padding: 15px 20px;
+            background-color: var(--secondary-color);
+            font-weight: bold;
+            color: var(--primary-color);
+            border-bottom: 1px solid #b2dfdb;
+        }
 
-    /* --- 行駛日期熱點圖小工具樣式 --- */
-    .hm-widget {
-      background: var(--card-bg); border: 1px solid var(--border-color);
-      border-radius: 12px; padding: 16px 20px; margin-bottom: 20px;
-      width: 100%; box-sizing: border-box; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-      user-select: none; -webkit-user-select: none; transition: background 0.3s, border-color 0.3s;
-    }
+        .train-card {
+            border-bottom: 1px solid #eee;
+            padding: 15px 20px;
+            transition: background 0.2s;
+        }
 
-    .hm-header { display: flex; flex-direction: column; gap: 6px; margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
-    .hm-header-main { display: flex; justify-content: space-between; align-items: center; width: 100%; }
-    .hm-title { display: flex; align-items: center; gap: 6px; font-size: 0.95rem; font-weight: bold; color: var(--accent-color); }
+        .train-card:last-child {
+            border-bottom: none;
+        }
 
-    .hm-toggle-btn {
-      background: var(--input-bg); color: var(--text-muted); border: 1px solid var(--border-color);
-      padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 4px; transition: all 0.2s ease;
-    }
-    .hm-toggle-btn:hover { color: var(--text-main); border-color: var(--accent-color); }
+        .train-card:hover {
+            background-color: #f9f9f9;
+        }
 
-    .hm-meta { font-size: 0.78rem; color: var(--text-hint); display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; margin-top: 6px; }
-    .hm-months-container { display: flex; flex-direction: column; gap: 14px; width: 100%; }
+        .train-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
 
-    .hm-month-card {
-      background: var(--input-bg); border: 1px solid var(--border-color);
-      border-radius: 10px; padding: 12px 14px; transition: background 0.3s, border-color 0.3s;
-    }
+        .train-id {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
 
-    .hm-month-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding: 0 4px; }
-    .hm-month-name { font-size: 0.92rem; font-weight: bold; color: var(--text-main); font-family: var(--font-mono); }
-    .hm-month-count { font-size: 0.75rem; color: var(--text-muted); background: var(--card-bg); padding: 2px 8px; border-radius: 12px; border: 1px solid var(--border-color); }
-    .hm-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; font-size: 0.75rem; font-weight: bold; color: var(--text-hint); margin-bottom: 6px; }
-    .hm-weekdays .sun { color: #f87171; }
-    .hm-weekdays .sat { color: #38bdf8; }
-    .hm-grid { display: grid; grid-template-columns: repeat(7, 1fr); grid-auto-rows: 38px; gap: 5px; }
+        .train-route {
+            font-size: 1rem;
+            color: var(--text-main);
+        }
 
-    .hm-cell {
-      height: 38px; border-radius: 6px; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; box-sizing: border-box;
-      font-family: var(--font-mono); padding: 2px; background: var(--input-bg);
-      border: 1px solid var(--border-color); transition: transform 0.15s ease; position: relative;
-    }
+        .train-type-badge {
+            font-size: 0.75rem;
+            padding: 2px 6px;
+            background-color: #eee;
+            border-radius: 4px;
+            color: #555;
+        }
 
-    .hm-cell.empty { background: transparent; border: 1px solid transparent; visibility: hidden; pointer-events: none; }
-    .hm-num { font-size: 0.78rem; font-weight: bold; line-height: 1; color: var(--text-hint); }
-    .hm-cell.has-trains { cursor: pointer; background: var(--card-bg); border-color: var(--border-color); }
-    .hm-cell.has-trains:hover { transform: translateY(-2px); border-color: var(--accent-color); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); }
-    .hm-cell.has-trains .hm-num { color: var(--text-main); }
-    .hm-bars { display: flex; gap: 2px; margin-top: 3px; height: 3px; width: 100%; max-width: 30px; justify-content: center; }
-    .hm-bar { flex: 1; height: 100%; border-radius: 1px; }
-    .hm-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: center; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border-color); }
-    .hm-legend-item { display: inline-flex; align-items: center; gap: 5px; font-size: 0.75rem; color: var(--text-muted); background: transparent; border: 1px solid transparent; border-radius: 12px; padding: 3px 8px; }
-    .hm-dot { width: 8px; height: 8px; border-radius: 50%; }
+        .line-type-badge {
+            font-size: 0.75rem;
+            padding: 2px 6px;
+            background-color: var(--secondary-color);
+            border-radius: 4px;
+            color: var(--primary-color);
+            margin-left: 5px;
+        }
 
-    /* 彈出氣泡視窗 (Popover) 樣式 */
-    .hm-popover {
-      position: fixed; z-index: 99999; background: var(--card-bg);
-      border: 1px solid var(--accent-color); border-radius: 8px; padding: 8px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); display: flex; flex-wrap: wrap; gap: 6px;
-      width: auto; max-width: 260px; opacity: 0; transform: translateY(4px) scale(0.96);
-      transition: opacity 0.16s ease, transform 0.16s ease; visibility: hidden; pointer-events: none;
-    }
-    .hm-popover.is-visible { opacity: 1; transform: translateY(0) scale(1); visibility: visible; pointer-events: auto; }
-    .hm-popover-item { font-size: 0.85rem; font-weight: bold; color: #ffffff; padding: 4px 10px; border-radius: 6px; cursor: pointer; text-align: center; transition: filter 0.2s, transform 0.1s; }
-    .hm-popover-item:hover { filter: brightness(1.2); transform: scale(1.05); }
-  </style>
+        .dates-container {
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .date-chip {
+            font-size: 0.85rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #c8e6c9;
+        }
+
+        .date-chip.minus {
+            background-color: #ffebee;
+            color: #c62828;
+            border-color: #ffcdd2;
+        }
+
+        .note-text {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .toggle-stops-btn {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            background: transparent;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            padding: 4px 10px;
+        }
+        
+        .toggle-stops-btn:hover {
+            background: var(--secondary-color);
+        }
+
+        .stops-detail {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f5f5f5;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        .stop-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 2px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .stop-row:last-child {
+            border-bottom: none;
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+
+        .error-msg {
+            color: var(--danger-color);
+            text-align: center;
+            padding: 20px;
+            background: #ffebee;
+            border-radius: var(--border-radius);
+        }
+
+        @media (max-width: 600px) {
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .control-group {
+                width: 100%;
+            }
+            input[type="text"] {
+                width: 100%;
+            }
+            .train-header-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
 </head>
 <body>
 
-  <div class="container" id="main-container">
-    <div class="top-controls" id="top-controls">
-      <button type="button" id="themeToggle" class="theme-toggle-btn" onclick="toggleTheme()">淺</button>
-    </div>
+<div id="app">
+    <div class="loading-overlay" id="loader">載入中...</div>
+    
+    <div class="container">
+        <header>
+            <h1>臺鐵45天內加班或班次調整時刻表</h1>
+            <div class="meta-info" id="update-time">最後更新：--</div>
+        </header>
 
-    <header id="main-header">
-      <div>
-        <h1>臺鐵45天內加班或班次調整時刻表</h1>
-        <div class="date-range" id="date-range" style="font-size: 0.9rem; color: var(--accent-color); font-weight: bold; margin-top: 4px;"></div>
-      </div>
-      <div class="update-time" id="last-updated">載入中...</div>
-    </header>
-
-    <div class="filter-bar" id="filter-bar">
-      <div class="filter-group">
-        <span class="filter-label">搜尋車次：</span>
-        <input type="text" id="search-input" class="search-input" placeholder="輸入車次號碼 (例如: 5210)" oninput="filterAndRender()">
-      </div>
-
-      <div class="filter-group">
-        <span class="filter-label">排序方式：</span>
-        <div class="sort-btn-group">
-          <button type="button" class="sort-btn active" id="sort-date" onclick="setSortType('date-first')">先日期再車次</button>
-          <button type="button" class="sort-btn" id="sort-num" onclick="setSortType('number-first')">純車次號碼大小</button>
+        <div class="controls">
+            <div class="control-group">
+                <input type="text" id="search-input" placeholder="搜尋車次號 (如 5142)">
+                <button onclick="filterTrains()">搜尋</button>
+            </div>
+            <div class="control-group">
+                <label for="sort-select">排序：</label>
+                <select id="sort-select" onchange="renderTrains()">
+                    <option value="date_first">先日期再車次</option>
+                    <option value="train_num">純車次號碼大小</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <button onclick="toggleHeatmap()" style="background-color: #555;">切換熱點分佈圖 ▼</button>
+            </div>
         </div>
-      </div>
-    </div>
 
-    <!-- 行駛日期熱點圖小工具（預設折疊） -->
-    <div class="hm-widget" id="hm-widget">
-      <div class="hm-header" id="hm-header">
-        <div class="hm-header-main">
-          <div class="hm-title"><span>行駛日期熱點分佈</span></div>
-          <button type="button" class="hm-toggle-btn" onclick="toggleHeatmap()" id="hm-toggle-btn">
-            <span id="hm-toggle-text">展開</span> <span id="hm-toggle-icon">▼</span>
-          </button>
+        <!-- Heatmap Section -->
+        <div class="heatmap-section" id="heatmap-container" style="display:none;">
+            <span class="heatmap-title">📅 時間軸熱力圖 (按發車時段統計加班車數量)</span>
+            <div class="legend">
+                <div class="legend-item"><div class="legend-box" style="background:#fff; border:1px solid #ccc;"></div> 無</div>
+                <div class="legend-item"><div class="legend-box" style="background:#a5d6a7;"></div> 少 (1-2)</div>
+                <div class="legend-item"><div class="legend-box" style="background:#fff176;"></div> 中 (3-5)</div>
+                <div class="legend-item"><div class="legend-box" style="background:#ffb74d;"></div> 多 (6-9)</div>
+                <div class="legend-item"><div class="legend-box" style="background:#ef5350;"></div> 爆滿 (10+)</div>
+            </div>
+            <table class="heatmap-table" id="heatmap-table">
+                <!-- Generated by JS -->
+            </table>
         </div>
-        <div class="hm-meta" id="hm-meta-text">載入中...</div>
-      </div>
-      <div class="hm-body" id="hm-body" style="display: none;">
-        <div class="hm-months-container" id="hm-months-container"></div>
-        <div class="hm-legend" id="hm-legend"></div>
-      </div>
+
+        <!-- Train List -->
+        <div class="train-list-container">
+            <div class="section-header">列車清單 (<span id="train-count">0</span> 筆)</div>
+            <div id="train-list">
+                <!-- Generated by JS -->
+            </div>
+        </div>
     </div>
+</div>
 
-    <main id="train-list">
-      <div class="status-msg">正在讀取最新的加班車資料...</div>
-    </main>
-  </div>
+<script>
+    // Configuration
+    const DATA_URL = 'https://maichouyu.github.io/tdx-extra-train-automatic-filtering/last_trains.json';
+    // For local testing, you can change to './last_trains.json'
+    
+    let allTrains = [];
+    let heatmapData = null;
 
-  <!-- 點擊日期彈出的車次清單 Popover -->
-  <div id="hm-train-popover" class="hm-popover"></div>
+    const TIME_BUCKETS = [
+        { label: "清晨", start: 6, end: 9 },
+        { label: "午前", start: 9, end: 12 },
+        { label: "午後", start: 12, end: 15 },
+        { label: "傍晚", start: 15, end: 18 },
+        { label: "夜晚", start: 18, end: 24 },
+    ];
 
-  <script>
-    let cachedTrains = [];
-    let currentSortType = 'date-first';
-
-    const THEME_KEY = 'calculator-theme';
-
-    function applyTheme(isLight) {
-      const btn = document.getElementById('themeToggle');
-      document.body.classList.toggle('light-mode', isLight);
-      if (btn) btn.innerText = isLight ? '深' : '淺';
+    async function init() {
+        try {
+            const response = await fetch(DATA_URL);
+            if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+            const data = await response.json();
+            
+            document.getElementById('loader').style.display = 'none';
+            processData(data);
+            renderAll();
+        } catch (error) {
+            console.error(error);
+            document.getElementById('loader').innerHTML = `<div class="error-msg">無法載入數據：<br>${error.message}<br><small>請確認網路連線或檢查 JSON 格式。</small></div>`;
+        }
     }
 
-    function getSystemThemeSupport() {
-      if (!window.matchMedia) return false;
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ||
-             window.matchMedia('(prefers-color-scheme: light)').matches;
-    }
+    function processData(data) {
+        // Update Meta Info
+        if (data.last_updated) {
+            document.getElementById('update-time').textContent = `最後更新：${data.last_updated}`;
+        }
 
-    function toggleTheme() {
-      const isLight = !document.body.classList.contains('light-mode');
-      applyTheme(isLight);
-      if (!getSystemThemeSupport()) {
-        try { localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark'); } catch (e) {}
-      }
-    }
-
-    function initTheme() {
-      if (getSystemThemeSupport()) {
-        try { localStorage.removeItem(THEME_KEY); } catch (e) {}
-        const mq = window.matchMedia('(prefers-color-scheme: dark)');
-        applyTheme(!mq.matches);
-        const onChange = (e) => applyTheme(!e.matches);
-        if (mq.addEventListener) mq.addEventListener('change', onChange);
-        else if (mq.addListener) mq.addListener(onChange);
-      } else {
-        let saved = null;
-        try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
-        applyTheme(saved === 'light');
-      }
-    }
-
-    function getTrainTypeColor(typeStr) {
-      if (!typeStr) return '#4BE13A';
-      if (typeStr.includes('普悠瑪')) return '#e60021';
-      if (typeStr.includes('太魯閣')) return '#f28500';
-      if (typeStr.includes('3000') || typeStr.includes('新自強')) return '#d84315';
-      if (typeStr.includes('自強') || typeStr.includes('PP')) return '#ff6f00';
-      if (typeStr.includes('莒光')) return '#ff9800';
-      return '#4BE13A';
-    }
-
-    // 熱點日曆每格的色條：每個車種一條，顏色不重複。依圖例順序排列。
-    const HM_TYPE_SAMPLES = ['普悠瑪', '太魯閣', '自強(3000)', '自強', '莒光', '區間'];
-
-    function buildHeatmapBars(trains) {
-      const order = HM_TYPE_SAMPLES.map(s => getTrainTypeColor(s));
-      const rank = c => { const i = order.indexOf(c); return i === -1 ? order.length : i; };
-
-      const groups = new Map();
-      trains.forEach(t => {
-        if (!groups.has(t.color)) groups.set(t.color, []);
-        groups.get(t.color).push(t);
-      });
-
-      return Array.from(groups.keys())
-        .sort((a, b) => rank(a) - rank(b))
-        .map(color => {
-          const g = groups.get(color);
-          return `<span class="hm-bar" style="background:${color};" title="${g[0].type}（${g.length}班）"></span>`;
-        })
-        .join('');
-    }
-
-    function getTrainIcon(typeStr) {
-      if (!typeStr) return 'default.svg';
-
-      let svgFile = 'default.svg'; // 預設為其他
-
-      if (typeStr.includes('普悠瑪')) {
-        svgFile = 'puyuma.svg';
-      } else if (typeStr.includes('太魯閣')) {
-        svgFile = 'taroko.svg';
-      } else if (typeStr.includes('莒光')) {
-        svgFile = 'chukuang.svg';
-      } else if (typeStr.includes('3000')) {
-        svgFile = 'emu3000.svg';
-      } else if (typeStr.includes('推拉式')) {
-        svgFile = 'pp.svg';
-      } else if (typeStr.includes('區間')) { // 含「區間」與「區間快」
-        svgFile = 'local.svg';
-      }
-      
-      // 回傳遮罩用的 span，讓它可以直接吃外層的顏色
-      return `<span class="train-no-icon" style="-webkit-mask-image: url('./icon/${svgFile}'); mask-image: url('./icon/${svgFile}');"></span>`;
-    }
-
-    function setSortType(type) {
-      currentSortType = type;
-      document.getElementById('sort-date').classList.toggle('active', type === 'date-first');
-      document.getElementById('sort-num').classList.toggle('active', type === 'number-first');
-      filterAndRender();
-    }
-
-    function parseDateEntry(raw, refYear, refMonth) {
-      const m = String(raw).trim().match(/^(?:(\d{4})-(\d{2})-(\d{2})|(\d{2})\/(\d{2}))([+-])?$/);
-      if (!m) return null;
-      let iso;
-      if (m[1]) {
-        iso = `${m[1]}-${m[2]}-${m[3]}`;
-      } else {
-        const mon = parseInt(m[4], 10);
-        let year = refYear;
-        if (refMonth - mon > 6) year += 1;
-        else if (mon - refMonth > 6) year -= 1;
-        iso = `${year}-${m[4]}-${m[5]}`;
-      }
-      return { iso, cancelled: m[6] === '-' };
-    }
-
-    function formatDatesWithYear(isoDates) {
-      const byYear = {};
-      isoDates.forEach(iso => {
-        const y = iso.slice(0, 4);
-        (byYear[y] = byYear[y] || []).push(iso.slice(5).replace('-', '/'));
-      });
-      return Object.keys(byYear).sort()
-        .map(y => `<div class="train-dates-row">${y}年：${byYear[y].join(', ')}</div>`)
-        .join('');
-    }
-
-    function processJsonData(json) {
-      const timeContainer = document.getElementById('last-updated');
-      const rangeContainer = document.getElementById('date-range');
-
-      if (timeContainer) timeContainer.textContent = `最後更新於：${json.last_updated || '未知'}`;
-
-      const data = json.data || {};
-      const refMatch = String(json.last_updated || '').match(/^(\d{4})-(\d{2})/);
-      const refYear = refMatch ? parseInt(refMatch[1], 10) : new Date().getFullYear();
-      const refMonth = refMatch ? parseInt(refMatch[2], 10) : new Date().getMonth() + 1;
-      const allTrains = [];
-      const allDatesSet = new Set();
-
-      ['shun', 'ni'].forEach(dir => {
-        if (data[dir]) {
-          Object.keys(data[dir]).forEach(trainNo => {
-            const trainData = data[dir][trainNo];
-            const rawDates = trainData.dates || [];
-
-            const cleanedDates = rawDates
-              .map(d => parseDateEntry(d, refYear, refMonth))
-              .filter(p => p && !p.cancelled)
-              .map(p => p.iso)
-              .sort();
-            if (cleanedDates.length === 0) return;
-
-            cleanedDates.forEach(d => allDatesSet.add(d));
-
-            allTrains.push({
-              trainNo,
-              ...trainData,
-              cleanDates: cleanedDates
+        // Flatten trains from shun and ni
+        allTrains = [];
+        ['shun', 'ni'].forEach(dir => {
+            const dirData = data.data[dir] || {};
+            Object.keys(dirData).forEach(trainNo => {
+                const trainInfo = dirData[trainNo];
+                allTrains.push({
+                    no: trainNo,
+                    num: parseInt(trainNo),
+                    ...trainInfo,
+                    direction: dir === 'shun' ? '順行' : '逆行'
+                });
             });
-          });
-        }
-      });
+        });
 
-      if (json.start_date && json.end_date) {
-        rangeContainer.textContent = `統計區間：${json.start_date} ～ ${json.end_date}`;
-      } else if (allDatesSet.size > 0) {
-        const sortedDates = Array.from(allDatesSet).sort();
-        rangeContainer.textContent = `開行區間：${sortedDates[0]} ～ ${sortedDates[sortedDates.length - 1]}`;
-      }
-
-      cachedTrains = allTrains;
-      renderLegend();
-      renderHeatmap(allTrains);
-      filterAndRender();
+        // Generate Heatmap Matrix
+        generateHeatmapMatrix(allTrains, data.start_date, data.end_date);
     }
 
-    function renderLegend() {
-      const legendContainer = document.getElementById('hm-legend');
-      if (!legendContainer) return;
+    function generateHeatmapMatrix(trains, startDateStr, endDateStr) {
+        if (!startDateStr || !endDateStr) return;
 
-      const legendItems = [
-        { name: '普悠瑪號', sample: '普悠瑪' },
-        { name: '太魯閣號', sample: '太魯閣' },
-        { name: '新自強(3000)', sample: '自強(3000)' },
-        { name: '自強號 / PP', sample: '自強' },
-        { name: '莒光號', sample: '莒光' },
-        { name: '區間車 / 區間快', sample: '區間' }
-      ];
-
-      legendContainer.innerHTML = legendItems.map(item => {
-        const color = getTrainTypeColor(item.sample);
-        return `
-          <span class="hm-legend-item">
-            <span class="hm-dot" style="background:${color};"></span>
-            ${item.name}
-          </span>
-        `;
-      }).join('');
-    }
-
-    // 版面寬度：只量一次，之後鎖定，除非視窗寬度變化過大才重算
-    let contentWidth = 0;          
-    let layoutViewportWidth = null; 
-    const RELAYOUT_THRESHOLD = 120; 
-    const MOBILE_BREAKPOINT = 768;
-
-    function measureContentWidth() {
-      const cards = document.querySelectorAll('.train-card');
-      let max = 0;
-      cards.forEach(card => {
-        const prev = card.style.width;
-        card.style.width = 'max-content';
-        const w = card.getBoundingClientRect().width;
-        card.style.width = prev;
-        if (w > max) max = w;
-      });
-      return max;
-    }
-
-    function updateContainerWidth(force = false) {
-      if (layoutViewportWidth !== null && !force) return;
-
-      const container = document.getElementById('main-container');
-      const header = document.getElementById('main-header');
-      const filterBar = document.getElementById('filter-bar');
-      const topControls = document.getElementById('top-controls');
-      const targets = [container, header, filterBar, topControls];
-
-      targets.forEach(el => { el.style.width = ''; });
-      document.body.style.minWidth = '';
-
-      const screenWidth = window.innerWidth;
-
-      if (screenWidth <= MOBILE_BREAKPOINT) {
-        layoutViewportWidth = screenWidth;
-        return;
-      }
-
-      if (contentWidth === 0) {
-        if (document.querySelectorAll('.train-card').length === 0) return; 
-        contentWidth = measureContentWidth();
-      }
-
-      const PADDING_OFFSET = 30;
-      const targetWidth = contentWidth + PADDING_OFFSET;
-
-      const bodyStyle = getComputedStyle(document.body);
-      const bodyPadX = (parseFloat(bodyStyle.paddingLeft) || 0) + (parseFloat(bodyStyle.paddingRight) || 0);
-
-      if (screenWidth <= targetWidth) {
-        document.body.style.minWidth = (targetWidth + bodyPadX) + 'px';
-        targets.forEach(el => { el.style.width = targetWidth + 'px'; });
-      }
-
-      layoutViewportWidth = screenWidth;
-    }
-
-    let resizeTimer = null;
-    function onViewportChange() {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
-        if (layoutViewportWidth === null) return;
-        const w = window.innerWidth;
-        const crossedBreakpoint = (w <= MOBILE_BREAKPOINT) !== (layoutViewportWidth <= MOBILE_BREAKPOINT);
-        if (crossedBreakpoint || Math.abs(w - layoutViewportWidth) >= RELAYOUT_THRESHOLD) {
-          updateContainerWidth(true);
-        }
-      }, 150);
-    }
-    window.addEventListener('resize', onViewportChange);
-    window.addEventListener('orientationchange', onViewportChange);
-
-    function filterAndRender() {
-      const container = document.getElementById('train-list');
-      const searchKeyword = document.getElementById('search-input').value.trim();
-
-      if (!container) return;
-
-      let displayTrains = cachedTrains.filter(train => {
-        if (!searchKeyword) return true;
-        return train.trainNo.includes(searchKeyword);
-      });
-
-      if (displayTrains.length === 0) {
-        container.innerHTML = '<div class="status-msg">沒有找到符合搜尋條件的加班車資料。</div>';
-        return;
-      }
-
-      displayTrains.sort((a, b) => {
-        if (currentSortType === 'number-first') {
-          return parseInt(a.trainNo) - parseInt(b.trainNo);
-        } else {
-          const firstDateA = a.cleanDates[0] || '';
-          const firstDateB = b.cleanDates[0] || '';
-
-          if (firstDateA !== firstDateB) {
-            return firstDateA.localeCompare(firstDateB);
-          }
-          return parseInt(a.trainNo) - parseInt(b.trainNo);
-        }
-      });
-
-      container.innerHTML = '';
-      displayTrains.forEach((train, index) => {
-        const card = document.createElement('div');
-        card.className = 'train-card';
-
-        const themeColor = getTrainTypeColor(train.type);
-        card.style.borderLeft = `6px solid ${themeColor}`;
-
-        const totalStops = train.stops || [];
+        const matrix = {};
+        const dates = [];
         
-        const stopsHTML = totalStops.map((st, idx) => {
-          let timeText = '';
-          if (idx === 0) {
-            timeText = `${st.departure || st.arrival}開`;
-          } else if (idx === totalStops.length - 1) {
-            timeText = `${st.arrival || st.departure}到`;
-          } else if (st.arrival === st.departure) {
-            timeText = `${st.departure}開`;
-          } else {
-            timeText = `${st.arrival}到→${st.departure}開`;
-          }
-
-          return `
-            <div class="stop-item">
-              <span class="station-name">${st.station}</span>
-              <span class="time-info" style="color: var(--accent-color); font-weight: 600;">${timeText}</span>
-            </div>
-          `;
-        }).join('');
-
-        const lineBadge = train.line_type
-          ? `<span class="line-type-badge">${train.line_type}</span>`
-          : '';
-
-        const noteHTML = train.note 
-          ? `<div class="train-note">備註：${train.note}</div>` 
-          : '';
-
-        const wrapperId = `stops-wrapper-${index}`;
-
-        card.innerHTML = `
-          <div class="train-info-sidebar">
-            <!-- ✨ 把圖示放在車次左邊，並用 style="color:${themeColor}" 套用主題色 -->
-            <span class="train-no" style="color:${themeColor};">
-              ${getTrainIcon(train.type)}
-              ${train.trainNo} 次
-            </span>
+        // Initialize Dates Range
+        let current = new Date(startDateStr);
+        const end = new Date(endDateStr);
+        
+        while (current <= end) {
+            const dateStr = current.toISOString().split('T')[0];
+            dates.push(dateStr);
             
-            <div class="badge-group">
-              <!-- ✨ 標籤內只留文字，圖示已經移到上面了 -->
-              <span class="train-type-badge" style="background:${themeColor};">${train.type || '其他'}</span>
-              ${lineBadge}
-            </div>
+            // Init buckets for this date
+            TIME_BUCKETS.forEach((_, idx) => {
+                matrix[`${dateStr}_${idx}`] = 0;
+            });
             
-            <div class="train-route">${train.route}</div>
-            <div class="train-dates"><div class="train-dates-title">開行日期</div>${formatDatesWithYear(train.cleanDates)}</div>
-            ${noteHTML}
-          </div>
+            current.setDate(current.getDate() + 1);
+        }
 
-          <button class="toggle-btn" onclick="toggleStops('${wrapperId}', this)">
-            <span>查看詳細停靠站 (${totalStops.length} 站)</span>
-            <span class="icon">▼</span>
-          </button>
+        // Populate Counts
+        trains.forEach(train => {
+            if (!train.stops || train.stops.length === 0) return;
+            
+            // Get departure time of first stop
+            const depTimeStr = train.stops[0].departure; 
+            if (!depTimeStr) return;
+            
+            const hour = parseInt(depTimeStr.split(':')[0]);
+            
+            // Find Bucket Index
+            let bucketIdx = -1;
+            for (let i = 0; i < TIME_BUCKETS.length; i++) {
+                if (hour >= TIME_BUCKETS[i].start && hour < TIME_BUCKETS[i].end) {
+                    bucketIdx = i;
+                    break;
+                }
+            }
+            
+            if (bucketIdx === -1) return; // Ignore times outside defined buckets (e.g., 00:00-05:59)
 
-          <div id="${wrapperId}" class="stops-wrapper">
-            <div class="stops-grid">
-              ${stopsHTML || '<div style="color:var(--text-hint);">無詳細停靠站資料</div>'}
-            </div>
-          </div>
-        `;
+            // Add count for each valid date in this train's schedule
+            train.dates.forEach(dateEntry => {
+                // Remove +/- sign
+                const cleanDate = dateEntry.replace(/[+-]/g, '');
+                const key = `${cleanDate}_${bucketIdx}`;
+                
+                if (matrix[key] !== undefined) {
+                    matrix[key]++;
+                }
+            });
+        });
 
-        container.appendChild(card);
-      });
-
-      setTimeout(() => {
-        updateContainerWidth();
-      }, 50);
+        heatmapData = { matrix, dates };
     }
 
-    function toggleStops(wrapperId, btn) {
-      const wrapper = document.getElementById(wrapperId);
-      const icon = btn.querySelector('.icon');
-      
-      if (wrapper.classList.contains('active')) {
-        wrapper.classList.remove('active');
-        icon.textContent = '▼';
-      } else {
-        wrapper.classList.add('active');
-        icon.textContent = '▲';
-      }
+    function renderAll() {
+        renderTrains();
+        if (document.getElementById('heatmap-container').style.display !== 'none') {
+            renderHeatmap();
+        }
     }
 
     function toggleHeatmap() {
-      const body = document.getElementById('hm-body');
-      const header = document.getElementById('hm-header');
-      const text = document.getElementById('hm-toggle-text');
-      const icon = document.getElementById('hm-toggle-icon');
-      
-      if (body.style.display === 'none') {
-        body.style.display = 'block';
-        header.style.marginBottom = '12px';
-        header.style.paddingBottom = '10px';
-        header.style.borderBottom = '1px solid var(--border-color)';
-        text.textContent = '收合';
-        icon.textContent = '▲';
-      } else {
-        body.style.display = 'none';
-        header.style.marginBottom = '0';
-        header.style.paddingBottom = '0';
-        header.style.borderBottom = 'none';
-        text.textContent = '展開';
-        icon.textContent = '▼';
-      }
-    }
-
-    let currentDismissPopover = null;
-
-    function showTrainPopover(event, dateStr, trainsJsonStr) {
-      event.stopPropagation();
-      const popover = document.getElementById('hm-train-popover');
-      if (!popover) return;
-
-      if (currentDismissPopover) {
-        currentDismissPopover();
-      }
-
-      const trains = JSON.parse(decodeURIComponent(trainsJsonStr));
-      const cellEl = event.currentTarget;
-      const rect = cellEl.getBoundingClientRect();
-
-      popover.innerHTML = trains.map(t => `
-        <div class="hm-popover-item" style="background: ${t.color};" onclick="scrollToTrain('${t.trainNo}')">
-          ${t.trainNo} 次
-        </div>
-      `).join('');
-
-      popover.style.left = '0px';
-      popover.style.top = '0px';
-      popover.classList.add('is-visible');
-      const popoverWidth = popover.offsetWidth;
-
-      let leftPos = rect.left + (rect.width / 2) - (popoverWidth / 2);
-
-      const margin = 16;
-      const maxLeft = window.innerWidth - popoverWidth - margin;
-
-      if (leftPos < margin) {
-        leftPos = margin;
-      } else if (leftPos > maxLeft) {
-        leftPos = maxLeft;
-      }
-
-      popover.style.left = `${leftPos}px`;
-      popover.style.top = `${rect.bottom + 6}px`;
-
-      const dismissHandler = () => {
-        popover.classList.remove('is-visible');
-        window.removeEventListener('scroll', dismissHandler);
-        window.removeEventListener('touchmove', dismissHandler);
-        document.removeEventListener('click', outsideClickHandler);
-        currentDismissPopover = null;
-      };
-
-      const outsideClickHandler = (e) => {
-        if (!popover.contains(e.target) && !cellEl.contains(e.target)) {
-          dismissHandler();
+        const container = document.getElementById('heatmap-container');
+        const btn = event.target;
+        if (container.style.display === 'none') {
+            container.style.display = 'block';
+            btn.textContent = '隱藏熱點分佈圖 ▲';
+            renderHeatmap();
+        } else {
+            container.style.display = 'none';
+            btn.textContent = '切換熱點分佈圖 ▼';
         }
-      };
-
-      currentDismissPopover = dismissHandler;
-
-      setTimeout(() => {
-        document.addEventListener('click', outsideClickHandler);
-        window.addEventListener('scroll', dismissHandler, { once: true });
-        window.addEventListener('touchmove', dismissHandler, { once: true });
-      }, 10);
     }
 
-    function scrollToTrain(trainNo) {
-      if (currentDismissPopover) {
-        currentDismissPopover();
-      }
-
-      const cards = document.querySelectorAll('.train-card');
-      for (let card of cards) {
-        if (card.querySelector('.train-no') && card.querySelector('.train-no').textContent.includes(trainNo)) {
-          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          card.style.borderColor = 'var(--accent-color)';
-          setTimeout(() => card.style.borderColor = '', 2000);
-          break;
-        }
-      }
-    }
-
-    function renderHeatmap(allTrains) {
-      const container = document.getElementById('hm-months-container');
-      const metaText = document.getElementById('hm-meta-text');
-      if (!container) return;
-      
-      const dateMap = {}; 
-      const allDatesSet = new Set();
-      
-      allTrains.forEach(train => {
-        train.cleanDates.forEach(d => {
-          const fullDateStr = d;
-          allDatesSet.add(fullDateStr);
-          if (!dateMap[fullDateStr]) dateMap[fullDateStr] = [];
-          dateMap[fullDateStr].push({
-            trainNo: train.trainNo,
-            type: train.type || '區間車',
-            color: getTrainTypeColor(train.type)
-          });
+    function renderHeatmap() {
+        if (!heatmapData) return;
+        const { matrix, dates } = heatmapData;
+        const table = document.getElementById('heatmap-table');
+        
+        // Find Max Count for Color Scaling
+        let maxCount = 0;
+        Object.values(matrix).forEach(c => {
+            if (c > maxCount) maxCount = c;
         });
-      });
-      
-      const sortedDates = Array.from(allDatesSet).sort();
-      if (sortedDates.length === 0) {
-        container.innerHTML = '<div style="color:var(--text-hint); text-align:center; padding:10px;">無行駛日期資料</div>';
-        return;
-      }
-      
-      metaText.innerHTML = `<span>本期共 ${sortedDates.length} 天有加班車</span><span>可點擊日期，選取車次，自動定位至該車次</span>`;
-      
-      const monthMap = {}; 
-      sortedDates.forEach(d => {
-        const [year, month, day] = d.split('-');
-        const ymKey = `${year}-${month}`;
-        if (!monthMap[ymKey]) monthMap[ymKey] = [];
-        monthMap[ymKey].push(d);
-      });
-      
-      container.innerHTML = '';
-      
-      Object.keys(monthMap).sort().forEach(ymKey => {
-        const [year, month] = ymKey.split('-');
-        const daysInMonth = new Date(year, month, 0).getDate();
-        const firstDayOfWeek = new Date(`${ymKey}-01`).getDay();
+        if (maxCount === 0) maxCount = 1; // Prevent division by zero
+
+        let html = '<thead><tr><th>時段 \\ 日期</th>';
         
-        let monthCardHTML = `
-          <div class="hm-month-card">
-            <div class="hm-month-header">
-              <span class="hm-month-name">${year} 年 ${parseInt(month)} 月</span>
-              <span class="hm-month-count">共 ${monthMap[ymKey].length} 天有車</span>
-            </div>
-            <div class="hm-weekdays">
-              <span class="sun">日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span class="sat">六</span>
-            </div>
-            <div class="hm-grid">
-        `;
-        
-        for (let i = 0; i < firstDayOfWeek; i++) {
-          monthCardHTML += `<div class="hm-cell empty"></div>`;
-        }
-        
-        for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
-          const dayStr = String(dayNum).padStart(2, '0');
-          const fullDateStr = `${ymKey}-${dayStr}`;
-          const trainsOnThisDay = dateMap[fullDateStr];
-          
-          if (trainsOnThisDay && trainsOnThisDay.length > 0) {
-            const barsHTML = buildHeatmapBars(trainsOnThisDay);
+        // Header Row (Dates)
+        dates.forEach(d => {
+            const shortDate = d.substring(5).replace('-', '/');
+            html += `<th title="${d}">${shortDate}</th>`;
+        });
+        html += '</tr></thead><tbody>';
+
+        // Data Rows (Buckets)
+        TIME_BUCKETS.forEach((bucket, bIdx) => {
+            html += `<tr><td class="time-label">${bucket.label}<br><small>${String(bucket.start).padStart(2,'0')}-${String(bucket.end).padStart(2,'0')}</small></td>`;
             
-            const encodedTrains = encodeURIComponent(JSON.stringify(trainsOnThisDay));
-            
-            monthCardHTML += `
-              <div class="hm-cell has-trains" onclick="showTrainPopover(event, '${fullDateStr}', '${encodedTrains}')" title="${year}/${month}/${dayStr} (${trainsOnThisDay.length}班)">
-                <span class="hm-num">${dayNum}</span>
-                <div class="hm-bars">${barsHTML}</div>
-              </div>
-            `;
-          } else {
-            monthCardHTML += `
-              <div class="hm-cell">
-                <span class="hm-num" style="opacity: 0.3;">${dayNum}</span>
-              </div>
-            `;
-          }
-        }
-        
-        monthCardHTML += `</div></div>`;
-        container.insertAdjacentHTML('beforeend', monthCardHTML);
-      });
+            dates.forEach(date => {
+                const count = matrix[`${date}_${bIdx}`] || 0;
+                const color = getHeatColor(count, maxCount);
+                const tooltip = `${date} ${bucket.label}: ${count} 班`;
+                
+                html += `<td class="heat-cell" style="background-color:${color}" title="${tooltip}">${count > 0 ? count : ''}</td>`;
+            });
+            html += '</tr>';
+        });
+
+        html += '</tbody>';
+        table.innerHTML = html;
     }
 
-    async function initApp() {
-      initTheme();
-      try {
-        const cacheBuster = new Date().getTime();
-        const response = await fetch(`./last_trains.json?v=${cacheBuster}`);
-        
-        if (!response.ok) throw new Error(`HTTP 錯誤狀態: ${response.status}`);
-        const realJson = await response.json();
-        processJsonData(realJson);
-      } catch (err) {
-        console.error('讀取 JSON 資料失敗：', err.message);
-        document.getElementById('train-list').innerHTML = `
-          <div class="status-msg" style="color: #ff5252;">
-            資料讀取失敗，請確認 <code>last_trains.json</code> 檔案格式是否正確。
-          </div>
-        `;
-      }
+    function getHeatColor(value, maxValue) {
+        if (value === 0) return '#ffffff';
+        const ratio = value / maxValue;
+        if (ratio < 0.2) return '#a5d6a7'; // Light Green
+        if (ratio < 0.4) return '#fff176'; // Yellow
+        if (ratio < 0.6) return '#ffb74d'; // Orange
+        if (ratio < 0.8) return '#ff8a65'; // Deep Orange
+        return '#ef5350'; // Red
     }
 
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initApp);
-    } else {
-      initApp();
+    function filterTrains() {
+        renderTrains();
     }
-  </script>
+
+    function renderTrains() {
+        const searchTerm = document.getElementById('search-input').value.trim();
+        const sortMode = document.getElementById('sort-select').value;
+        const listContainer = document.getElementById('train-list');
+        const countSpan = document.getElementById('train-count');
+
+        let filtered = allTrains.filter(t => {
+            if (!searchTerm) return true;
+            return t.no.includes(searchTerm);
+        });
+
+        // Sort
+        if (sortMode === 'date_first') {
+            // Sort by earliest date, then train number
+            filtered.sort((a, b) => {
+                const dateA = a.dates.length > 0 ? a.dates[0].replace(/[+-]/g,'') : '';
+                const dateB = b.dates.length > 0 ? b.dates[0].replace(/[+-]/g,'') : '';
+                if (dateA !== dateB) return dateA.localeCompare(dateB);
+                return a.num - b.num;
+            });
+        } else {
+            // Sort by train number only
+            filtered.sort((a, b) => a.num - b.num);
+        }
+
+        countSpan.textContent = filtered.length;
+
+        if (filtered.length === 0) {
+            listContainer.innerHTML = '<div style="padding:20px; text-align:center; color:#666;">找不到符合條件的車次</div>';
+            return;
+        }
+
+        let html = '';
+        filtered.forEach(train => {
+            const datesHtml = train.dates.map(d => {
+                const isMinus = d.endsWith('-');
+                const cleanD = d.replace(/[+-]/g, '');
+                // Format YYYY-MM-DD to MM/DD
+                const parts = cleanD.split('-');
+                const display = parts.length === 3 ? `${parts[1]}/${parts[2]}` : cleanD;
+                const cls = isMinus ? 'minus' : '';
+                const symbol = isMinus ? '-' : '+';
+                return `<span class="date-chip ${cls}" title="${symbol}">${display}${symbol}</span>`;
+            }).join('');
+
+            const noteHtml = train.note ? `<div class="note-text">📝 ${train.note}</div>` : '';
+            
+            // Stops Detail (Hidden by default)
+            let stopsHtml = '';
+            if (train.stops && train.stops.length > 0) {
+                stopsHtml = `<div class="stops-detail" id="stops-${train.no}">`;
+                train.stops.forEach(stop => {
+                    stopsHtml += `
+                        <div class="stop-row">
+                            <span>🚉 ${stop.station}</span>
+                            <span>到: ${stop.arrival || '-'} | 開: ${stop.departure || '-'}</span>
+                        </div>
+                    `;
+                });
+                stopsHtml += `</div>`;
+            }
+
+            html += `
+                <div class="train-card">
+                    <div class="train-header-row">
+                        <div>
+                            <span class="train-id">${train.no}次</span>
+                            <span class="train-type-badge">${train.type}</span>
+                            <span class="line-type-badge">${train.line_type}</span>
+                            <span style="font-size:0.8em; color:#888; margin-left:5px;">(${train.direction})</span>
+                        </div>
+                        <div class="train-route">
+                            ${train.route}
+                        </div>
+                    </div>
+                    <div class="dates-container">
+                        ${datesHtml}
+                    </div>
+                    ${noteHtml}
+                    <button class="toggle-stops-btn" onclick="toggleStops('${train.no}')">查看停靠站時刻表 ▼</button>
+                    ${stopsHtml}
+                </div>
+            `;
+        });
+
+        listContainer.innerHTML = html;
+    }
+
+    function toggleStops(trainNo) {
+        const el = document.getElementById(`stops-${trainNo}`);
+        const btn = el.previousElementSibling; // The button before the div
+        
+        if (el.style.display === 'block') {
+            el.style.display = 'none';
+            btn.textContent = '查看停靠站時刻表 ▼';
+        } else {
+            el.style.display = 'block';
+            btn.textContent = '收起停靠站時刻表 ▲';
+        }
+    }
+
+    // Start
+    window.onload = init;
+
+</script>
 
 </body>
 </html>
