@@ -153,7 +153,10 @@
       user-select: none; -webkit-user-select: none; transition: background 0.3s, border-color 0.3s;
     }
     .hm-header { display: flex; flex-direction: column; gap: 6px; margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
-    .hm-header-main { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+    
+    /* ✨ 修改：允許換行，避免文字擠壓 */
+    .hm-header-main { display: flex; justify-content: space-between; align-items: flex-start; width: 100%; gap: 10px; flex-wrap: wrap; }
+    
     .hm-title { display: flex; align-items: center; gap: 6px; font-size: 0.95rem; font-weight: bold; color: var(--accent-color); }
     .hm-toggle-btn {
       background: var(--input-bg); color: var(--text-muted); border: 1px solid var(--border-color);
@@ -248,27 +251,39 @@
       </div>
     </div>
 
+    <!-- ✨ 行駛日期熱點分佈 (加上提示文字) -->
     <div class="hm-widget" id="hm-widget">
       <div class="hm-header" id="hm-header">
         <div class="hm-header-main">
           <div class="hm-title"><span>行駛日期熱點分佈</span></div>
-          <button type="button" class="hm-toggle-btn" onclick="toggleHeatmap()" id="hm-toggle-btn">
-            <span id="hm-toggle-text">展開</span> <span id="hm-toggle-icon">▼</span>
-          </button>
+          <div class="hm-meta" style="margin-top: 0; font-size: 0.75rem; text-align: right; line-height: 1.4;">
+            可點擊日期，選取車次，自動定位至該車次<br>
+            或點擊「查看該日發車時段」
+          </div>
         </div>
-        <div class="hm-meta" id="hm-meta-text">載入中...</div>
       </div>
       <div class="hm-body" id="hm-body" style="display: none;">
         <div class="hm-months-container" id="hm-months-container"></div>
         <div class="hm-legend" id="hm-legend"></div>
       </div>
+      <div style="margin-top: 10px; text-align: right;">
+        <button type="button" class="hm-toggle-btn" onclick="toggleHeatmap()" id="hm-toggle-btn">
+          <span id="hm-toggle-text">展開</span> <span id="hm-toggle-icon">▼</span>
+        </button>
+      </div>
     </div>
 
+    <!-- ✨ 發車時段分佈 (加上提示文字與關閉按鈕) -->
     <div class="hm-widget" id="time-dist-widget" style="display: none;">
       <div class="hm-header" style="margin-bottom: 12px;">
         <div class="hm-header-main">
           <div class="hm-title"><span id="time-dist-title">發車時段分佈</span></div>
-          <button type="button" class="hm-toggle-btn" onclick="closeTimeDist()">✕ 關閉</button>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div class="hm-meta" style="margin-top: 0; font-size: 0.75rem; text-align: right;">
+              可點擊時間，選取車次，自動定位至該車次
+            </div>
+            <button type="button" class="hm-toggle-btn" onclick="closeTimeDist()">✕ 關閉</button>
+          </div>
         </div>
       </div>
       <div class="hm-body" id="time-dist-body"></div>
@@ -553,15 +568,14 @@
 
     function toggleHeatmap() {
       const body = document.getElementById('hm-body');
-      const header = document.getElementById('hm-header');
       const text = document.getElementById('hm-toggle-text');
       const icon = document.getElementById('hm-toggle-icon');
       if (body.style.display === 'none') {
-        body.style.display = 'block'; header.style.marginBottom = '12px'; header.style.paddingBottom = '10px';
-        header.style.borderBottom = '1px solid var(--border-color)'; text.textContent = '收合'; icon.textContent = '▲';
+        body.style.display = 'block';
+        text.textContent = '收合'; icon.textContent = '▲';
       } else {
-        body.style.display = 'none'; header.style.marginBottom = '0'; header.style.paddingBottom = '0';
-        header.style.borderBottom = 'none'; text.textContent = '展開'; icon.textContent = '▼';
+        body.style.display = 'none';
+        text.textContent = '展開'; icon.textContent = '▼';
       }
     }
 
@@ -615,7 +629,6 @@
 
     function renderHeatmap(allTrains) {
       const container = document.getElementById('hm-months-container');
-      const metaText = document.getElementById('hm-meta-text');
       if (!container) return;
       const dateMap = {}; const allDatesSet = new Set();
       allTrains.forEach(train => {
@@ -629,7 +642,6 @@
       const sortedDates = Array.from(allDatesSet).sort();
       if (sortedDates.length === 0) { container.innerHTML = '<div style="color:var(--text-hint); text-align:center; padding:10px;">無行駛日期資料</div>'; return; }
       
-      metaText.innerHTML = `<span>本期共 ${sortedDates.length} 天有加班車</span><span>可點擊日期，選取車次，自動定位至該車次</span>`;
       const monthMap = {}; 
       sortedDates.forEach(d => {
         const [year, month, day] = d.split('-');
