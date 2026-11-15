@@ -154,17 +154,21 @@
     }
     .hm-header { display: flex; flex-direction: column; gap: 6px; margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
     
-    /* ✨ 修改：允許換行，避免文字擠壓 */
+    /* ✨ 修改：標題與按鈕的排版 */
     .hm-header-main { display: flex; justify-content: space-between; align-items: flex-start; width: 100%; gap: 10px; flex-wrap: wrap; }
-    
+    .hm-title-group { display: flex; flex-direction: column; gap: 4px; }
     .hm-title { display: flex; align-items: center; gap: 6px; font-size: 0.95rem; font-weight: bold; color: var(--accent-color); }
+    
+    /* 將按鈕推到最右邊 */
     .hm-toggle-btn {
+      margin-left: auto; /* ✨ 關鍵：把按鈕推到最右邊 */
       background: var(--input-bg); color: var(--text-muted); border: 1px solid var(--border-color);
       padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; cursor: pointer;
       display: inline-flex; align-items: center; gap: 4px; transition: all 0.2s ease;
     }
     .hm-toggle-btn:hover { color: var(--text-main); border-color: var(--accent-color); }
-    .hm-meta { font-size: 0.78rem; color: var(--text-hint); display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; margin-top: 6px; }
+    
+    .hm-meta { font-size: 0.75rem; color: var(--text-hint); display: block; margin-top: 0; line-height: 1.4; }
     .hm-months-container { display: flex; flex-direction: column; gap: 14px; width: 100%; }
     .hm-month-card { background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px 14px; }
     .hm-month-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding: 0 4px; }
@@ -251,39 +255,43 @@
       </div>
     </div>
 
-    <!-- ✨ 行駛日期熱點分佈 (加上提示文字) -->
+    <!-- ✨ 行駛日期熱點分佈 -->
     <div class="hm-widget" id="hm-widget">
       <div class="hm-header" id="hm-header">
         <div class="hm-header-main">
-          <div class="hm-title"><span>行駛日期熱點分佈</span></div>
-          <div class="hm-meta" style="margin-top: 0; font-size: 0.75rem; text-align: right; line-height: 1.4;">
-            可點擊日期，選取車次，自動定位至該車次<br>
-            或點擊「查看該日發車時段」
+          <!-- 左邊：標題 + 小字 -->
+          <div class="hm-title-group">
+            <div class="hm-title"><span>行駛日期熱點分佈</span></div>
+            <div class="hm-meta">
+              可點擊日期，選取車次，自動定位至該車次<br>
+              或點擊「查看該日發車時段」
+            </div>
           </div>
+          <!-- 右邊：展開/收合按鈕 -->
+          <button type="button" class="hm-toggle-btn" onclick="toggleHeatmap()" id="hm-toggle-btn">
+            <span id="hm-toggle-text">展開</span> <span id="hm-toggle-icon">▼</span>
+          </button>
         </div>
       </div>
-      <div class="hm-body" id="hm-body" style="display: none;">
+      <div class="hm-body" id="hm-body" style="display: none; margin-top: 12px;">
         <div class="hm-months-container" id="hm-months-container"></div>
         <div class="hm-legend" id="hm-legend"></div>
       </div>
-      <div style="margin-top: 10px; text-align: right;">
-        <button type="button" class="hm-toggle-btn" onclick="toggleHeatmap()" id="hm-toggle-btn">
-          <span id="hm-toggle-text">展開</span> <span id="hm-toggle-icon">▼</span>
-        </button>
-      </div>
     </div>
 
-    <!-- ✨ 發車時段分佈 (加上提示文字與關閉按鈕) -->
+    <!-- ✨ 發車時段分佈 -->
     <div class="hm-widget" id="time-dist-widget" style="display: none;">
       <div class="hm-header" style="margin-bottom: 12px;">
         <div class="hm-header-main">
-          <div class="hm-title"><span id="time-dist-title">發車時段分佈</span></div>
-          <div style="display: flex; align-items: center; gap: 12px;">
-            <div class="hm-meta" style="margin-top: 0; font-size: 0.75rem; text-align: right;">
+          <!-- 左邊：標題 + 小字 -->
+          <div class="hm-title-group">
+            <div class="hm-title"><span id="time-dist-title">發車時段分佈</span></div>
+            <div class="hm-meta">
               可點擊時間，選取車次，自動定位至該車次
             </div>
-            <button type="button" class="hm-toggle-btn" onclick="closeTimeDist()">✕ 關閉</button>
           </div>
+          <!-- 右邊：關閉按鈕 -->
+          <button type="button" class="hm-toggle-btn" onclick="closeTimeDist()">✕ 關閉</button>
         </div>
       </div>
       <div class="hm-body" id="time-dist-body"></div>
