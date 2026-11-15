@@ -381,6 +381,28 @@
       return '#4BE13A';
     }
 
+    // 熱點日曆每格的色條：每個車種一條，顏色不重複。依圖例順序排列。
+    const HM_TYPE_SAMPLES = ['普悠瑪', '太魯閣', '自強(3000)', '自強', '莒光', '區間'];
+
+    function buildHeatmapBars(trains) {
+      const order = HM_TYPE_SAMPLES.map(s => getTrainTypeColor(s));
+      const rank = c => { const i = order.indexOf(c); return i === -1 ? order.length : i; };
+
+      const groups = new Map();
+      trains.forEach(t => {
+        if (!groups.has(t.color)) groups.set(t.color, []);
+        groups.get(t.color).push(t);
+      });
+
+      return Array.from(groups.keys())
+        .sort((a, b) => rank(a) - rank(b))
+        .map(color => {
+          const g = groups.get(color);
+          return `<span class="hm-bar" style="background:${color};" title="${g[0].type}（${g.length}班）"></span>`;
+        })
+        .join('');
+    }
+
     function getTrainIcon(typeStr) {
       if (!typeStr) return 'default.svg';
 
@@ -874,9 +896,7 @@
           const trainsOnThisDay = dateMap[fullDateStr];
           
           if (trainsOnThisDay && trainsOnThisDay.length > 0) {
-            const barsHTML = trainsOnThisDay.slice(0, 4).map(t => 
-              `<span class="hm-bar" style="background:${t.color};" title="${t.trainNo}次 (${t.type})"></span>`
-            ).join('');
+            const barsHTML = buildHeatmapBars(trainsOnThisDay);
             
             const encodedTrains = encodeURIComponent(JSON.stringify(trainsOnThisDay));
             
