@@ -197,7 +197,7 @@
     ]
   },
   "2026-11-15": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": [
       [
         "4023",
@@ -394,19 +394,19 @@
     ]
   },
   "2026-11-16": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": []
   },
   "2026-11-17": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": []
   },
   "2026-11-18": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": []
   },
   "2026-11-19": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": [
       [
         "3348",
@@ -613,11 +613,282 @@
     ]
   },
   "2026-11-20": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
-    "results": []
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
+    "results": [
+      [
+        "5181",
+        5181,
+        "2026-11-20",
+        "七堵",
+        "16:41",
+        "潮州",
+        "22:49",
+        "+",
+        [
+          {
+            "station": "七堵",
+            "arrival": "16:41",
+            "departure": "16:41"
+          },
+          {
+            "station": "松山",
+            "arrival": "16:58",
+            "departure": "16:59"
+          },
+          {
+            "station": "臺北",
+            "arrival": "17:06",
+            "departure": "17:09"
+          },
+          {
+            "station": "板橋",
+            "arrival": "17:17",
+            "departure": "17:19"
+          },
+          {
+            "station": "桃園",
+            "arrival": "17:39",
+            "departure": "17:40"
+          },
+          {
+            "station": "中壢",
+            "arrival": "17:49",
+            "departure": "17:50"
+          },
+          {
+            "station": "新竹",
+            "arrival": "18:20",
+            "departure": "18:24"
+          },
+          {
+            "station": "竹南",
+            "arrival": "18:39",
+            "departure": "18:41"
+          },
+          {
+            "station": "苗栗",
+            "arrival": "18:53",
+            "departure": "18:54"
+          },
+          {
+            "station": "豐原",
+            "arrival": "19:19",
+            "departure": "19:21"
+          },
+          {
+            "station": "臺中",
+            "arrival": "19:31",
+            "departure": "19:35"
+          },
+          {
+            "station": "彰化",
+            "arrival": "19:49",
+            "departure": "19:51"
+          },
+          {
+            "station": "員林",
+            "arrival": "20:05",
+            "departure": "20:06"
+          },
+          {
+            "station": "斗六",
+            "arrival": "20:27",
+            "departure": "20:29"
+          },
+          {
+            "station": "嘉義",
+            "arrival": "20:48",
+            "departure": "20:50"
+          },
+          {
+            "station": "新營",
+            "arrival": "21:04",
+            "departure": "21:05"
+          },
+          {
+            "station": "臺南",
+            "arrival": "21:29",
+            "departure": "21:31"
+          },
+          {
+            "station": "新左營",
+            "arrival": "21:57",
+            "departure": "22:00"
+          },
+          {
+            "station": "高雄",
+            "arrival": "22:10",
+            "departure": "22:12"
+          },
+          {
+            "station": "鳳山",
+            "arrival": "22:18",
+            "departure": "22:20"
+          },
+          {
+            "station": "屏東",
+            "arrival": "22:33",
+            "departure": "22:36"
+          },
+          {
+            "station": "潮州",
+            "arrival": "22:49",
+            "departure": "22:53"
+          }
+        ],
+        "自強(推拉式自強號且無自行車車廂)",
+        "",
+        "山線",
+        [
+          "2026-11-20",
+          "2026-11-22",
+          "2026-12-04",
+          "2026-12-06",
+          "2026-12-11",
+          "2026-12-13",
+          "2026-12-18",
+          "2026-12-20"
+        ]
+      ],
+      [
+        "5182",
+        5182,
+        "2026-11-20",
+        "潮州",
+        "16:12",
+        "七堵",
+        "22:15",
+        "+",
+        [
+          {
+            "station": "潮州",
+            "arrival": "16:00",
+            "departure": "16:12"
+          },
+          {
+            "station": "屏東",
+            "arrival": "16:24",
+            "departure": "16:26"
+          },
+          {
+            "station": "鳳山",
+            "arrival": "16:37",
+            "departure": "16:39"
+          },
+          {
+            "station": "高雄",
+            "arrival": "16:45",
+            "departure": "16:50"
+          },
+          {
+            "station": "新左營",
+            "arrival": "16:58",
+            "departure": "17:00"
+          },
+          {
+            "station": "臺南",
+            "arrival": "17:25",
+            "departure": "17:28"
+          },
+          {
+            "station": "新營",
+            "arrival": "17:51",
+            "departure": "17:54"
+          },
+          {
+            "station": "嘉義",
+            "arrival": "18:10",
+            "departure": "18:13"
+          },
+          {
+            "station": "斗六",
+            "arrival": "18:33",
+            "departure": "18:35"
+          },
+          {
+            "station": "員林",
+            "arrival": "18:58",
+            "departure": "18:59"
+          },
+          {
+            "station": "彰化",
+            "arrival": "19:13",
+            "departure": "19:15"
+          },
+          {
+            "station": "臺中",
+            "arrival": "19:29",
+            "departure": "19:31"
+          },
+          {
+            "station": "豐原",
+            "arrival": "19:41",
+            "departure": "19:42"
+          },
+          {
+            "station": "苗栗",
+            "arrival": "20:07",
+            "departure": "20:08"
+          },
+          {
+            "station": "竹南",
+            "arrival": "20:18",
+            "departure": "20:19"
+          },
+          {
+            "station": "新竹",
+            "arrival": "20:33",
+            "departure": "20:35"
+          },
+          {
+            "station": "中壢",
+            "arrival": "21:02",
+            "departure": "21:03"
+          },
+          {
+            "station": "桃園",
+            "arrival": "21:12",
+            "departure": "21:14"
+          },
+          {
+            "station": "板橋",
+            "arrival": "21:34",
+            "departure": "21:36"
+          },
+          {
+            "station": "臺北",
+            "arrival": "21:45",
+            "departure": "21:48"
+          },
+          {
+            "station": "松山",
+            "arrival": "21:55",
+            "departure": "21:56"
+          },
+          {
+            "station": "七堵",
+            "arrival": "22:15",
+            "departure": "22:15"
+          }
+        ],
+        "自強(推拉式自強號且無自行車車廂)",
+        "",
+        "山線",
+        [
+          "2026-11-20",
+          "2026-11-22",
+          "2026-12-04",
+          "2026-12-06",
+          "2026-12-11",
+          "2026-12-13",
+          "2026-12-18",
+          "2026-12-20"
+        ]
+      ]
+    ]
   },
   "2026-11-21": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": [
       [
         "3348",
@@ -1012,11 +1283,82 @@
         "※配合「2026草嶺古道芒花季」活動，本次車於11月14-15、21-22、28-29日及12月5-6、12-13日(共10天)增停【大里站】。",
         "東部幹線",
         []
+      ],
+      [
+        "5262",
+        5262,
+        "2026-11-21",
+        "樹林",
+        "09:30",
+        "臺東",
+        "14:26",
+        "+",
+        [
+          {
+            "station": "樹林",
+            "arrival": "09:27",
+            "departure": "09:30"
+          },
+          {
+            "station": "板橋",
+            "arrival": "09:37",
+            "departure": "09:38"
+          },
+          {
+            "station": "臺北",
+            "arrival": "09:46",
+            "departure": "09:50"
+          },
+          {
+            "station": "松山",
+            "arrival": "09:56",
+            "departure": "09:57"
+          },
+          {
+            "station": "花蓮",
+            "arrival": "11:57",
+            "departure": "12:01"
+          },
+          {
+            "station": "瑞穗",
+            "arrival": "12:38",
+            "departure": "12:40"
+          },
+          {
+            "station": "玉里",
+            "arrival": "13:06",
+            "departure": "13:11"
+          },
+          {
+            "station": "池上",
+            "arrival": "13:37",
+            "departure": "13:38"
+          },
+          {
+            "station": "關山",
+            "arrival": "13:54",
+            "departure": "13:55"
+          },
+          {
+            "station": "臺東",
+            "arrival": "14:26",
+            "departure": "14:26"
+          }
+        ],
+        "太魯閣(太魯閣)",
+        "",
+        "東部幹線",
+        [
+          "2026-11-21",
+          "2026-12-05",
+          "2026-12-12",
+          "2026-12-19"
+        ]
       ]
     ]
   },
   "2026-11-22": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": [
       [
         "3348",
@@ -1411,27 +1753,368 @@
         "※配合「2026草嶺古道芒花季」活動，本次車於11月14-15、21-22、28-29日及12月5-6、12-13日(共10天)增停【大里站】。",
         "東部幹線",
         []
+      ],
+      [
+        "5181",
+        5181,
+        "2026-11-22",
+        "七堵",
+        "16:41",
+        "潮州",
+        "22:49",
+        "+",
+        [
+          {
+            "station": "七堵",
+            "arrival": "16:41",
+            "departure": "16:41"
+          },
+          {
+            "station": "松山",
+            "arrival": "16:58",
+            "departure": "16:59"
+          },
+          {
+            "station": "臺北",
+            "arrival": "17:06",
+            "departure": "17:09"
+          },
+          {
+            "station": "板橋",
+            "arrival": "17:17",
+            "departure": "17:19"
+          },
+          {
+            "station": "桃園",
+            "arrival": "17:39",
+            "departure": "17:40"
+          },
+          {
+            "station": "中壢",
+            "arrival": "17:49",
+            "departure": "17:50"
+          },
+          {
+            "station": "新竹",
+            "arrival": "18:20",
+            "departure": "18:24"
+          },
+          {
+            "station": "竹南",
+            "arrival": "18:39",
+            "departure": "18:41"
+          },
+          {
+            "station": "苗栗",
+            "arrival": "18:53",
+            "departure": "18:54"
+          },
+          {
+            "station": "豐原",
+            "arrival": "19:19",
+            "departure": "19:21"
+          },
+          {
+            "station": "臺中",
+            "arrival": "19:31",
+            "departure": "19:35"
+          },
+          {
+            "station": "彰化",
+            "arrival": "19:49",
+            "departure": "19:51"
+          },
+          {
+            "station": "員林",
+            "arrival": "20:05",
+            "departure": "20:06"
+          },
+          {
+            "station": "斗六",
+            "arrival": "20:27",
+            "departure": "20:29"
+          },
+          {
+            "station": "嘉義",
+            "arrival": "20:48",
+            "departure": "20:50"
+          },
+          {
+            "station": "新營",
+            "arrival": "21:04",
+            "departure": "21:05"
+          },
+          {
+            "station": "臺南",
+            "arrival": "21:29",
+            "departure": "21:31"
+          },
+          {
+            "station": "新左營",
+            "arrival": "21:57",
+            "departure": "22:00"
+          },
+          {
+            "station": "高雄",
+            "arrival": "22:10",
+            "departure": "22:12"
+          },
+          {
+            "station": "鳳山",
+            "arrival": "22:18",
+            "departure": "22:20"
+          },
+          {
+            "station": "屏東",
+            "arrival": "22:33",
+            "departure": "22:36"
+          },
+          {
+            "station": "潮州",
+            "arrival": "22:49",
+            "departure": "22:53"
+          }
+        ],
+        "自強(推拉式自強號且無自行車車廂)",
+        "",
+        "山線",
+        [
+          "2026-11-20",
+          "2026-11-22",
+          "2026-12-04",
+          "2026-12-06",
+          "2026-12-11",
+          "2026-12-13",
+          "2026-12-18",
+          "2026-12-20"
+        ]
+      ],
+      [
+        "5182",
+        5182,
+        "2026-11-22",
+        "潮州",
+        "16:12",
+        "七堵",
+        "22:15",
+        "+",
+        [
+          {
+            "station": "潮州",
+            "arrival": "16:00",
+            "departure": "16:12"
+          },
+          {
+            "station": "屏東",
+            "arrival": "16:24",
+            "departure": "16:26"
+          },
+          {
+            "station": "鳳山",
+            "arrival": "16:37",
+            "departure": "16:39"
+          },
+          {
+            "station": "高雄",
+            "arrival": "16:45",
+            "departure": "16:50"
+          },
+          {
+            "station": "新左營",
+            "arrival": "16:58",
+            "departure": "17:00"
+          },
+          {
+            "station": "臺南",
+            "arrival": "17:25",
+            "departure": "17:28"
+          },
+          {
+            "station": "新營",
+            "arrival": "17:51",
+            "departure": "17:54"
+          },
+          {
+            "station": "嘉義",
+            "arrival": "18:10",
+            "departure": "18:13"
+          },
+          {
+            "station": "斗六",
+            "arrival": "18:33",
+            "departure": "18:35"
+          },
+          {
+            "station": "員林",
+            "arrival": "18:58",
+            "departure": "18:59"
+          },
+          {
+            "station": "彰化",
+            "arrival": "19:13",
+            "departure": "19:15"
+          },
+          {
+            "station": "臺中",
+            "arrival": "19:29",
+            "departure": "19:31"
+          },
+          {
+            "station": "豐原",
+            "arrival": "19:41",
+            "departure": "19:42"
+          },
+          {
+            "station": "苗栗",
+            "arrival": "20:07",
+            "departure": "20:08"
+          },
+          {
+            "station": "竹南",
+            "arrival": "20:18",
+            "departure": "20:19"
+          },
+          {
+            "station": "新竹",
+            "arrival": "20:33",
+            "departure": "20:35"
+          },
+          {
+            "station": "中壢",
+            "arrival": "21:02",
+            "departure": "21:03"
+          },
+          {
+            "station": "桃園",
+            "arrival": "21:12",
+            "departure": "21:14"
+          },
+          {
+            "station": "板橋",
+            "arrival": "21:34",
+            "departure": "21:36"
+          },
+          {
+            "station": "臺北",
+            "arrival": "21:45",
+            "departure": "21:48"
+          },
+          {
+            "station": "松山",
+            "arrival": "21:55",
+            "departure": "21:56"
+          },
+          {
+            "station": "七堵",
+            "arrival": "22:15",
+            "departure": "22:15"
+          }
+        ],
+        "自強(推拉式自強號且無自行車車廂)",
+        "",
+        "山線",
+        [
+          "2026-11-20",
+          "2026-11-22",
+          "2026-12-04",
+          "2026-12-06",
+          "2026-12-11",
+          "2026-12-13",
+          "2026-12-18",
+          "2026-12-20"
+        ]
+      ],
+      [
+        "5263",
+        5263,
+        "2026-11-22",
+        "臺東",
+        "16:42",
+        "樹林",
+        "21:23",
+        "+",
+        [
+          {
+            "station": "臺東",
+            "arrival": "16:42",
+            "departure": "16:42"
+          },
+          {
+            "station": "關山",
+            "arrival": "17:07",
+            "departure": "17:08"
+          },
+          {
+            "station": "池上",
+            "arrival": "17:24",
+            "departure": "17:25"
+          },
+          {
+            "station": "玉里",
+            "arrival": "17:40",
+            "departure": "17:42"
+          },
+          {
+            "station": "瑞穗",
+            "arrival": "17:54",
+            "departure": "17:56"
+          },
+          {
+            "station": "花蓮",
+            "arrival": "18:44",
+            "departure": "18:47"
+          },
+          {
+            "station": "松山",
+            "arrival": "20:58",
+            "departure": "20:59"
+          },
+          {
+            "station": "臺北",
+            "arrival": "21:06",
+            "departure": "21:09"
+          },
+          {
+            "station": "板橋",
+            "arrival": "21:16",
+            "departure": "21:17"
+          },
+          {
+            "station": "樹林",
+            "arrival": "21:23",
+            "departure": "21:25"
+          }
+        ],
+        "太魯閣(太魯閣)",
+        "",
+        "東部幹線",
+        [
+          "2026-11-22",
+          "2026-12-06",
+          "2026-12-13",
+          "2026-12-20"
+        ]
       ]
     ]
   },
   "2026-11-23": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": []
   },
   "2026-11-24": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": []
   },
   "2026-11-25": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": []
   },
   "2026-11-26": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": []
   },
   "2026-11-27": {
-    "last_modified": "Sat, 14 Nov 2026 01:35:04 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": [
       [
         "5142",
@@ -2302,7 +2985,7 @@
     ]
   },
   "2026-11-28": {
-    "last_modified": "Sat, 14 Nov 2026 01:35:04 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": [
       [
         "4023",
@@ -3088,7 +3771,7 @@
     ]
   },
   "2026-11-29": {
-    "last_modified": "Sat, 14 Nov 2026 01:35:04 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": [
       [
         "4023",
@@ -4005,7 +4688,7 @@
     ]
   },
   "2026-11-30": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": [
       [
         "5107",
@@ -4211,23 +4894,294 @@
     ]
   },
   "2026-12-01": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": []
   },
   "2026-12-02": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": []
   },
   "2026-12-03": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": []
   },
   "2026-12-04": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
-    "results": []
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
+    "results": [
+      [
+        "5181",
+        5181,
+        "2026-12-04",
+        "七堵",
+        "16:41",
+        "潮州",
+        "22:49",
+        "+",
+        [
+          {
+            "station": "七堵",
+            "arrival": "16:41",
+            "departure": "16:41"
+          },
+          {
+            "station": "松山",
+            "arrival": "16:58",
+            "departure": "16:59"
+          },
+          {
+            "station": "臺北",
+            "arrival": "17:06",
+            "departure": "17:09"
+          },
+          {
+            "station": "板橋",
+            "arrival": "17:17",
+            "departure": "17:19"
+          },
+          {
+            "station": "桃園",
+            "arrival": "17:39",
+            "departure": "17:40"
+          },
+          {
+            "station": "中壢",
+            "arrival": "17:49",
+            "departure": "17:50"
+          },
+          {
+            "station": "新竹",
+            "arrival": "18:20",
+            "departure": "18:24"
+          },
+          {
+            "station": "竹南",
+            "arrival": "18:39",
+            "departure": "18:41"
+          },
+          {
+            "station": "苗栗",
+            "arrival": "18:53",
+            "departure": "18:54"
+          },
+          {
+            "station": "豐原",
+            "arrival": "19:19",
+            "departure": "19:21"
+          },
+          {
+            "station": "臺中",
+            "arrival": "19:31",
+            "departure": "19:35"
+          },
+          {
+            "station": "彰化",
+            "arrival": "19:49",
+            "departure": "19:51"
+          },
+          {
+            "station": "員林",
+            "arrival": "20:05",
+            "departure": "20:06"
+          },
+          {
+            "station": "斗六",
+            "arrival": "20:27",
+            "departure": "20:29"
+          },
+          {
+            "station": "嘉義",
+            "arrival": "20:48",
+            "departure": "20:50"
+          },
+          {
+            "station": "新營",
+            "arrival": "21:04",
+            "departure": "21:05"
+          },
+          {
+            "station": "臺南",
+            "arrival": "21:29",
+            "departure": "21:31"
+          },
+          {
+            "station": "新左營",
+            "arrival": "21:57",
+            "departure": "22:00"
+          },
+          {
+            "station": "高雄",
+            "arrival": "22:10",
+            "departure": "22:12"
+          },
+          {
+            "station": "鳳山",
+            "arrival": "22:18",
+            "departure": "22:20"
+          },
+          {
+            "station": "屏東",
+            "arrival": "22:33",
+            "departure": "22:36"
+          },
+          {
+            "station": "潮州",
+            "arrival": "22:49",
+            "departure": "22:53"
+          }
+        ],
+        "自強(推拉式自強號且無自行車車廂)",
+        "",
+        "山線",
+        [
+          "2026-11-20",
+          "2026-11-22",
+          "2026-12-04",
+          "2026-12-06",
+          "2026-12-11",
+          "2026-12-13",
+          "2026-12-18",
+          "2026-12-20"
+        ]
+      ],
+      [
+        "5182",
+        5182,
+        "2026-12-04",
+        "潮州",
+        "16:12",
+        "七堵",
+        "22:15",
+        "+",
+        [
+          {
+            "station": "潮州",
+            "arrival": "16:00",
+            "departure": "16:12"
+          },
+          {
+            "station": "屏東",
+            "arrival": "16:24",
+            "departure": "16:26"
+          },
+          {
+            "station": "鳳山",
+            "arrival": "16:37",
+            "departure": "16:39"
+          },
+          {
+            "station": "高雄",
+            "arrival": "16:45",
+            "departure": "16:50"
+          },
+          {
+            "station": "新左營",
+            "arrival": "16:58",
+            "departure": "17:00"
+          },
+          {
+            "station": "臺南",
+            "arrival": "17:25",
+            "departure": "17:28"
+          },
+          {
+            "station": "新營",
+            "arrival": "17:51",
+            "departure": "17:54"
+          },
+          {
+            "station": "嘉義",
+            "arrival": "18:10",
+            "departure": "18:13"
+          },
+          {
+            "station": "斗六",
+            "arrival": "18:33",
+            "departure": "18:35"
+          },
+          {
+            "station": "員林",
+            "arrival": "18:58",
+            "departure": "18:59"
+          },
+          {
+            "station": "彰化",
+            "arrival": "19:13",
+            "departure": "19:15"
+          },
+          {
+            "station": "臺中",
+            "arrival": "19:29",
+            "departure": "19:31"
+          },
+          {
+            "station": "豐原",
+            "arrival": "19:41",
+            "departure": "19:42"
+          },
+          {
+            "station": "苗栗",
+            "arrival": "20:07",
+            "departure": "20:08"
+          },
+          {
+            "station": "竹南",
+            "arrival": "20:18",
+            "departure": "20:19"
+          },
+          {
+            "station": "新竹",
+            "arrival": "20:33",
+            "departure": "20:35"
+          },
+          {
+            "station": "中壢",
+            "arrival": "21:02",
+            "departure": "21:03"
+          },
+          {
+            "station": "桃園",
+            "arrival": "21:12",
+            "departure": "21:14"
+          },
+          {
+            "station": "板橋",
+            "arrival": "21:34",
+            "departure": "21:36"
+          },
+          {
+            "station": "臺北",
+            "arrival": "21:45",
+            "departure": "21:48"
+          },
+          {
+            "station": "松山",
+            "arrival": "21:55",
+            "departure": "21:56"
+          },
+          {
+            "station": "七堵",
+            "arrival": "22:15",
+            "departure": "22:15"
+          }
+        ],
+        "自強(推拉式自強號且無自行車車廂)",
+        "",
+        "山線",
+        [
+          "2026-11-20",
+          "2026-11-22",
+          "2026-12-04",
+          "2026-12-06",
+          "2026-12-11",
+          "2026-12-13",
+          "2026-12-18",
+          "2026-12-20"
+        ]
+      ]
+    ]
   },
   "2026-12-05": {
-    "last_modified": "Sat, 14 Nov 2026 01:35:04 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": [
       [
         "214",
@@ -5399,7 +6353,7 @@
     ]
   },
   "2026-12-06": {
-    "last_modified": "Sat, 14 Nov 2026 01:35:04 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": [
       [
         "3348",
@@ -6139,27 +7093,298 @@
     ]
   },
   "2026-12-07": {
-    "last_modified": "Sat, 14 Nov 2026 01:35:04 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": []
   },
   "2026-12-08": {
-    "last_modified": "Sat, 14 Nov 2026 01:35:04 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": []
   },
   "2026-12-09": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": []
   },
   "2026-12-10": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": []
   },
   "2026-12-11": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
-    "results": []
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
+    "results": [
+      [
+        "5181",
+        5181,
+        "2026-12-11",
+        "七堵",
+        "16:41",
+        "潮州",
+        "22:49",
+        "+",
+        [
+          {
+            "station": "七堵",
+            "arrival": "16:41",
+            "departure": "16:41"
+          },
+          {
+            "station": "松山",
+            "arrival": "16:58",
+            "departure": "16:59"
+          },
+          {
+            "station": "臺北",
+            "arrival": "17:06",
+            "departure": "17:09"
+          },
+          {
+            "station": "板橋",
+            "arrival": "17:17",
+            "departure": "17:19"
+          },
+          {
+            "station": "桃園",
+            "arrival": "17:39",
+            "departure": "17:40"
+          },
+          {
+            "station": "中壢",
+            "arrival": "17:49",
+            "departure": "17:50"
+          },
+          {
+            "station": "新竹",
+            "arrival": "18:20",
+            "departure": "18:24"
+          },
+          {
+            "station": "竹南",
+            "arrival": "18:39",
+            "departure": "18:41"
+          },
+          {
+            "station": "苗栗",
+            "arrival": "18:53",
+            "departure": "18:54"
+          },
+          {
+            "station": "豐原",
+            "arrival": "19:19",
+            "departure": "19:21"
+          },
+          {
+            "station": "臺中",
+            "arrival": "19:31",
+            "departure": "19:35"
+          },
+          {
+            "station": "彰化",
+            "arrival": "19:49",
+            "departure": "19:51"
+          },
+          {
+            "station": "員林",
+            "arrival": "20:05",
+            "departure": "20:06"
+          },
+          {
+            "station": "斗六",
+            "arrival": "20:27",
+            "departure": "20:29"
+          },
+          {
+            "station": "嘉義",
+            "arrival": "20:48",
+            "departure": "20:50"
+          },
+          {
+            "station": "新營",
+            "arrival": "21:04",
+            "departure": "21:05"
+          },
+          {
+            "station": "臺南",
+            "arrival": "21:29",
+            "departure": "21:31"
+          },
+          {
+            "station": "新左營",
+            "arrival": "21:57",
+            "departure": "22:00"
+          },
+          {
+            "station": "高雄",
+            "arrival": "22:10",
+            "departure": "22:12"
+          },
+          {
+            "station": "鳳山",
+            "arrival": "22:18",
+            "departure": "22:20"
+          },
+          {
+            "station": "屏東",
+            "arrival": "22:33",
+            "departure": "22:36"
+          },
+          {
+            "station": "潮州",
+            "arrival": "22:49",
+            "departure": "22:53"
+          }
+        ],
+        "自強(推拉式自強號且無自行車車廂)",
+        "",
+        "山線",
+        [
+          "2026-11-20",
+          "2026-11-22",
+          "2026-12-04",
+          "2026-12-06",
+          "2026-12-11",
+          "2026-12-13",
+          "2026-12-18",
+          "2026-12-20"
+        ]
+      ],
+      [
+        "5182",
+        5182,
+        "2026-12-11",
+        "潮州",
+        "16:12",
+        "七堵",
+        "22:15",
+        "+",
+        [
+          {
+            "station": "潮州",
+            "arrival": "16:00",
+            "departure": "16:12"
+          },
+          {
+            "station": "屏東",
+            "arrival": "16:24",
+            "departure": "16:26"
+          },
+          {
+            "station": "鳳山",
+            "arrival": "16:37",
+            "departure": "16:39"
+          },
+          {
+            "station": "高雄",
+            "arrival": "16:45",
+            "departure": "16:50"
+          },
+          {
+            "station": "新左營",
+            "arrival": "16:58",
+            "departure": "17:00"
+          },
+          {
+            "station": "臺南",
+            "arrival": "17:25",
+            "departure": "17:28"
+          },
+          {
+            "station": "新營",
+            "arrival": "17:51",
+            "departure": "17:54"
+          },
+          {
+            "station": "嘉義",
+            "arrival": "18:10",
+            "departure": "18:13"
+          },
+          {
+            "station": "斗六",
+            "arrival": "18:33",
+            "departure": "18:35"
+          },
+          {
+            "station": "員林",
+            "arrival": "18:58",
+            "departure": "18:59"
+          },
+          {
+            "station": "彰化",
+            "arrival": "19:13",
+            "departure": "19:15"
+          },
+          {
+            "station": "臺中",
+            "arrival": "19:29",
+            "departure": "19:31"
+          },
+          {
+            "station": "豐原",
+            "arrival": "19:41",
+            "departure": "19:42"
+          },
+          {
+            "station": "苗栗",
+            "arrival": "20:07",
+            "departure": "20:08"
+          },
+          {
+            "station": "竹南",
+            "arrival": "20:18",
+            "departure": "20:19"
+          },
+          {
+            "station": "新竹",
+            "arrival": "20:33",
+            "departure": "20:35"
+          },
+          {
+            "station": "中壢",
+            "arrival": "21:02",
+            "departure": "21:03"
+          },
+          {
+            "station": "桃園",
+            "arrival": "21:12",
+            "departure": "21:14"
+          },
+          {
+            "station": "板橋",
+            "arrival": "21:34",
+            "departure": "21:36"
+          },
+          {
+            "station": "臺北",
+            "arrival": "21:45",
+            "departure": "21:48"
+          },
+          {
+            "station": "松山",
+            "arrival": "21:55",
+            "departure": "21:56"
+          },
+          {
+            "station": "七堵",
+            "arrival": "22:15",
+            "departure": "22:15"
+          }
+        ],
+        "自強(推拉式自強號且無自行車車廂)",
+        "",
+        "山線",
+        [
+          "2026-11-20",
+          "2026-11-22",
+          "2026-12-04",
+          "2026-12-06",
+          "2026-12-11",
+          "2026-12-13",
+          "2026-12-18",
+          "2026-12-20"
+        ]
+      ]
+    ]
   },
   "2026-12-12": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": [
       [
         "4023",
@@ -6352,11 +7577,82 @@
         "※配合「2026草嶺古道芒花季」活動，本次車於11月14-15、21-22、28-29日及12月5-6、12-13日(共10天)增停【大里站】。",
         "東部幹線",
         []
+      ],
+      [
+        "5262",
+        5262,
+        "2026-12-12",
+        "樹林",
+        "09:30",
+        "臺東",
+        "14:26",
+        "+",
+        [
+          {
+            "station": "樹林",
+            "arrival": "09:27",
+            "departure": "09:30"
+          },
+          {
+            "station": "板橋",
+            "arrival": "09:37",
+            "departure": "09:38"
+          },
+          {
+            "station": "臺北",
+            "arrival": "09:46",
+            "departure": "09:50"
+          },
+          {
+            "station": "松山",
+            "arrival": "09:56",
+            "departure": "09:57"
+          },
+          {
+            "station": "花蓮",
+            "arrival": "11:57",
+            "departure": "12:01"
+          },
+          {
+            "station": "瑞穗",
+            "arrival": "12:38",
+            "departure": "12:40"
+          },
+          {
+            "station": "玉里",
+            "arrival": "13:06",
+            "departure": "13:11"
+          },
+          {
+            "station": "池上",
+            "arrival": "13:37",
+            "departure": "13:38"
+          },
+          {
+            "station": "關山",
+            "arrival": "13:54",
+            "departure": "13:55"
+          },
+          {
+            "station": "臺東",
+            "arrival": "14:26",
+            "departure": "14:26"
+          }
+        ],
+        "太魯閣(太魯閣)",
+        "",
+        "東部幹線",
+        [
+          "2026-11-21",
+          "2026-12-05",
+          "2026-12-12",
+          "2026-12-19"
+        ]
       ]
     ]
   },
   "2026-12-13": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": [
       [
         "4023",
@@ -6549,71 +7845,1097 @@
         "※配合「2026草嶺古道芒花季」活動，本次車於11月14-15、21-22、28-29日及12月5-6、12-13日(共10天)增停【大里站】。",
         "東部幹線",
         []
+      ],
+      [
+        "5181",
+        5181,
+        "2026-12-13",
+        "七堵",
+        "16:41",
+        "潮州",
+        "22:49",
+        "+",
+        [
+          {
+            "station": "七堵",
+            "arrival": "16:41",
+            "departure": "16:41"
+          },
+          {
+            "station": "松山",
+            "arrival": "16:58",
+            "departure": "16:59"
+          },
+          {
+            "station": "臺北",
+            "arrival": "17:06",
+            "departure": "17:09"
+          },
+          {
+            "station": "板橋",
+            "arrival": "17:17",
+            "departure": "17:19"
+          },
+          {
+            "station": "桃園",
+            "arrival": "17:39",
+            "departure": "17:40"
+          },
+          {
+            "station": "中壢",
+            "arrival": "17:49",
+            "departure": "17:50"
+          },
+          {
+            "station": "新竹",
+            "arrival": "18:20",
+            "departure": "18:24"
+          },
+          {
+            "station": "竹南",
+            "arrival": "18:39",
+            "departure": "18:41"
+          },
+          {
+            "station": "苗栗",
+            "arrival": "18:53",
+            "departure": "18:54"
+          },
+          {
+            "station": "豐原",
+            "arrival": "19:19",
+            "departure": "19:21"
+          },
+          {
+            "station": "臺中",
+            "arrival": "19:31",
+            "departure": "19:35"
+          },
+          {
+            "station": "彰化",
+            "arrival": "19:49",
+            "departure": "19:51"
+          },
+          {
+            "station": "員林",
+            "arrival": "20:05",
+            "departure": "20:06"
+          },
+          {
+            "station": "斗六",
+            "arrival": "20:27",
+            "departure": "20:29"
+          },
+          {
+            "station": "嘉義",
+            "arrival": "20:48",
+            "departure": "20:50"
+          },
+          {
+            "station": "新營",
+            "arrival": "21:04",
+            "departure": "21:05"
+          },
+          {
+            "station": "臺南",
+            "arrival": "21:29",
+            "departure": "21:31"
+          },
+          {
+            "station": "新左營",
+            "arrival": "21:57",
+            "departure": "22:00"
+          },
+          {
+            "station": "高雄",
+            "arrival": "22:10",
+            "departure": "22:12"
+          },
+          {
+            "station": "鳳山",
+            "arrival": "22:18",
+            "departure": "22:20"
+          },
+          {
+            "station": "屏東",
+            "arrival": "22:33",
+            "departure": "22:36"
+          },
+          {
+            "station": "潮州",
+            "arrival": "22:49",
+            "departure": "22:53"
+          }
+        ],
+        "自強(推拉式自強號且無自行車車廂)",
+        "",
+        "山線",
+        [
+          "2026-11-20",
+          "2026-11-22",
+          "2026-12-04",
+          "2026-12-06",
+          "2026-12-11",
+          "2026-12-13",
+          "2026-12-18",
+          "2026-12-20"
+        ]
+      ],
+      [
+        "5182",
+        5182,
+        "2026-12-13",
+        "潮州",
+        "16:12",
+        "七堵",
+        "22:15",
+        "+",
+        [
+          {
+            "station": "潮州",
+            "arrival": "16:00",
+            "departure": "16:12"
+          },
+          {
+            "station": "屏東",
+            "arrival": "16:24",
+            "departure": "16:26"
+          },
+          {
+            "station": "鳳山",
+            "arrival": "16:37",
+            "departure": "16:39"
+          },
+          {
+            "station": "高雄",
+            "arrival": "16:45",
+            "departure": "16:50"
+          },
+          {
+            "station": "新左營",
+            "arrival": "16:58",
+            "departure": "17:00"
+          },
+          {
+            "station": "臺南",
+            "arrival": "17:25",
+            "departure": "17:28"
+          },
+          {
+            "station": "新營",
+            "arrival": "17:51",
+            "departure": "17:54"
+          },
+          {
+            "station": "嘉義",
+            "arrival": "18:10",
+            "departure": "18:13"
+          },
+          {
+            "station": "斗六",
+            "arrival": "18:33",
+            "departure": "18:35"
+          },
+          {
+            "station": "員林",
+            "arrival": "18:58",
+            "departure": "18:59"
+          },
+          {
+            "station": "彰化",
+            "arrival": "19:13",
+            "departure": "19:15"
+          },
+          {
+            "station": "臺中",
+            "arrival": "19:29",
+            "departure": "19:31"
+          },
+          {
+            "station": "豐原",
+            "arrival": "19:41",
+            "departure": "19:42"
+          },
+          {
+            "station": "苗栗",
+            "arrival": "20:07",
+            "departure": "20:08"
+          },
+          {
+            "station": "竹南",
+            "arrival": "20:18",
+            "departure": "20:19"
+          },
+          {
+            "station": "新竹",
+            "arrival": "20:33",
+            "departure": "20:35"
+          },
+          {
+            "station": "中壢",
+            "arrival": "21:02",
+            "departure": "21:03"
+          },
+          {
+            "station": "桃園",
+            "arrival": "21:12",
+            "departure": "21:14"
+          },
+          {
+            "station": "板橋",
+            "arrival": "21:34",
+            "departure": "21:36"
+          },
+          {
+            "station": "臺北",
+            "arrival": "21:45",
+            "departure": "21:48"
+          },
+          {
+            "station": "松山",
+            "arrival": "21:55",
+            "departure": "21:56"
+          },
+          {
+            "station": "七堵",
+            "arrival": "22:15",
+            "departure": "22:15"
+          }
+        ],
+        "自強(推拉式自強號且無自行車車廂)",
+        "",
+        "山線",
+        [
+          "2026-11-20",
+          "2026-11-22",
+          "2026-12-04",
+          "2026-12-06",
+          "2026-12-11",
+          "2026-12-13",
+          "2026-12-18",
+          "2026-12-20"
+        ]
+      ],
+      [
+        "5263",
+        5263,
+        "2026-12-13",
+        "臺東",
+        "16:42",
+        "樹林",
+        "21:23",
+        "+",
+        [
+          {
+            "station": "臺東",
+            "arrival": "16:42",
+            "departure": "16:42"
+          },
+          {
+            "station": "關山",
+            "arrival": "17:07",
+            "departure": "17:08"
+          },
+          {
+            "station": "池上",
+            "arrival": "17:24",
+            "departure": "17:25"
+          },
+          {
+            "station": "玉里",
+            "arrival": "17:40",
+            "departure": "17:42"
+          },
+          {
+            "station": "瑞穗",
+            "arrival": "17:54",
+            "departure": "17:56"
+          },
+          {
+            "station": "花蓮",
+            "arrival": "18:44",
+            "departure": "18:47"
+          },
+          {
+            "station": "松山",
+            "arrival": "20:58",
+            "departure": "20:59"
+          },
+          {
+            "station": "臺北",
+            "arrival": "21:06",
+            "departure": "21:09"
+          },
+          {
+            "station": "板橋",
+            "arrival": "21:16",
+            "departure": "21:17"
+          },
+          {
+            "station": "樹林",
+            "arrival": "21:23",
+            "departure": "21:25"
+          }
+        ],
+        "太魯閣(太魯閣)",
+        "",
+        "東部幹線",
+        [
+          "2026-11-22",
+          "2026-12-06",
+          "2026-12-13",
+          "2026-12-20"
+        ]
       ]
     ]
   },
   "2026-12-14": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": []
   },
   "2026-12-15": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": []
   },
   "2026-12-16": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": []
   },
   "2026-12-17": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": []
   },
   "2026-12-18": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
-    "results": []
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
+    "results": [
+      [
+        "5181",
+        5181,
+        "2026-12-18",
+        "七堵",
+        "16:41",
+        "潮州",
+        "22:49",
+        "+",
+        [
+          {
+            "station": "七堵",
+            "arrival": "16:41",
+            "departure": "16:41"
+          },
+          {
+            "station": "松山",
+            "arrival": "16:58",
+            "departure": "16:59"
+          },
+          {
+            "station": "臺北",
+            "arrival": "17:06",
+            "departure": "17:09"
+          },
+          {
+            "station": "板橋",
+            "arrival": "17:17",
+            "departure": "17:19"
+          },
+          {
+            "station": "桃園",
+            "arrival": "17:39",
+            "departure": "17:40"
+          },
+          {
+            "station": "中壢",
+            "arrival": "17:49",
+            "departure": "17:50"
+          },
+          {
+            "station": "新竹",
+            "arrival": "18:20",
+            "departure": "18:24"
+          },
+          {
+            "station": "竹南",
+            "arrival": "18:39",
+            "departure": "18:41"
+          },
+          {
+            "station": "苗栗",
+            "arrival": "18:53",
+            "departure": "18:54"
+          },
+          {
+            "station": "豐原",
+            "arrival": "19:19",
+            "departure": "19:21"
+          },
+          {
+            "station": "臺中",
+            "arrival": "19:31",
+            "departure": "19:35"
+          },
+          {
+            "station": "彰化",
+            "arrival": "19:49",
+            "departure": "19:51"
+          },
+          {
+            "station": "員林",
+            "arrival": "20:05",
+            "departure": "20:06"
+          },
+          {
+            "station": "斗六",
+            "arrival": "20:27",
+            "departure": "20:29"
+          },
+          {
+            "station": "嘉義",
+            "arrival": "20:48",
+            "departure": "20:50"
+          },
+          {
+            "station": "新營",
+            "arrival": "21:04",
+            "departure": "21:05"
+          },
+          {
+            "station": "臺南",
+            "arrival": "21:29",
+            "departure": "21:31"
+          },
+          {
+            "station": "新左營",
+            "arrival": "21:57",
+            "departure": "22:00"
+          },
+          {
+            "station": "高雄",
+            "arrival": "22:10",
+            "departure": "22:12"
+          },
+          {
+            "station": "鳳山",
+            "arrival": "22:18",
+            "departure": "22:20"
+          },
+          {
+            "station": "屏東",
+            "arrival": "22:33",
+            "departure": "22:36"
+          },
+          {
+            "station": "潮州",
+            "arrival": "22:49",
+            "departure": "22:53"
+          }
+        ],
+        "自強(推拉式自強號且無自行車車廂)",
+        "",
+        "山線",
+        [
+          "2026-11-20",
+          "2026-11-22",
+          "2026-12-04",
+          "2026-12-06",
+          "2026-12-11",
+          "2026-12-13",
+          "2026-12-18",
+          "2026-12-20"
+        ]
+      ],
+      [
+        "5182",
+        5182,
+        "2026-12-18",
+        "潮州",
+        "16:12",
+        "七堵",
+        "22:15",
+        "+",
+        [
+          {
+            "station": "潮州",
+            "arrival": "16:00",
+            "departure": "16:12"
+          },
+          {
+            "station": "屏東",
+            "arrival": "16:24",
+            "departure": "16:26"
+          },
+          {
+            "station": "鳳山",
+            "arrival": "16:37",
+            "departure": "16:39"
+          },
+          {
+            "station": "高雄",
+            "arrival": "16:45",
+            "departure": "16:50"
+          },
+          {
+            "station": "新左營",
+            "arrival": "16:58",
+            "departure": "17:00"
+          },
+          {
+            "station": "臺南",
+            "arrival": "17:25",
+            "departure": "17:28"
+          },
+          {
+            "station": "新營",
+            "arrival": "17:51",
+            "departure": "17:54"
+          },
+          {
+            "station": "嘉義",
+            "arrival": "18:10",
+            "departure": "18:13"
+          },
+          {
+            "station": "斗六",
+            "arrival": "18:33",
+            "departure": "18:35"
+          },
+          {
+            "station": "員林",
+            "arrival": "18:58",
+            "departure": "18:59"
+          },
+          {
+            "station": "彰化",
+            "arrival": "19:13",
+            "departure": "19:15"
+          },
+          {
+            "station": "臺中",
+            "arrival": "19:29",
+            "departure": "19:31"
+          },
+          {
+            "station": "豐原",
+            "arrival": "19:41",
+            "departure": "19:42"
+          },
+          {
+            "station": "苗栗",
+            "arrival": "20:07",
+            "departure": "20:08"
+          },
+          {
+            "station": "竹南",
+            "arrival": "20:18",
+            "departure": "20:19"
+          },
+          {
+            "station": "新竹",
+            "arrival": "20:33",
+            "departure": "20:35"
+          },
+          {
+            "station": "中壢",
+            "arrival": "21:02",
+            "departure": "21:03"
+          },
+          {
+            "station": "桃園",
+            "arrival": "21:12",
+            "departure": "21:14"
+          },
+          {
+            "station": "板橋",
+            "arrival": "21:34",
+            "departure": "21:36"
+          },
+          {
+            "station": "臺北",
+            "arrival": "21:45",
+            "departure": "21:48"
+          },
+          {
+            "station": "松山",
+            "arrival": "21:55",
+            "departure": "21:56"
+          },
+          {
+            "station": "七堵",
+            "arrival": "22:15",
+            "departure": "22:15"
+          }
+        ],
+        "自強(推拉式自強號且無自行車車廂)",
+        "",
+        "山線",
+        [
+          "2026-11-20",
+          "2026-11-22",
+          "2026-12-04",
+          "2026-12-06",
+          "2026-12-11",
+          "2026-12-13",
+          "2026-12-18",
+          "2026-12-20"
+        ]
+      ]
+    ]
   },
   "2026-12-19": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
-    "results": []
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
+    "results": [
+      [
+        "5262",
+        5262,
+        "2026-12-19",
+        "樹林",
+        "09:30",
+        "臺東",
+        "14:26",
+        "+",
+        [
+          {
+            "station": "樹林",
+            "arrival": "09:27",
+            "departure": "09:30"
+          },
+          {
+            "station": "板橋",
+            "arrival": "09:37",
+            "departure": "09:38"
+          },
+          {
+            "station": "臺北",
+            "arrival": "09:46",
+            "departure": "09:50"
+          },
+          {
+            "station": "松山",
+            "arrival": "09:56",
+            "departure": "09:57"
+          },
+          {
+            "station": "花蓮",
+            "arrival": "11:57",
+            "departure": "12:01"
+          },
+          {
+            "station": "瑞穗",
+            "arrival": "12:38",
+            "departure": "12:40"
+          },
+          {
+            "station": "玉里",
+            "arrival": "13:06",
+            "departure": "13:11"
+          },
+          {
+            "station": "池上",
+            "arrival": "13:37",
+            "departure": "13:38"
+          },
+          {
+            "station": "關山",
+            "arrival": "13:54",
+            "departure": "13:55"
+          },
+          {
+            "station": "臺東",
+            "arrival": "14:26",
+            "departure": "14:26"
+          }
+        ],
+        "太魯閣(太魯閣)",
+        "",
+        "東部幹線",
+        [
+          "2026-11-21",
+          "2026-12-05",
+          "2026-12-12",
+          "2026-12-19"
+        ]
+      ]
+    ]
   },
   "2026-12-20": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
-    "results": []
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
+    "results": [
+      [
+        "5181",
+        5181,
+        "2026-12-20",
+        "七堵",
+        "16:41",
+        "潮州",
+        "22:49",
+        "+",
+        [
+          {
+            "station": "七堵",
+            "arrival": "16:41",
+            "departure": "16:41"
+          },
+          {
+            "station": "松山",
+            "arrival": "16:58",
+            "departure": "16:59"
+          },
+          {
+            "station": "臺北",
+            "arrival": "17:06",
+            "departure": "17:09"
+          },
+          {
+            "station": "板橋",
+            "arrival": "17:17",
+            "departure": "17:19"
+          },
+          {
+            "station": "桃園",
+            "arrival": "17:39",
+            "departure": "17:40"
+          },
+          {
+            "station": "中壢",
+            "arrival": "17:49",
+            "departure": "17:50"
+          },
+          {
+            "station": "新竹",
+            "arrival": "18:20",
+            "departure": "18:24"
+          },
+          {
+            "station": "竹南",
+            "arrival": "18:39",
+            "departure": "18:41"
+          },
+          {
+            "station": "苗栗",
+            "arrival": "18:53",
+            "departure": "18:54"
+          },
+          {
+            "station": "豐原",
+            "arrival": "19:19",
+            "departure": "19:21"
+          },
+          {
+            "station": "臺中",
+            "arrival": "19:31",
+            "departure": "19:35"
+          },
+          {
+            "station": "彰化",
+            "arrival": "19:49",
+            "departure": "19:51"
+          },
+          {
+            "station": "員林",
+            "arrival": "20:05",
+            "departure": "20:06"
+          },
+          {
+            "station": "斗六",
+            "arrival": "20:27",
+            "departure": "20:29"
+          },
+          {
+            "station": "嘉義",
+            "arrival": "20:48",
+            "departure": "20:50"
+          },
+          {
+            "station": "新營",
+            "arrival": "21:04",
+            "departure": "21:05"
+          },
+          {
+            "station": "臺南",
+            "arrival": "21:29",
+            "departure": "21:31"
+          },
+          {
+            "station": "新左營",
+            "arrival": "21:57",
+            "departure": "22:00"
+          },
+          {
+            "station": "高雄",
+            "arrival": "22:10",
+            "departure": "22:12"
+          },
+          {
+            "station": "鳳山",
+            "arrival": "22:18",
+            "departure": "22:20"
+          },
+          {
+            "station": "屏東",
+            "arrival": "22:33",
+            "departure": "22:36"
+          },
+          {
+            "station": "潮州",
+            "arrival": "22:49",
+            "departure": "22:53"
+          }
+        ],
+        "自強(推拉式自強號且無自行車車廂)",
+        "",
+        "山線",
+        [
+          "2026-11-20",
+          "2026-11-22",
+          "2026-12-04",
+          "2026-12-06",
+          "2026-12-11",
+          "2026-12-13",
+          "2026-12-18",
+          "2026-12-20"
+        ]
+      ],
+      [
+        "5182",
+        5182,
+        "2026-12-20",
+        "潮州",
+        "16:12",
+        "七堵",
+        "22:15",
+        "+",
+        [
+          {
+            "station": "潮州",
+            "arrival": "16:00",
+            "departure": "16:12"
+          },
+          {
+            "station": "屏東",
+            "arrival": "16:24",
+            "departure": "16:26"
+          },
+          {
+            "station": "鳳山",
+            "arrival": "16:37",
+            "departure": "16:39"
+          },
+          {
+            "station": "高雄",
+            "arrival": "16:45",
+            "departure": "16:50"
+          },
+          {
+            "station": "新左營",
+            "arrival": "16:58",
+            "departure": "17:00"
+          },
+          {
+            "station": "臺南",
+            "arrival": "17:25",
+            "departure": "17:28"
+          },
+          {
+            "station": "新營",
+            "arrival": "17:51",
+            "departure": "17:54"
+          },
+          {
+            "station": "嘉義",
+            "arrival": "18:10",
+            "departure": "18:13"
+          },
+          {
+            "station": "斗六",
+            "arrival": "18:33",
+            "departure": "18:35"
+          },
+          {
+            "station": "員林",
+            "arrival": "18:58",
+            "departure": "18:59"
+          },
+          {
+            "station": "彰化",
+            "arrival": "19:13",
+            "departure": "19:15"
+          },
+          {
+            "station": "臺中",
+            "arrival": "19:29",
+            "departure": "19:31"
+          },
+          {
+            "station": "豐原",
+            "arrival": "19:41",
+            "departure": "19:42"
+          },
+          {
+            "station": "苗栗",
+            "arrival": "20:07",
+            "departure": "20:08"
+          },
+          {
+            "station": "竹南",
+            "arrival": "20:18",
+            "departure": "20:19"
+          },
+          {
+            "station": "新竹",
+            "arrival": "20:33",
+            "departure": "20:35"
+          },
+          {
+            "station": "中壢",
+            "arrival": "21:02",
+            "departure": "21:03"
+          },
+          {
+            "station": "桃園",
+            "arrival": "21:12",
+            "departure": "21:14"
+          },
+          {
+            "station": "板橋",
+            "arrival": "21:34",
+            "departure": "21:36"
+          },
+          {
+            "station": "臺北",
+            "arrival": "21:45",
+            "departure": "21:48"
+          },
+          {
+            "station": "松山",
+            "arrival": "21:55",
+            "departure": "21:56"
+          },
+          {
+            "station": "七堵",
+            "arrival": "22:15",
+            "departure": "22:15"
+          }
+        ],
+        "自強(推拉式自強號且無自行車車廂)",
+        "",
+        "山線",
+        [
+          "2026-11-20",
+          "2026-11-22",
+          "2026-12-04",
+          "2026-12-06",
+          "2026-12-11",
+          "2026-12-13",
+          "2026-12-18",
+          "2026-12-20"
+        ]
+      ],
+      [
+        "5263",
+        5263,
+        "2026-12-20",
+        "臺東",
+        "16:42",
+        "樹林",
+        "21:23",
+        "+",
+        [
+          {
+            "station": "臺東",
+            "arrival": "16:42",
+            "departure": "16:42"
+          },
+          {
+            "station": "關山",
+            "arrival": "17:07",
+            "departure": "17:08"
+          },
+          {
+            "station": "池上",
+            "arrival": "17:24",
+            "departure": "17:25"
+          },
+          {
+            "station": "玉里",
+            "arrival": "17:40",
+            "departure": "17:42"
+          },
+          {
+            "station": "瑞穗",
+            "arrival": "17:54",
+            "departure": "17:56"
+          },
+          {
+            "station": "花蓮",
+            "arrival": "18:44",
+            "departure": "18:47"
+          },
+          {
+            "station": "松山",
+            "arrival": "20:58",
+            "departure": "20:59"
+          },
+          {
+            "station": "臺北",
+            "arrival": "21:06",
+            "departure": "21:09"
+          },
+          {
+            "station": "板橋",
+            "arrival": "21:16",
+            "departure": "21:17"
+          },
+          {
+            "station": "樹林",
+            "arrival": "21:23",
+            "departure": "21:25"
+          }
+        ],
+        "太魯閣(太魯閣)",
+        "",
+        "東部幹線",
+        [
+          "2026-11-22",
+          "2026-12-06",
+          "2026-12-13",
+          "2026-12-20"
+        ]
+      ]
+    ]
   },
   "2026-12-21": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": []
   },
   "2026-12-22": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": []
   },
   "2026-12-23": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": []
   },
   "2026-12-24": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": []
   },
   "2026-12-25": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": []
   },
   "2026-12-26": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": []
   },
   "2026-12-27": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": []
   },
   "2026-12-28": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": []
   },
   "2026-12-29": {
-    "last_modified": "Fri, 13 Nov 2026 00:35:19 GMT",
+    "last_modified": "Sat, 14 Nov 2026 22:25:01 GMT",
     "results": []
   }
 }
