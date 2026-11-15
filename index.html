@@ -577,7 +577,7 @@
       const rect = cellEl.getBoundingClientRect();
 
       popover.innerHTML = trains.map(t => `<div class="hm-popover-item" style="background: ${t.color};" onclick="scrollToTrain('${t.trainNo}')">${t.trainNo} 次</div>`).join('') + 
-        `<div style="width: 100%; border-top: 1px solid var(--border-color); margin-top: 4px; padding-top: 6px; text-align: center;"><button onclick="showDayDistribution('${dateStr}', '${trainsJsonStr}')" style="background: transparent; color: var(--accent-color); border: none; font-size: 0.8rem; cursor: pointer; font-weight: bold; padding: 4px;"> 查看該日發車時段</button></div>`;
+        `<div style="width: 100%; border-top: 1px solid var(--border-color); margin-top: 4px; padding-top: 6px; text-align: center;"><button onclick="showDayDistribution('${dateStr}', '${trainsJsonStr}')" style="background: transparent; color: var(--accent-color); border: none; font-size: 0.8rem; cursor: pointer; font-weight: bold; padding: 4px;">查看該日發車時段</button></div>`;
 
       popover.style.left = '0px'; popover.style.top = '0px'; popover.classList.add('is-visible');
       const popoverWidth = popover.offsetWidth;
@@ -688,7 +688,7 @@
         }
       });
 
-      title.textContent = ${dateStr.replace(/-/g, '/')} 發車時段分佈`;
+      title.textContent = `${dateStr.replace(/-/g, '/')} 發車時段分佈`;
       window.currentDayTrains = trains; 
 
       let html = '<div class="hour-grid">';
@@ -771,4 +771,4 @@
     else initApp();
   </script>
 </body>
-</html>w
+</html>
