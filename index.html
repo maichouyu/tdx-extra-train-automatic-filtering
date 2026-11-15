@@ -21,9 +21,7 @@
       overflow-x: auto;
     }
 
-    .time-info, .update-time {
-      font-family: var(--font-mono);
-    }
+    .time-info, .update-time { font-family: var(--font-mono); }
 
     /* --- 2. 顏色變數（深色模式預設） --- */
     :root {
@@ -129,33 +127,18 @@
       padding-right: 16px; border-right: 1px dashed var(--border-color);
     }
     
-    /* 車次號碼：設定 flex 讓圖示跟文字可以完美對齊 */
-    .train-no { 
-      font-size: 1.8rem; 
-      font-weight: 900; 
-      line-height: 1.1; 
-      display: flex; 
-      align-items: center; 
-    }
-
+    .train-no { font-size: 1.8rem; font-weight: 900; line-height: 1.1; display: flex; align-items: center; }
     .badge-group { display: flex; gap: 6px; flex-wrap: wrap; }
 
-    /* 車種標籤 */
     .train-type-badge, .line-type-badge {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 4px 10px 4px 8px; border-radius: 4px;
       font-size: 0.78rem; font-weight: bold; color: #ffffff; line-height: 1.3;
     }
 
-    /* ✨ 車次旁邊的專屬主題色圖示（遮罩魔法） */
     .train-no-icon {
-      width: 1em;
-      height: 1em;
-      vertical-align: -0.05em;
-      margin-right: 8px; /* 與車次號碼的距離 */
-      flex-shrink: 0;
-      
-      /* 用遮罩的方式，讓圖示直接變成外層設定的主題色 */
+      width: 1em; height: 1em;
+      vertical-align: -0.05em; margin-right: 8px; flex-shrink: 0;
       background-color: currentColor; 
       -webkit-mask-size: contain; mask-size: contain;
       -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
@@ -273,47 +256,56 @@
     .hm-popover.is-visible { opacity: 1; transform: translateY(0) scale(1); visibility: visible; pointer-events: auto; }
     .hm-popover-item { font-size: 0.85rem; font-weight: bold; color: #ffffff; padding: 4px 10px; border-radius: 6px; cursor: pointer; text-align: center; transition: filter 0.2s, transform 0.1s; }
     .hm-popover-item:hover { filter: brightness(1.2); transform: scale(1.05); }
- 
- /* ✨ 新增：時段統計橫條圖樣式 */
-.time-dist-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 10px;
-  font-size: 0.85rem;
-}
-.time-dist-label {
-  width: 60px;
-  text-align: right;
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  flex-shrink: 0;
-}
-.time-dist-bar-wrapper {
-  flex: 1;
-  background: var(--input-bg);
-  height: 24px;
-  border-radius: 6px;
-  overflow: hidden;
-  position: relative;
-  border: 1px solid var(--border-color);
-}
-.time-dist-bar {
-  height: 100%;
-  background: var(--accent-color);
-  border-radius: 4px;
-  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-  display: flex;
-  align-items: center;
-  padding-left: 8px;
-}
-.time-dist-count {
-  font-size: 0.75rem;
-  font-weight: bold;
-  color: #121212;
-  white-space: nowrap;
-}
- </style>
+
+    /* ✨ 新增：24小時格狀時段分佈樣式 */
+    .hour-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr); /* 電腦版一排 12 小時 */
+      gap: 6px;
+      margin-top: 10px;
+    }
+    @media (max-width: 768px) {
+      .hour-grid { grid-template-columns: repeat(8, 1fr); } /* 手機版一排 8 小時 */
+    }
+    @media (max-width: 480px) {
+      .hour-grid { grid-template-columns: repeat(6, 1fr); } /* 小螢幕一排 6 小時 */
+    }
+
+    .hour-cell {
+      background: var(--input-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      text-align: center;
+      padding: 8px 0;
+      font-size: 0.75rem;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    
+    .hour-cell.has-data {
+      background: var(--accent-color);
+      border-color: var(--accent-color);
+      color: #121212;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(255, 152, 0, 0.2);
+    }
+    
+    .hour-cell .hour-label {
+      color: var(--text-hint);
+    }
+    .hour-cell.has-data .hour-label {
+      color: rgba(18, 18, 18, 0.7);
+    }
+    
+    .hour-cell .hour-count {
+      font-size: 0.9rem;
+      font-weight: 900;
+    }
+  </style>
 </head>
 <body>
 
@@ -361,21 +353,20 @@
         <div class="hm-legend" id="hm-legend"></div>
       </div>
     </div>
-    
-    <!-- ✨ 新增：時段分佈統計小工具 -->
-<div class="hm-widget" id="time-dist-widget">
-  <div class="hm-header">
-    <div class="hm-header-main">
-      <div class="hm-title"><span>發車時段分佈</span></div>
+
+    <!-- ✨ 新增：動態時段分佈面板（預設隱藏） -->
+    <div class="hm-widget" id="time-dist-widget" style="display: none;">
+      <div class="hm-header" style="margin-bottom: 12px;">
+        <div class="hm-header-main">
+          <div class="hm-title"><span id="time-dist-title">發車時段分佈</span></div>
+          <!-- 關閉按鈕 -->
+          <button type="button" class="hm-toggle-btn" onclick="closeTimeDist()">✕ 關閉</button>
+        </div>
+      </div>
+      <div class="hm-body" id="time-dist-body">
+        <!-- 這裡會由 JS 動態生成 24 小時的格狀圖 -->
+      </div>
     </div>
-    <div class="hm-meta">
-      <span>統計本期加班車的發車時間（以起站發車時間為準）</span>
-    </div>
-  </div>
-  <div class="hm-body" id="time-dist-body" style="display: block; padding-top: 12px;">
-    <!-- 這裡會由 JS 動態生成統計條 -->
-  </div>
-</div>
 
     <main id="train-list">
       <div class="status-msg">正在讀取最新的加班車資料...</div>
@@ -436,7 +427,6 @@
       return '#4BE13A';
     }
 
-    // 熱點日曆每格的色條：每個車種一條，顏色不重複。依圖例順序排列。
     const HM_TYPE_SAMPLES = ['普悠瑪', '太魯閣', '自強(3000)', '自強', '莒光', '區間'];
 
     function buildHeatmapBars(trains) {
@@ -461,23 +451,14 @@
     function getTrainIcon(typeStr) {
       if (!typeStr) return 'default.svg';
 
-      let svgFile = 'default.svg'; // 預設為其他
-
-      if (typeStr.includes('普悠瑪')) {
-        svgFile = 'puyuma.svg';
-      } else if (typeStr.includes('太魯閣')) {
-        svgFile = 'taroko.svg';
-      } else if (typeStr.includes('莒光')) {
-        svgFile = 'chukuang.svg';
-      } else if (typeStr.includes('3000')) {
-        svgFile = 'emu3000.svg';
-      } else if (typeStr.includes('推拉式')) {
-        svgFile = 'pp.svg';
-      } else if (typeStr.includes('區間')) { // 含「區間」與「區間快」
-        svgFile = 'local.svg';
-      }
+      let svgFile = 'default.svg';
+      if (typeStr.includes('普悠瑪')) svgFile = 'puyuma.svg';
+      else if (typeStr.includes('太魯閣')) svgFile = 'taroko.svg';
+      else if (typeStr.includes('莒光')) svgFile = 'chukuang.svg';
+      else if (typeStr.includes('3000')) svgFile = 'emu3000.svg';
+      else if (typeStr.includes('推拉式')) svgFile = 'pp.svg';
+      else if (typeStr.includes('區間')) svgFile = 'local.svg';
       
-      // 回傳遮罩用的 span，讓它可以直接吃外層的顏色
       return `<span class="train-no-icon" style="-webkit-mask-image: url('./icon/${svgFile}'); mask-image: url('./icon/${svgFile}');"></span>`;
     }
 
@@ -562,7 +543,6 @@
       cachedTrains = allTrains;
       renderLegend();
       renderHeatmap(allTrains);
-      renderTimeDistribution(allTrains);
       filterAndRender();
     }
 
@@ -590,7 +570,6 @@
       }).join('');
     }
 
-    // 版面寬度：只量一次，之後鎖定，除非視窗寬度變化過大才重算
     let contentWidth = 0;          
     let layoutViewportWidth = null; 
     const RELAYOUT_THRESHOLD = 120; 
@@ -734,14 +713,12 @@
 
         card.innerHTML = `
           <div class="train-info-sidebar">
-            <!-- ✨ 把圖示放在車次左邊，並用 style="color:${themeColor}" 套用主題色 -->
             <span class="train-no" style="color:${themeColor};">
               ${getTrainIcon(train.type)}
               ${train.trainNo} 次
             </span>
             
             <div class="badge-group">
-              <!-- ✨ 標籤內只留文字，圖示已經移到上面了 -->
               <span class="train-type-badge" style="background:${themeColor};">${train.type || '其他'}</span>
               ${lineBadge}
             </div>
@@ -822,11 +799,18 @@
       const cellEl = event.currentTarget;
       const rect = cellEl.getBoundingClientRect();
 
+      // ✨ 修改：在氣泡框加上「查看發車時段分佈」的按鈕
       popover.innerHTML = trains.map(t => `
         <div class="hm-popover-item" style="background: ${t.color};" onclick="scrollToTrain('${t.trainNo}')">
           ${t.trainNo} 次
         </div>
-      `).join('');
+      `).join('') + `
+        <div style="width: 100%; border-top: 1px solid var(--border-color); margin-top: 4px; padding-top: 6px; text-align: center;">
+          <button onclick="showDayDistribution('${dateStr}', '${trainsJsonStr}')" style="background: transparent; color: var(--accent-color); border: none; font-size: 0.8rem; cursor: pointer; font-weight: bold; padding: 4px;">
+            📊 查看該日發車時段
+          </button>
+        </div>
+      `;
 
       popover.style.left = '0px';
       popover.style.top = '0px';
@@ -976,6 +960,62 @@
       });
     }
 
+    // ✨ 新增：展開該日的時段分佈
+    function showDayDistribution(dateStr, trainsJsonStr) {
+      // 關閉原本的 Popover
+      if (currentDismissPopover) currentDismissPopover();
+
+      const widget = document.getElementById('time-dist-widget');
+      const title = document.getElementById('time-dist-title');
+      const body = document.getElementById('time-dist-body');
+      
+      // 解析該日期的車次資料
+      const trains = JSON.parse(decodeURIComponent(trainsJsonStr));
+      
+      // 統計 24 小時
+      const hourCounts = {};
+      trains.forEach(t => {
+        const fullTrain = cachedTrains.find(ct => ct.trainNo === t.trainNo);
+        if (fullTrain && fullTrain.stops && fullTrain.stops.length > 0) {
+          const depTime = fullTrain.stops[0].departure || fullTrain.stops[0].arrival;
+          if (depTime) {
+            const hour = depTime.split(':')[0];
+            hourCounts[hour] = (hourCounts[hour] || 0) + 1;
+          }
+        }
+      });
+
+      // 更新標題
+      title.textContent = `📅 ${dateStr.replace(/-/g, '/')} 發車時段分佈`;
+
+      // 生成 24 小時網格 (00 到 23)
+      let html = '<div class="hour-grid">';
+      for (let i = 0; i < 24; i++) {
+        const hourStr = String(i).padStart(2, '0');
+        const count = hourCounts[hourStr] || 0;
+        const hasDataClass = count > 0 ? 'has-data' : '';
+        
+        html += `
+          <div class="hour-cell ${hasDataClass}">
+            <span class="hour-label">${hourStr}:00</span>
+            ${count > 0 ? `<span class="hour-count">${count}</span>` : ''}
+          </div>
+        `;
+      }
+      html += '</div>';
+
+      body.innerHTML = html;
+      widget.style.display = 'block';
+
+      // 平滑滾動到該區塊
+      widget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ✨ 新增：關閉時段分佈面板
+    function closeTimeDist() {
+      document.getElementById('time-dist-widget').style.display = 'none';
+    }
+
     async function initApp() {
       initTheme();
       try {
@@ -994,71 +1034,7 @@
         `;
       }
     }
-// ✨ 新增：計算並渲染時段統計
-function renderTimeDistribution(allTrains) {
-  const body = document.getElementById('time-dist-body');
-  if (!body) return;
 
-  // 定義時段 (以小時為單位)
-  const buckets = [
-    { label: '清晨 06-09', start: 6, end: 9 },
-    { label: '上午 09-12', start: 9, end: 12 },
-    { label: '下午 12-15', start: 12, end: 15 },
-    { label: '傍晚 15-18', start: 15, end: 18 },
-    { label: '晚上 18-24', start: 18, end: 24 }
-  ];
-
-  // 初始化計數器
-  buckets.forEach(b => b.count = 0);
-  let maxCount = 0;
-  let totalMatched = 0;
-
-  // 遍歷每台車
-  allTrains.forEach(train => {
-    // 取得該車次「每一天」的資料去算，或者只算「車次數」？
-    // 這裡我們用「車次數」來算，如果你要算「總班次(車次x天數)」，可以再乘上 dates.length
-    // 為了直覺，我們統計「有幾個車次在這個時段發車」
-    
-    if (!train.stops || train.stops.length === 0) return;
-    
-    const departureTime = train.stops[0].departure || train.stops[0].arrival;
-    if (!departureTime) return;
-
-    const hour = parseInt(departureTime.split(':')[0], 10);
-    
-    // 找到對應的時段
-    const bucket = buckets.find(b => hour >= b.start && hour < b.end);
-    if (bucket) {
-      // 如果你要算總發車次數（車次 * 天數），就改成 bucket.count += train.cleanDates.length;
-      // 這裡我們算「有幾個車次」，比較直覺
-      bucket.count += 1; 
-      totalMatched++;
-      if (bucket.count > maxCount) maxCount = bucket.count;
-    }
-  });
-
-  // 如果沒有資料，顯示提示
-  if (totalMatched === 0) {
-    body.innerHTML = '<div style="color:var(--text-hint); text-align:center; padding:10px;">無發車時段資料</div>';
-    return;
-  }
-
-  // 生成 HTML
-  body.innerHTML = buckets.map(b => {
-    // 計算百分比，最低留 5% 顯示文字，最高 100%
-    const percent = maxCount === 0 ? 0 : Math.max((b.count / maxCount) * 100, b.count > 0 ? 5 : 0);
-    return `
-      <div class="time-dist-row">
-        <div class="time-dist-label">${b.label}</div>
-        <div class="time-dist-bar-wrapper">
-          <div class="time-dist-bar" style="width: ${percent}%;">
-            ${b.count > 0 ? `<span class="time-dist-count">${b.count} 班</span>` : ''}
-          </div>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', initApp);
     } else {
