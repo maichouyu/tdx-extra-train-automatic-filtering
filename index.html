@@ -187,9 +187,10 @@
     .hm-cell.empty { background: transparent; border: 1px solid transparent; visibility: hidden; pointer-events: none; }
     /* 今天：右上角小「今」標記 */
     .hm-today-badge {
-      position: absolute; top: 2px; right: 3px; font-family: var(--font-sans);
-      font-size: 0.55rem; font-weight: bold; line-height: 1; padding: 2px 3px;
-      border-radius: 3px; background: var(--accent-color); color: #121212; pointer-events: none;
+      position: absolute; top: -7px; right: -5px; z-index: 1;
+      font-family: var(--font-sans); font-size: 0.5rem; font-weight: bold; line-height: 1;
+      padding: 2px 4px; border-radius: 4px; background: var(--accent-color); color: #121212;
+      box-shadow: 0 0 0 2px var(--card-bg); pointer-events: none;
     }
     /* 今日班數（標題與說明文字之間） */
     .hm-today-note { font-size: 0.8rem; font-weight: bold; color: var(--accent-color); margin: 2px 0 4px; line-height: 1.4; }
@@ -958,4 +959,4 @@
     else initApp();
   </script>
 </body>
-</html>a
+</html>
