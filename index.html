@@ -185,6 +185,14 @@
       border: 1px solid var(--border-color); position: relative;
     }
     .hm-cell.empty { background: transparent; border: 1px solid transparent; visibility: hidden; pointer-events: none; }
+    /* 今天：右上角小「今」標記 */
+    .hm-today-badge {
+      position: absolute; top: 2px; right: 3px; font-family: var(--font-sans);
+      font-size: 0.55rem; font-weight: bold; line-height: 1; padding: 2px 3px;
+      border-radius: 3px; background: var(--accent-color); color: #121212; pointer-events: none;
+    }
+    /* 今日班數（標題與說明文字之間） */
+    .hm-today-note { font-size: 0.8rem; font-weight: bold; color: var(--accent-color); margin: 2px 0 4px; line-height: 1.4; }
     .hm-num { font-size: 0.78rem; font-weight: bold; line-height: 1; color: var(--text-hint); }
     .hm-cell.has-trains { cursor: pointer; background: var(--card-bg); border-color: var(--border-color); }
     .hm-cell.has-trains:hover { transform: translateY(-2px); border-color: var(--accent-color); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); }
@@ -222,6 +230,24 @@
       font-size: 0.95rem; font-weight: bold; color: var(--text-main);
       white-space: nowrap;
     }
+
+    /* 新資料提示條 */
+    .update-banner {
+      position: fixed; z-index: 9000; left: 50%;
+      top: calc(env(safe-area-inset-top, 0px) + 8px);
+      transform: translate(-50%, -150%); opacity: 0; visibility: hidden;
+      display: flex; align-items: center; gap: 2px; max-width: calc(100vw - 24px);
+      background: var(--accent-color); color: #121212; border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease, opacity 0.25s ease, visibility 0.25s;
+    }
+    .update-banner.is-visible { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+    .update-banner button {
+      background: transparent; border: none; color: inherit; font: inherit;
+      font-size: 0.88rem; font-weight: bold; cursor: pointer; padding: 9px 12px; white-space: nowrap;
+    }
+    .update-banner-main { padding-left: 16px !important; }
+    .update-banner-close { padding-right: 14px !important; opacity: 0.7; }
 
     .hour-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; margin-top: 10px; }
     @media (max-width: 768px) { .hour-grid { grid-template-columns: repeat(8, 1fr); } }
@@ -279,6 +305,7 @@
           <!-- 左邊：標題 + 小字 -->
           <div class="hm-title-group">
             <div class="hm-title"><span>行駛日期熱點分佈</span></div>
+            <div class="hm-today-note" id="hm-today-note" style="display: none;"></div>
             <div class="hm-meta">
               可點擊日期，選取車次，自動定位至該車次<br>
               或點擊「查看該日發車時段」
@@ -317,6 +344,11 @@
     <main id="train-list">
       <div class="status-msg">正在讀取最新的加班車資料...</div>
     </main>
+  </div>
+
+  <div id="update-banner" class="update-banner" role="status" aria-live="polite">
+    <button type="button" class="update-banner-main" onclick="applyUpdate()">🔄 有新資料，點此更新</button>
+    <button type="button" class="update-banner-close" onclick="dismissUpdateBanner()" aria-label="稍後再說">✕</button>
   </div>
 
   <div id="hm-train-popover" class="hm-popover"></div>
@@ -653,6 +685,14 @@
       }
     }
 
+    // 以裝置的本地日期取得今天（YYYY-MM-DD），不用 toISOString 以免被 UTC 差一天
+    function getTodayStr(d = new Date()) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
     function renderHeatmap(allTrains) {
       const container = document.getElementById('hm-months-container');
       if (!container) return;
@@ -665,6 +705,15 @@
         });
       });
       
+      // 今日有 x 班加班車：當天沒有就不顯示
+      const todayStr = getTodayStr();
+      const todayCount = dateMap[todayStr] ? dateMap[todayStr].length : 0;
+      const todayNote = document.getElementById('hm-today-note');
+      if (todayNote) {
+        if (todayCount > 0) { todayNote.textContent = `今日有 ${todayCount} 班加班車`; todayNote.style.display = 'block'; }
+        else { todayNote.textContent = ''; todayNote.style.display = 'none'; }
+      }
+
       const sortedDates = Array.from(allDatesSet).sort();
       if (sortedDates.length === 0) { container.innerHTML = '<div style="color:var(--text-hint); text-align:center; padding:10px;">無行駛日期資料</div>'; return; }
       
@@ -694,12 +743,13 @@
           const dayStr = String(dayNum).padStart(2, '0');
           const fullDateStr = `${ymKey}-${dayStr}`;
           const trainsOnThisDay = dateMap[fullDateStr];
+          const todayBadge = fullDateStr === todayStr ? '<span class="hm-today-badge">今</span>' : '';
           if (trainsOnThisDay && trainsOnThisDay.length > 0) {
             const barsHTML = buildHeatmapBars(trainsOnThisDay);
             const encodedTrains = encodeURIComponent(JSON.stringify(trainsOnThisDay));
-            monthCardHTML += `<div class="hm-cell has-trains" onclick="showTrainPopover(event, '${fullDateStr}', '${encodedTrains}')" title="${year}/${month}/${dayStr} (${trainsOnThisDay.length}班)"><span class="hm-num">${dayNum}</span><div class="hm-bars">${barsHTML}</div></div>`;
+            monthCardHTML += `<div class="hm-cell has-trains" onclick="showTrainPopover(event, '${fullDateStr}', '${encodedTrains}')" title="${year}/${month}/${dayStr} (${trainsOnThisDay.length}班)">${todayBadge}<span class="hm-num">${dayNum}</span><div class="hm-bars">${barsHTML}</div></div>`;
           } else {
-            monthCardHTML += `<div class="hm-cell"><span class="hm-num" style="opacity: 0.3;">${dayNum}</span></div>`;
+            monthCardHTML += `<div class="hm-cell">${todayBadge}<span class="hm-num" style="opacity: 0.3;">${dayNum}</span></div>`;
           }
         }
         monthCardHTML += `</div></div>`;
@@ -726,7 +776,7 @@
         }
       });
 
-      title.textContent = `${dateStr.replace(/-/g, '/')} 起站發車時段分佈`;
+      title.textContent = `${dateStr.replace(/-/g, '/')} 發車時段分佈`;
       window.currentDayTrains = trains; 
 
       let html = '<div class="hour-grid">';
@@ -818,14 +868,86 @@
       }, 10);
     }
 
+    // ===== 新資料偵測：偵測到更新時顯示提示條，由使用者決定要不要更新 =====
+    const UPDATE_CHECK_INTERVAL = 10 * 60 * 1000;  // 每 10 分鐘檢查一次
+    const UPDATE_CHECK_MIN_GAP = 60 * 1000;        // 回到前景時，距上次檢查不到 1 分鐘就略過
+    let currentDataSig = '';   // 目前畫面上資料的簽章
+    let pendingJson = null;    // 已抓到、但使用者還沒套用的新資料
+    let dismissedSig = '';     // 使用者按 ✕ 略過的那一版，不再重複提示
+    let lastCheckAt = 0;
+
+    // 用資料內容（不含 last_updated）當簽章：資料沒變就不打擾使用者
+    function getDataSig(json) {
+      return JSON.stringify({ s: json.start_date, e: json.end_date, d: json.data });
+    }
+
+    async function fetchLatestJson() {
+      const response = await fetch(`./last_trains.json?v=${Date.now()}`, { cache: 'no-store' });
+      if (!response.ok) throw new Error(`HTTP 錯誤狀態: ${response.status}`);
+      return response.json();
+    }
+
+    function setUpdateBannerVisible(visible) {
+      const el = document.getElementById('update-banner');
+      if (el) el.classList.toggle('is-visible', visible);
+    }
+
+    async function checkForUpdate() {
+      if (document.hidden) return;
+      const now = Date.now();
+      if (now - lastCheckAt < UPDATE_CHECK_MIN_GAP) return;
+      lastCheckAt = now;
+      try {
+        const json = await fetchLatestJson();
+        const sig = getDataSig(json);
+        if (sig === currentDataSig) {
+          // 資料內容沒變：只默默更新「最後更新於」，不提示
+          const t = document.getElementById('last-updated');
+          if (t) t.textContent = `最後更新於：${json.last_updated || '未知'}`;
+          pendingJson = null;
+          setUpdateBannerVisible(false);
+          return;
+        }
+        pendingJson = json;
+        if (sig !== dismissedSig) setUpdateBannerVisible(true);
+      } catch (err) {
+        console.warn('檢查更新失敗：', err.message);
+      }
+    }
+
+    // 使用者按下提示條：套用新資料，保留搜尋字、排序方式與捲動位置
+    function applyUpdate() {
+      setUpdateBannerVisible(false);
+      if (!pendingJson) return;
+      const json = pendingJson;
+      pendingJson = null;
+      if (currentDismissPopover) currentDismissPopover();
+      closeTimeDist();                       // 時段分佈是舊資料，先關掉
+      const y = window.scrollY;
+      contentWidth = 0; layoutViewportWidth = null;   // 新資料可能更寬，重新量一次寬度
+      currentDataSig = getDataSig(json);
+      processJsonData(json);
+      requestAnimationFrame(() => window.scrollTo(0, y));
+    }
+
+    function dismissUpdateBanner() {
+      dismissedSig = pendingJson ? getDataSig(pendingJson) : '';
+      setUpdateBannerVisible(false);
+    }
+
+    function startUpdateWatcher() {
+      lastCheckAt = Date.now();
+      setInterval(checkForUpdate, UPDATE_CHECK_INTERVAL);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) checkForUpdate(); });
+    }
+
     async function initApp() {
       initTheme();
       try {
-        const cacheBuster = new Date().getTime();
-        const response = await fetch(`./last_trains.json?v=${cacheBuster}`);
-        if (!response.ok) throw new Error(`HTTP 錯誤狀態: ${response.status}`);
-        const realJson = await response.json();
+        const realJson = await fetchLatestJson();
+        currentDataSig = getDataSig(realJson);
         processJsonData(realJson);
+        startUpdateWatcher();
       } catch (err) {
         console.error('讀取 JSON 資料失敗：', err.message);
         document.getElementById('train-list').innerHTML = `<div class="status-msg" style="color: #ff5252;">資料讀取失敗，請確認 <code>last_trains.json</code> 檔案格式是否正確。</div>`;
@@ -836,4 +958,4 @@
     else initApp();
   </script>
 </body>
-</html>
+</html>a
