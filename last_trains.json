@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-19 17:56:00",
+  "last_updated": "2026-11-19 21:36:37",
   "data": {
     "shun": {
       "3292": {
@@ -1749,6 +1749,92 @@
           }
         ]
       },
+      "5456": {
+        "type": "區間快",
+        "note": "",
+        "line_type": "海線",
+        "dates": [
+          "2026-11-28+"
+        ],
+        "route": "彰化 16:30 -> 七堵 20:18",
+        "stops": [
+          {
+            "station": "彰化",
+            "arrival": "16:30",
+            "departure": "16:30"
+          },
+          {
+            "station": "沙鹿",
+            "arrival": "16:47",
+            "departure": "16:56"
+          },
+          {
+            "station": "清水",
+            "arrival": "17:00",
+            "departure": "17:01"
+          },
+          {
+            "station": "大甲",
+            "arrival": "17:10",
+            "departure": "17:12"
+          },
+          {
+            "station": "苑裡",
+            "arrival": "17:22",
+            "departure": "17:25"
+          },
+          {
+            "station": "通霄",
+            "arrival": "17:31",
+            "departure": "17:33"
+          },
+          {
+            "station": "後龍",
+            "arrival": "17:48",
+            "departure": "17:50"
+          },
+          {
+            "station": "竹南",
+            "arrival": "18:08",
+            "departure": "18:09"
+          },
+          {
+            "station": "新竹",
+            "arrival": "18:32",
+            "departure": "18:34"
+          },
+          {
+            "station": "中壢",
+            "arrival": "19:03",
+            "departure": "19:04"
+          },
+          {
+            "station": "桃園",
+            "arrival": "19:13",
+            "departure": "19:14"
+          },
+          {
+            "station": "板橋",
+            "arrival": "19:34",
+            "departure": "19:36"
+          },
+          {
+            "station": "臺北",
+            "arrival": "19:45",
+            "departure": "19:48"
+          },
+          {
+            "station": "松山",
+            "arrival": "19:54",
+            "departure": "19:56"
+          },
+          {
+            "station": "七堵",
+            "arrival": "20:18",
+            "departure": "20:18"
+          }
+        ]
+      },
       "5144": {
         "type": "自強(3000)(EMU3000 型電車)",
         "note": "本列次不發售無座票，非持本班次車票旅客，請勿搭乘。 第6節為騰雲座艙，為本公司公告指定不發售無座位車票之車廂，持當日當次騰雲座艙車票旅客始可搭乘。",
@@ -3270,6 +3356,92 @@
             "station": "彰化",
             "arrival": "19:15",
             "departure": "19:15"
+          }
+        ]
+      },
+      "5455": {
+        "type": "區間快",
+        "note": "",
+        "line_type": "海線",
+        "dates": [
+          "2026-11-27+"
+        ],
+        "route": "七堵 18:18 -> 彰化 21:55",
+        "stops": [
+          {
+            "station": "七堵",
+            "arrival": "18:18",
+            "departure": "18:18"
+          },
+          {
+            "station": "松山",
+            "arrival": "18:40",
+            "departure": "18:42"
+          },
+          {
+            "station": "臺北",
+            "arrival": "18:49",
+            "departure": "18:51"
+          },
+          {
+            "station": "板橋",
+            "arrival": "18:59",
+            "departure": "19:00"
+          },
+          {
+            "station": "桃園",
+            "arrival": "19:23",
+            "departure": "19:25"
+          },
+          {
+            "station": "中壢",
+            "arrival": "19:36",
+            "departure": "19:45"
+          },
+          {
+            "station": "新竹",
+            "arrival": "20:13",
+            "departure": "20:15"
+          },
+          {
+            "station": "竹南",
+            "arrival": "20:30",
+            "departure": "20:32"
+          },
+          {
+            "station": "後龍",
+            "arrival": "20:44",
+            "departure": "20:45"
+          },
+          {
+            "station": "通霄",
+            "arrival": "21:02",
+            "departure": "21:04"
+          },
+          {
+            "station": "苑裡",
+            "arrival": "21:10",
+            "departure": "21:11"
+          },
+          {
+            "station": "大甲",
+            "arrival": "21:20",
+            "departure": "21:21"
+          },
+          {
+            "station": "清水",
+            "arrival": "21:30",
+            "departure": "21:31"
+          },
+          {
+            "station": "沙鹿",
+            "arrival": "21:35",
+            "departure": "21:37"
+          },
+          {
+            "station": "彰化",
+            "arrival": "21:55",
+            "departure": "21:55"
           }
         ]
       },
