@@ -330,7 +330,7 @@
         <div class="hm-header-main">
           <!-- 左邊：標題 + 小字 -->
           <div class="hm-title-group">
-            <div class="hm-title"><span id="time-dist-title">發車時段分佈</span></div>
+            <div class="hm-title"><span id="time-dist-title">起站發車時段分佈</span></div>
             <div class="hm-meta">
               可點擊時間，選取車次，自動定位至該車次
             </div>
@@ -400,10 +400,11 @@
       if (typeStr.includes('3000') || typeStr.includes('新自強')) return '#d84315';
       if (typeStr.includes('自強') || typeStr.includes('PP')) return '#ff6f00';
       if (typeStr.includes('莒光')) return '#ff9800';
+      if (typeStr.includes('復興')) return '#0972B0';
       return '#4BE13A';
     }
 
-    const HM_TYPE_SAMPLES = ['普悠瑪', '太魯閣', '自強(3000)', '自強', '莒光', '區間'];
+    const HM_TYPE_SAMPLES = ['普悠瑪', '太魯閣', '自強(3000)', '自強', '莒光', '復興', '區間'];
 
     function buildHeatmapBars(trains) {
       const order = HM_TYPE_SAMPLES.map(s => getTrainTypeColor(s));
@@ -424,7 +425,7 @@
       let svgFile = 'default.svg';
       if (typeStr.includes('普悠瑪')) svgFile = 'puyuma.svg';
       else if (typeStr.includes('太魯閣')) svgFile = 'taroko.svg';
-      else if (typeStr.includes('莒光')) svgFile = 'chukuang.svg';
+      else if (typeStr.includes('莒光') || typeStr.includes('復興')) svgFile = 'chukuang.svg'; // 復興號與莒光號共用圖示
       else if (typeStr.includes('3000')) svgFile = 'emu3000.svg';
       else if (typeStr.includes('推拉式')) svgFile = 'pp.svg';
       else if (typeStr.includes('區間')) svgFile = 'local.svg';
@@ -507,7 +508,8 @@
       const legendItems = [
         { name: '普悠瑪號', sample: '普悠瑪' }, { name: '太魯閣號', sample: '太魯閣' },
         { name: '新自強(3000)', sample: '自強(3000)' }, { name: '自強號 / PP', sample: '自強' },
-        { name: '莒光號', sample: '莒光' }, { name: '區間車 / 區間快', sample: '區間' }
+        { name: '莒光號', sample: '莒光' }, { name: '復興號', sample: '復興' },
+        { name: '區間車 / 區間快', sample: '區間' }
       ];
       legendContainer.innerHTML = legendItems.map(item => {
         const color = getTrainTypeColor(item.sample);
