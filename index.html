@@ -81,6 +81,12 @@
       align-items: flex-start; width: fit-content; margin-left: auto; margin-right: auto;
       transition: background 0.3s, border-color 0.3s;
     }
+    /* 定位車次時的高亮：用 class 疊加，不去改卡片的行內樣式，
+       所以左側的車種色條拿掉 class 後會自然恢復，不會被清成預設灰色 */
+    .train-card.is-highlight {
+      border-color: var(--accent-color) !important;
+      box-shadow: 0 0 0 2px var(--accent-color), 0 4px 12px rgba(0,0,0,0.15);
+    }
     
     .train-info-sidebar {
       width: 255px; min-width: 255px; flex-shrink: 0;
@@ -680,9 +686,14 @@
       const cards = document.querySelectorAll('.train-card');
       for (let card of cards) {
         if (card.querySelector('.train-no') && card.querySelector('.train-no').textContent.includes(trainNo)) {
+          // 先清掉其他卡片殘留的高亮與計時器（快速連點時不會互相干擾）
+          document.querySelectorAll('.train-card.is-highlight').forEach(c => {
+            clearTimeout(c._highlightTimer);
+            c.classList.remove('is-highlight');
+          });
           card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          card.style.borderColor = 'var(--accent-color)';
-          setTimeout(() => card.style.borderColor = '', 2000);
+          card.classList.add('is-highlight');
+          card._highlightTimer = setTimeout(() => card.classList.remove('is-highlight'), 2000);
           break;
         }
       }
