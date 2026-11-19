@@ -330,7 +330,7 @@
         <div class="hm-header-main">
           <!-- 左邊：標題 + 小字 -->
           <div class="hm-title-group">
-            <div class="hm-title"><span id="time-dist-title">起站發車時段分佈</span></div>
+            <div class="hm-title"><span id="time-dist-title">起站發車時間分佈</span></div>
             <div class="hm-meta">
               可點擊時間，選取車次，自動定位至該車次
             </div>
@@ -779,7 +779,7 @@
         }
       });
 
-      title.textContent = `${dateStr.replace(/-/g, '/')} 發車時段分佈`;
+      title.textContent = `${dateStr.replace(/-/g, '/')} 起站發車時間分佈`;
       window.currentDayTrains = trains; 
 
       let html = '<div class="hour-grid">';
