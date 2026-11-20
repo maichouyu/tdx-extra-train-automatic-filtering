@@ -68,12 +68,14 @@
       transition: all 0.2s ease; text-align: center; white-space: nowrap;
     }
     .sort-btn:hover { border-color: var(--accent-color); color: var(--text-main); }
-    /* 下載該期車次資訊 */
-    .download-row { width: 100%; margin: -6px 0 18px; }
+    /* 下載本期車次資訊：固定在左下角的小長條按鈕 */
     .download-btn {
-      display: block; width: 100%; box-sizing: border-box; text-align: center; text-decoration: none;
-      background: transparent; color: var(--accent-color); border: 1px solid var(--accent-color);
-      padding: 10px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: bold; cursor: pointer;
+      position: fixed; z-index: 8400; left: calc(env(safe-area-inset-left, 0px) + 16px);
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+      display: inline-block; text-align: center; text-decoration: none; white-space: nowrap;
+      background: var(--card-bg); color: var(--accent-color); border: 1px solid var(--accent-color);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.75rem; font-weight: bold; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
       transition: background 0.2s ease, color 0.2s ease;
     }
     .download-btn:hover { background: var(--accent-color); color: #121212; }
@@ -333,10 +335,6 @@
       </div>
     </div>
 
-    <div class="download-row">
-      <a id="download-report" class="download-btn" href="./train_schedule.txt" download="train_schedule.txt">下載該期車次資訊</a>
-    </div>
-
     <!-- ✨ 行駛日期熱點分佈 -->
     <div class="hm-widget" id="hm-widget">
       <div class="hm-header" id="hm-header">
@@ -389,6 +387,8 @@
     <button type="button" class="update-banner-main" onclick="applyUpdate()">有新資料，點此更新</button>
     <button type="button" class="update-banner-close" onclick="dismissUpdateBanner()" aria-label="稍後再說">✕</button>
   </div>
+
+  <a id="download-report" class="download-btn" href="./train_schedule.txt" download="train_schedule.txt">下載本期車次資訊</a>
 
   <button type="button" id="back-to-top" class="back-to-top" aria-label="回到頂端" title="回到頂端" onclick="scrollToTop()">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
