@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-20 03:47:12",
+  "last_updated": "2026-11-20 09:23:52",
   "data": {
     "shun": {
       "5182": {
@@ -1084,6 +1084,53 @@
             "station": "臺東",
             "arrival": "14:26",
             "departure": "14:26"
+          }
+        ]
+      },
+      "5202": {
+        "type": "普悠瑪(普悠瑪)",
+        "note": "本班次不發售無座票，非持本班次車票旅客，請勿搭乘。",
+        "line_type": "東部幹線",
+        "dates": [
+          "2026-11-22+",
+          "2026-11-23+"
+        ],
+        "route": "樹林 08:05 -> 花蓮 10:56",
+        "stops": [
+          {
+            "station": "樹林",
+            "arrival": "08:00",
+            "departure": "08:05"
+          },
+          {
+            "station": "板橋",
+            "arrival": "08:10",
+            "departure": "08:11"
+          },
+          {
+            "station": "臺北",
+            "arrival": "08:20",
+            "departure": "08:24"
+          },
+          {
+            "station": "松山",
+            "arrival": "08:31",
+            "departure": "08:32"
+          },
+          {
+            "station": "宜蘭",
+            "arrival": "09:44",
+            "departure": "09:46"
+          },
+          {
+            "station": "羅東",
+            "arrival": "09:52",
+            "departure": "09:54"
+          },
+          {
+            "station": "花蓮",
+            "arrival": "10:56",
+            "departure": "10:56"
           }
         ]
       },
@@ -2626,6 +2673,88 @@
           }
         ]
       },
+      "1467": {
+        "type": "區間",
+        "note": "",
+        "line_type": "西部幹線",
+        "dates": [
+          "2026-11-21+",
+          "2026-11-22+"
+        ],
+        "route": "桃園 20:48 -> 新竹 21:44",
+        "stops": [
+          {
+            "station": "桃園",
+            "arrival": "20:48",
+            "departure": "20:48"
+          },
+          {
+            "station": "內壢",
+            "arrival": "20:54",
+            "departure": "20:54"
+          },
+          {
+            "station": "中壢",
+            "arrival": "20:58",
+            "departure": "20:59"
+          },
+          {
+            "station": "平鎮",
+            "arrival": "21:02",
+            "departure": "21:02"
+          },
+          {
+            "station": "埔心",
+            "arrival": "21:06",
+            "departure": "21:07"
+          },
+          {
+            "station": "楊梅",
+            "arrival": "21:10",
+            "departure": "21:11"
+          },
+          {
+            "station": "富岡",
+            "arrival": "21:16",
+            "departure": "21:17"
+          },
+          {
+            "station": "新富",
+            "arrival": "21:19",
+            "departure": "21:19"
+          },
+          {
+            "station": "北湖",
+            "arrival": "21:21",
+            "departure": "21:22"
+          },
+          {
+            "station": "湖口",
+            "arrival": "21:24",
+            "departure": "21:25"
+          },
+          {
+            "station": "新豐",
+            "arrival": "21:30",
+            "departure": "21:30"
+          },
+          {
+            "station": "竹北",
+            "arrival": "21:35",
+            "departure": "21:36"
+          },
+          {
+            "station": "北新竹",
+            "arrival": "21:40",
+            "departure": "21:40"
+          },
+          {
+            "station": "新竹",
+            "arrival": "21:44",
+            "departure": "21:44"
+          }
+        ]
+      },
       "4023": {
         "type": "區間快",
         "note": "※配合「2026草嶺古道芒花季」活動，本次車於11月14-15、21-22、28-29日及12月5-6、12-13日(共10天)增停【大里站】。",
@@ -2819,6 +2948,53 @@
             "station": "湖口",
             "arrival": "19:46",
             "departure": "19:46"
+          }
+        ]
+      },
+      "5251": {
+        "type": "普悠瑪(普悠瑪)",
+        "note": "在松山跨日。本班次不發售無座票，非持本班次車票旅客，請勿搭乘。",
+        "line_type": "東部幹線",
+        "dates": [
+          "2026-11-21+",
+          "2026-11-22+"
+        ],
+        "route": "花蓮 22:26 -> 樹林 01:01",
+        "stops": [
+          {
+            "station": "花蓮",
+            "arrival": "22:26",
+            "departure": "22:26"
+          },
+          {
+            "station": "羅東",
+            "arrival": "23:23",
+            "departure": "23:24"
+          },
+          {
+            "station": "宜蘭",
+            "arrival": "23:31",
+            "departure": "23:33"
+          },
+          {
+            "station": "松山",
+            "arrival": "00:37",
+            "departure": "00:38"
+          },
+          {
+            "station": "臺北",
+            "arrival": "00:45",
+            "departure": "00:48"
+          },
+          {
+            "station": "板橋",
+            "arrival": "00:55",
+            "departure": "00:56"
+          },
+          {
+            "station": "樹林",
+            "arrival": "01:01",
+            "departure": "01:06"
           }
         ]
       },
