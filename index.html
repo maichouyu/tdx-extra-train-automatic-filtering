@@ -68,6 +68,15 @@
       transition: all 0.2s ease; text-align: center; white-space: nowrap;
     }
     .sort-btn:hover { border-color: var(--accent-color); color: var(--text-main); }
+    /* 下載該期車次資訊 */
+    .download-row { width: 100%; margin: -6px 0 18px; }
+    .download-btn {
+      display: block; width: 100%; box-sizing: border-box; text-align: center; text-decoration: none;
+      background: transparent; color: var(--accent-color); border: 1px solid var(--accent-color);
+      padding: 10px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: bold; cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .download-btn:hover { background: var(--accent-color); color: #121212; }
     .sort-btn.active {
       background: var(--accent-color); border-color: var(--accent-color);
       color: #121212; box-shadow: 0 0 10px rgba(255, 152, 0, 0.4);
@@ -324,6 +333,10 @@
       </div>
     </div>
 
+    <div class="download-row">
+      <a id="download-report" class="download-btn" href="./train_schedule.txt" download="train_schedule.txt">下載該期車次資訊</a>
+    </div>
+
     <!-- ✨ 行駛日期熱點分佈 -->
     <div class="hm-widget" id="hm-widget">
       <div class="hm-header" id="hm-header">
@@ -500,6 +513,16 @@
       const timeContainer = document.getElementById('last-updated');
       const rangeContainer = document.getElementById('date-range');
       if (timeContainer) timeContainer.textContent = `最後更新於：${json.last_updated || '未知'}`;
+
+      // 下載連結：加上更新時間避免讀到舊快取；檔名帶日期區間
+      const dl = document.getElementById('download-report');
+      if (dl) {
+        dl.href = `./train_schedule.txt?v=${encodeURIComponent(json.last_updated || Date.now())}`;
+        dl.setAttribute('download',
+          json.start_date && json.end_date
+            ? `臺鐵加班車彙整_${json.start_date}_${json.end_date}.txt`
+            : 'train_schedule.txt');
+      }
 
       const data = json.data || {};
       const refMatch = String(json.last_updated || '').match(/^(\d{4})-(\d{2})/);
