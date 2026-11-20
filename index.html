@@ -68,14 +68,12 @@
       transition: all 0.2s ease; text-align: center; white-space: nowrap;
     }
     .sort-btn:hover { border-color: var(--accent-color); color: var(--text-main); }
-    /* 下載本期車次資訊：固定在左下角的小長條按鈕 */
+    /* 下載本期車次資訊：頁面最末端、靠左的小長條按鈕 */
+    .download-row { margin: 24px 0 8px; }
     .download-btn {
-      position: fixed; z-index: 8400; left: calc(env(safe-area-inset-left, 0px) + 16px);
-      bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
       display: inline-block; text-align: center; text-decoration: none; white-space: nowrap;
-      background: var(--card-bg); color: var(--accent-color); border: 1px solid var(--accent-color);
+      background: transparent; color: var(--accent-color); border: 1px solid var(--accent-color);
       padding: 6px 14px; border-radius: 999px; font-size: 0.75rem; font-weight: bold; cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
       transition: background 0.2s ease, color 0.2s ease;
     }
     .download-btn:hover { background: var(--accent-color); color: #121212; }
@@ -388,8 +386,6 @@
     <button type="button" class="update-banner-close" onclick="dismissUpdateBanner()" aria-label="稍後再說">✕</button>
   </div>
 
-  <a id="download-report" class="download-btn" href="./train_schedule.txt" download="train_schedule.txt">下載本期車次資訊</a>
-
   <button type="button" id="back-to-top" class="back-to-top" aria-label="回到頂端" title="回到頂端" onclick="scrollToTop()">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <line x1="12" y1="19" x2="12" y2="5"></line>
@@ -399,7 +395,11 @@
 
   <div id="hm-train-popover" class="hm-popover"></div>
 
-  <script>
+    <div class="download-row" style="max-width: 100%; padding: 0 0 24px;">
+    <a id="download-report" class="download-btn" href="./train_schedule.txt" download="train_schedule.txt">下載本期車次資訊</a>
+  </div>
+
+<script>
     let cachedTrains = [];
     let currentSortType = 'date-first';
     const THEME_KEY = 'calculator-theme';
