@@ -61,7 +61,7 @@ jobs:
           git pull origin main --rebase || echo "No rebase needed"
           
           # 加入需要同步的檔案
-          git add last_trains.json http_cache.json
+          git add last_trains.json http_cache.json train_schedule.txt
           
           # 檢查是否有任何變更（包含全新建立的未追蹤檔案）
           if git status --porcelain | grep -q .; then
@@ -70,3 +70,4 @@ jobs:
           else
             echo "No changes to commit"
           fi
+w
