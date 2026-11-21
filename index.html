@@ -702,7 +702,7 @@
       if (!popover) return;
       if (currentDismissPopover) currentDismissPopover();
       popover.classList.remove('hm-popover--list');
-      const trains = JSON.parse(decodeURIComponent(trainsJsonStr));
+      const trains = sortTrainsByDeparture(JSON.parse(decodeURIComponent(trainsJsonStr)));
       const cellEl = event.currentTarget;
       const rect = cellEl.getBoundingClientRect();
 
@@ -862,6 +862,20 @@
     }
 
     // 取得某班車的發車時間（起點站的 departure，沒有就用 arrival）
+    // 依起站發車時間排序；沒有時間的排最後，同一時間再依車次號碼
+    function sortTrainsByDeparture(trains) {
+      const toMinutes = (trainNo) => {
+        const dep = getDepartureTime(trainNo);
+        if (!dep) return Infinity;
+        const [h, m] = dep.split(':').map(Number);
+        return h * 60 + m;
+      };
+      return [...trains].sort((a, b) =>
+        toMinutes(a.trainNo) - toMinutes(b.trainNo) ||
+        String(a.trainNo).localeCompare(String(b.trainNo), undefined, { numeric: true })
+      );
+    }
+
     function getDepartureTime(trainNo) {
       const fullTrain = cachedTrains.find(ct => ct.trainNo === trainNo);
       if (!fullTrain || !fullTrain.stops || fullTrain.stops.length === 0) return '';
