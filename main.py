@@ -64,12 +64,23 @@ CACHE_FILE = "http_cache.json"  # 儲存 HTTP Cache (304 機制)
 REPORT_FILE = "train_schedule.txt"  # 網頁「下載該期車次資訊」用的日期區間報告
 KEY_STATIONS = ["臺北", "臺中", "高雄", "大甲", "花蓮", "臺東", "潮州"]  # 報告中列出開車時間的重要站
 
+# 每筆車次資料（list）各位置的意義：讀、寫都用這些名字，不要直接寫數字
+(
+    IDX_TRAIN_NO, IDX_TRAIN_NUM, IDX_DATE, IDX_START_STN, IDX_START_TIME,
+    IDX_END_STN, IDX_END_TIME, IDX_STATUS, IDX_STOPS, IDX_TYPE, IDX_NOTE,
+    IDX_LINE_TYPE, IDX_RUN_DATES, IDX_RAW_NOTE,
+) = range(14)
+ROW_LEN = 14
+
 # ==========================================
 # 金鑰與 Token 狀態管理
 # ==========================================
 current_key_index = 0
 current_token = None
 DEAD_KEYS = set()
+AUTH_FAILS = {}      # 各金鑰「連續」驗證失敗次數；連續 2 次才標記為失效
+FAILED_DAYS = []     # 重試用完、又沒有快取可用的日期（有的話本次不更新狀態）
+MAX_ATTEMPTS = 5     # 單日抓取最多嘗試次數
 
 REQUEST_TIMESTAMPS = collections.deque(maxlen=5)
 
@@ -431,22 +442,22 @@ def parse_train_data(data, date_str):
 
                 line_type = get_line_type(stops)
 
-                results.append([
-                    train_no,
-                    train_num,
-                    date_str,
-                    start_station,
-                    start_time,
-                    end_station,
-                    end_time,
-                    status_sign,
-                    stops,
-                    train_type,
-                    processed_note,
-                    line_type,
-                    parse_run_dates(note_str, date_str),  # 備註列出的全部行駛日
-                    note_str,  # 原始完整備註（日期區間報告用）
-                ])
+                row = [None] * ROW_LEN
+                row[IDX_TRAIN_NO] = train_no
+                row[IDX_TRAIN_NUM] = train_num
+                row[IDX_DATE] = date_str
+                row[IDX_START_STN] = start_station
+                row[IDX_START_TIME] = start_time
+                row[IDX_END_STN] = end_station
+                row[IDX_END_TIME] = end_time
+                row[IDX_STATUS] = status_sign
+                row[IDX_STOPS] = stops
+                row[IDX_TYPE] = train_type
+                row[IDX_NOTE] = processed_note
+                row[IDX_LINE_TYPE] = line_type
+                row[IDX_RUN_DATES] = parse_run_dates(note_str, date_str)  # 備註列出的全部行駛日
+                row[IDX_RAW_NOTE] = note_str  # 原始完整備註（日期區間報告用）
+                results.append(row)
     return results
 
 
@@ -457,8 +468,9 @@ def fetch_single_day(date_obj, http_cache):
     api_url = f"https://tdx.transportdata.tw/api/basic/v3/Rail/TRA/DailyTrainTimetable/TrainDate/{api_date_str}?$format=JSON"
 
     attempt = 0
+    cached_info = http_cache.get(api_date_str, {})
 
-    while True:
+    while attempt < MAX_ATTEMPTS:
         try:
             attempt += 1
             wait_for_rate_limit()
@@ -480,7 +492,8 @@ def fetch_single_day(date_obj, http_cache):
                 cached_results = cached_info.get("results", [])
                 # 舊版快取的日期欄位是 MM/DD，這裡統一補成 ISO 日期
                 for cached_item in cached_results:
-                    cached_item[2] = api_date_str
+                    cached_item[IDX_DATE] = api_date_str
+                AUTH_FAILS[current_key_index] = 0
                 return cached_results
 
             elif response.status_code == 200:
@@ -494,12 +507,25 @@ def fetch_single_day(date_obj, http_cache):
                 }
 
                 print(f"[V] {api_date_str} 抓取成功，找到 {len(results)} 筆")
+                AUTH_FAILS[current_key_index] = 0
                 return results
 
             elif response.status_code in [401, 403]:
-                print(f"[X] {api_date_str} Token 失效，重新驗證 Key...")
-                DEAD_KEYS.add(current_key_index)
-                current_token = get_valid_token()
+                AUTH_FAILS[current_key_index] = AUTH_FAILS.get(current_key_index, 0) + 1
+                if AUTH_FAILS[current_key_index] >= 2:
+                    print(f"[X] {api_date_str} 同一把 Key 連續驗證失敗，標記為失效並換 Key...")
+                    DEAD_KEYS.add(current_key_index)
+                    current_token = get_valid_token()
+                else:
+                    # 第一次可能只是 Token 過期或暫時性錯誤：同一把 Key 重新取一次 Token
+                    print(f"[X] {api_date_str} 驗證失敗（第 1 次），同一把 Key 重新取 Token...")
+                    key_info = KEY_PAIRS[current_key_index]
+                    new_token = get_tdx_token(key_info["id"], key_info["secret"])
+                    if new_token:
+                        current_token = new_token
+                    else:
+                        DEAD_KEYS.add(current_key_index)
+                        current_token = get_valid_token()
                 time.sleep(0.5)
 
             elif response.status_code == 429:
@@ -513,6 +539,17 @@ def fetch_single_day(date_obj, http_cache):
         except Exception as e:
             print(f"[!] {api_date_str} 發生例外: {e}，重試...")
             time.sleep(8.0)
+
+    # 重試次數用完：有舊快取就沿用，沒有就記錄為失敗日（main 會中止、不更新狀態）
+    cached_results = cached_info.get("results")
+    if cached_results:
+        print(f"[!] {api_date_str} 重試 {MAX_ATTEMPTS} 次仍失敗，沿用舊快取")
+        for cached_item in cached_results:
+            cached_item[IDX_DATE] = api_date_str
+        return cached_results
+    print(f"[X] {api_date_str} 重試 {MAX_ATTEMPTS} 次仍失敗，且沒有快取可用")
+    FAILED_DAYS.append(api_date_str)
+    return []
 
 
 def normalize_date_entry(entry, ref_dt):
@@ -841,23 +878,21 @@ def main():
                 day_results = future.result()
                 if day_results:
                     for item in day_results:
-                        # 新版每筆多一個「備註行駛日」欄位；舊快取只有 12 欄
-                        run_dates = item[12] if len(item) > 12 else []
-                        raw_note = item[13] if len(item) > 13 else ""
-                        (
-                            train_no,
-                            train_num,
-                            date_str,
-                            start_station,
-                            start_time,
-                            end_station,
-                            end_time,
-                            status_sign,
-                            stops,
-                            train_type,
-                            note,
-                            line_type,
-                        ) = item[:12]
+                        # 舊快取的每筆資料只有前 12 欄（沒有備註行駛日、原始備註）
+                        run_dates = item[IDX_RUN_DATES] if len(item) > IDX_RUN_DATES else []
+                        raw_note = item[IDX_RAW_NOTE] if len(item) > IDX_RAW_NOTE else ""
+                        train_no = item[IDX_TRAIN_NO]
+                        train_num = item[IDX_TRAIN_NUM]
+                        date_str = item[IDX_DATE]
+                        start_station = item[IDX_START_STN]
+                        start_time = item[IDX_START_TIME]
+                        end_station = item[IDX_END_STN]
+                        end_time = item[IDX_END_TIME]
+                        status_sign = item[IDX_STATUS]
+                        stops = item[IDX_STOPS]
+                        train_type = item[IDX_TYPE]
+                        note = item[IDX_NOTE]
+                        line_type = item[IDX_LINE_TYPE]
                         total_found += 1
                         dir_key = "shun" if train_num % 2 == 0 else "ni"
 
@@ -900,6 +935,11 @@ def main():
         prev_has_trains = any(
             prev_data.get("data", prev_data).get(k) for k in ("shun", "ni")
         ) if prev_data else False
+        if FAILED_DAYS:
+            save_http_cache(http_cache)
+            print(f"[Fatal Error] 以下日期抓取失敗且沒有快取：{', '.join(sorted(FAILED_DAYS))}，本次不更新狀態。")
+            sys.exit(1)
+
         if total_found == 0 and prev_has_trains:
             print("[Fatal Error] 本次抓到 0 筆資料但上一期有資料，疑似 API 異常，保留舊狀態不覆蓋。")
             sys.exit(1)
