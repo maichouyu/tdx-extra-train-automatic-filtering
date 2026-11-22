@@ -482,7 +482,9 @@ def fetch_single_day(date_obj, http_cache):
 
             cached_info = http_cache.get(api_date_str, {})
             last_modified = cached_info.get("last_modified")
-            if last_modified:
+            # TDX 當天回傳 0 班車（資料尚未發布）時不送 If-Modified-Since，
+            # 避免日後資料進來了，卻被 304 沿用空的舊快取。舊快取沒有 tt_count，視為有資料。
+            if last_modified and cached_info.get("tt_count", 1) > 0:
                 headers["If-Modified-Since"] = last_modified
 
             response = requests.get(api_url, headers=headers, timeout=15)
@@ -500,13 +502,18 @@ def fetch_single_day(date_obj, http_cache):
                 data = response.json()
                 new_last_modified = response.headers.get("Last-Modified")
                 results = parse_train_data(data, date_str)
+                tt_count = len(data.get("TrainTimetables", []))  # TDX 當天回傳的全部車次數
 
                 http_cache[api_date_str] = {
                     "last_modified": new_last_modified,
                     "results": results,
+                    "tt_count": tt_count,
                 }
 
-                print(f"[V] {api_date_str} 抓取成功，找到 {len(results)} 筆")
+                print(
+                    f"[V] {api_date_str} 抓取成功，TDX 共 {tt_count} 班、找到 {len(results)} 筆"
+                    f"（回應 {len(response.content) / 1024:.0f} KB）"
+                )
                 AUTH_FAILS[current_key_index] = 0
                 return results
 
@@ -829,7 +836,7 @@ def format_telegram_report(start_str, end_str, total_found, train_dates, new_ite
         current_msg += "\n"
 
     if current_msg.strip():
-        footer = "\n------------------------------------\n*詳細資訊請上：*\nhttps://tdx-extra-train-automatic-filtering.maichouyu.workers.dev/\n查看。"
+        footer = "\n------------------------------------\n*詳細資訊請上：*\nhttps://maichouyu.github.io/tdx-extra-train-automatic-filtering/\n查看。"
         current_msg += footer
         messages.append(current_msg)
 
