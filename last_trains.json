@@ -1,1026 +1,12 @@
 {
-  "last_updated": "2026-11-22 22:43:59",
+  "last_updated": "2026-11-23 01:33:58",
   "data": {
     "shun": {
-      "3292": {
-        "type": "區間",
-        "note": "在隆田跨日。※本次車配合高雄演唱會活動，於11月19、21-22日及12月5-6日(跨次日，5天)延長行駛至【嘉義站】。",
-        "line_type": "西部幹線",
-        "dates": [
-          "2026-11-22+",
-          "2026-12-05+",
-          "2026-12-06+"
-        ],
-        "route": "潮州 21:45 -> 嘉義 00:37",
-        "stops": [
-          {
-            "station": "潮州",
-            "arrival": "21:36",
-            "departure": "21:45"
-          },
-          {
-            "station": "竹田",
-            "arrival": "21:49",
-            "departure": "21:49"
-          },
-          {
-            "station": "西勢",
-            "arrival": "21:53",
-            "departure": "21:54"
-          },
-          {
-            "station": "麟洛",
-            "arrival": "21:56",
-            "departure": "21:57"
-          },
-          {
-            "station": "歸來",
-            "arrival": "21:59",
-            "departure": "22:00"
-          },
-          {
-            "station": "屏東",
-            "arrival": "22:03",
-            "departure": "22:04"
-          },
-          {
-            "station": "六塊厝",
-            "arrival": "22:06",
-            "departure": "22:07"
-          },
-          {
-            "station": "九曲堂",
-            "arrival": "22:11",
-            "departure": "22:12"
-          },
-          {
-            "station": "後庄",
-            "arrival": "22:15",
-            "departure": "22:16"
-          },
-          {
-            "station": "鳳山",
-            "arrival": "22:20",
-            "departure": "22:21"
-          },
-          {
-            "station": "正義",
-            "arrival": "22:23",
-            "departure": "22:23"
-          },
-          {
-            "station": "科工館",
-            "arrival": "22:26",
-            "departure": "22:27"
-          },
-          {
-            "station": "民族",
-            "arrival": "22:28",
-            "departure": "22:29"
-          },
-          {
-            "station": "高雄",
-            "arrival": "22:31",
-            "departure": "22:32"
-          },
-          {
-            "station": "三塊厝",
-            "arrival": "22:33",
-            "departure": "22:34"
-          },
-          {
-            "station": "鼓山",
-            "arrival": "22:36",
-            "departure": "22:37"
-          },
-          {
-            "station": "美術館",
-            "arrival": "22:39",
-            "departure": "22:40"
-          },
-          {
-            "station": "內惟",
-            "arrival": "22:42",
-            "departure": "22:42"
-          },
-          {
-            "station": "左營",
-            "arrival": "22:44",
-            "departure": "22:44"
-          },
-          {
-            "station": "新左營",
-            "arrival": "22:47",
-            "departure": "22:49"
-          },
-          {
-            "station": "楠梓",
-            "arrival": "22:53",
-            "departure": "22:54"
-          },
-          {
-            "station": "橋頭",
-            "arrival": "22:58",
-            "departure": "22:58"
-          },
-          {
-            "station": "岡山",
-            "arrival": "23:02",
-            "departure": "23:03"
-          },
-          {
-            "station": "路竹",
-            "arrival": "23:09",
-            "departure": "23:09"
-          },
-          {
-            "station": "大湖",
-            "arrival": "23:13",
-            "departure": "23:13"
-          },
-          {
-            "station": "中洲",
-            "arrival": "23:16",
-            "departure": "23:17"
-          },
-          {
-            "station": "仁德",
-            "arrival": "23:20",
-            "departure": "23:20"
-          },
-          {
-            "station": "保安",
-            "arrival": "23:22",
-            "departure": "23:23"
-          },
-          {
-            "station": "臺南",
-            "arrival": "23:29",
-            "departure": "23:31"
-          },
-          {
-            "station": "大橋",
-            "arrival": "23:34",
-            "departure": "23:34"
-          },
-          {
-            "station": "永康",
-            "arrival": "23:38",
-            "departure": "23:39"
-          },
-          {
-            "station": "新市",
-            "arrival": "23:44",
-            "departure": "23:45"
-          },
-          {
-            "station": "南科",
-            "arrival": "23:49",
-            "departure": "23:50"
-          },
-          {
-            "station": "善化",
-            "arrival": "23:53",
-            "departure": "23:54"
-          },
-          {
-            "station": "拔林",
-            "arrival": "23:58",
-            "departure": "23:58"
-          },
-          {
-            "station": "隆田",
-            "arrival": "00:01",
-            "departure": "00:02"
-          },
-          {
-            "station": "林鳳營",
-            "arrival": "00:06",
-            "departure": "00:07"
-          },
-          {
-            "station": "柳營",
-            "arrival": "00:10",
-            "departure": "00:11"
-          },
-          {
-            "station": "新營",
-            "arrival": "00:14",
-            "departure": "00:15"
-          },
-          {
-            "station": "後壁",
-            "arrival": "00:21",
-            "departure": "00:21"
-          },
-          {
-            "station": "南靖",
-            "arrival": "00:26",
-            "departure": "00:27"
-          },
-          {
-            "station": "水上",
-            "arrival": "00:29",
-            "departure": "00:30"
-          },
-          {
-            "station": "嘉義",
-            "arrival": "00:37",
-            "departure": "00:37"
-          }
-        ]
-      },
-      "3348": {
-        "type": "區間",
-        "note": "在新左營跨日。※配合高雄演唱會活動，本次車於11月19、21-22日及12月5-6日(共5天)延長行駛至【台南站】。",
-        "line_type": "西部幹線",
-        "dates": [
-          "2026-11-22+",
-          "2026-12-05+",
-          "2026-12-06+"
-        ],
-        "route": "枋寮 22:19 -> 臺南 00:42",
-        "stops": [
-          {
-            "station": "枋寮",
-            "arrival": "22:19",
-            "departure": "22:19"
-          },
-          {
-            "station": "東海",
-            "arrival": "22:23",
-            "departure": "22:24"
-          },
-          {
-            "station": "佳冬",
-            "arrival": "22:28",
-            "departure": "22:30"
-          },
-          {
-            "station": "林邊",
-            "arrival": "22:36",
-            "departure": "22:37"
-          },
-          {
-            "station": "鎮安",
-            "arrival": "22:40",
-            "departure": "22:41"
-          },
-          {
-            "station": "南州",
-            "arrival": "22:45",
-            "departure": "22:46"
-          },
-          {
-            "station": "崁頂",
-            "arrival": "22:49",
-            "departure": "22:49"
-          },
-          {
-            "station": "潮州",
-            "arrival": "22:54",
-            "departure": "22:55"
-          },
-          {
-            "station": "竹田",
-            "arrival": "22:59",
-            "departure": "22:59"
-          },
-          {
-            "station": "西勢",
-            "arrival": "23:03",
-            "departure": "23:04"
-          },
-          {
-            "station": "麟洛",
-            "arrival": "23:06",
-            "departure": "23:07"
-          },
-          {
-            "station": "歸來",
-            "arrival": "23:09",
-            "departure": "23:10"
-          },
-          {
-            "station": "屏東",
-            "arrival": "23:13",
-            "departure": "23:14"
-          },
-          {
-            "station": "六塊厝",
-            "arrival": "23:16",
-            "departure": "23:17"
-          },
-          {
-            "station": "九曲堂",
-            "arrival": "23:21",
-            "departure": "23:22"
-          },
-          {
-            "station": "後庄",
-            "arrival": "23:25",
-            "departure": "23:26"
-          },
-          {
-            "station": "鳳山",
-            "arrival": "23:30",
-            "departure": "23:31"
-          },
-          {
-            "station": "正義",
-            "arrival": "23:33",
-            "departure": "23:33"
-          },
-          {
-            "station": "科工館",
-            "arrival": "23:36",
-            "departure": "23:37"
-          },
-          {
-            "station": "民族",
-            "arrival": "23:38",
-            "departure": "23:39"
-          },
-          {
-            "station": "高雄",
-            "arrival": "23:41",
-            "departure": "23:43"
-          },
-          {
-            "station": "三塊厝",
-            "arrival": "23:44",
-            "departure": "23:45"
-          },
-          {
-            "station": "鼓山",
-            "arrival": "23:47",
-            "departure": "23:48"
-          },
-          {
-            "station": "美術館",
-            "arrival": "23:50",
-            "departure": "23:51"
-          },
-          {
-            "station": "內惟",
-            "arrival": "23:53",
-            "departure": "23:53"
-          },
-          {
-            "station": "左營",
-            "arrival": "23:55",
-            "departure": "23:55"
-          },
-          {
-            "station": "新左營",
-            "arrival": "23:59",
-            "departure": "00:01"
-          },
-          {
-            "station": "楠梓",
-            "arrival": "00:05",
-            "departure": "00:06"
-          },
-          {
-            "station": "橋頭",
-            "arrival": "00:09",
-            "departure": "00:10"
-          },
-          {
-            "station": "岡山",
-            "arrival": "00:13",
-            "departure": "00:14"
-          },
-          {
-            "station": "路竹",
-            "arrival": "00:20",
-            "departure": "00:20"
-          },
-          {
-            "station": "大湖",
-            "arrival": "00:24",
-            "departure": "00:24"
-          },
-          {
-            "station": "中洲",
-            "arrival": "00:28",
-            "departure": "00:28"
-          },
-          {
-            "station": "仁德",
-            "arrival": "00:31",
-            "departure": "00:32"
-          },
-          {
-            "station": "保安",
-            "arrival": "00:34",
-            "departure": "00:35"
-          },
-          {
-            "station": "臺南",
-            "arrival": "00:42",
-            "departure": "00:42"
-          }
-        ]
-      },
-      "3646": {
-        "type": "區間",
-        "note": "",
-        "line_type": "西部幹線",
-        "dates": [
-          "2026-11-22+",
-          "2026-12-05+",
-          "2026-12-06+"
-        ],
-        "route": "新左營 22:40 -> 臺南 23:20",
-        "stops": [
-          {
-            "station": "新左營",
-            "arrival": "22:40",
-            "departure": "22:40"
-          },
-          {
-            "station": "楠梓",
-            "arrival": "22:44",
-            "departure": "22:45"
-          },
-          {
-            "station": "橋頭",
-            "arrival": "22:48",
-            "departure": "22:49"
-          },
-          {
-            "station": "岡山",
-            "arrival": "22:52",
-            "departure": "22:53"
-          },
-          {
-            "station": "路竹",
-            "arrival": "22:59",
-            "departure": "22:59"
-          },
-          {
-            "station": "大湖",
-            "arrival": "23:03",
-            "departure": "23:03"
-          },
-          {
-            "station": "中洲",
-            "arrival": "23:07",
-            "departure": "23:07"
-          },
-          {
-            "station": "仁德",
-            "arrival": "23:10",
-            "departure": "23:11"
-          },
-          {
-            "station": "保安",
-            "arrival": "23:13",
-            "departure": "23:14"
-          },
-          {
-            "station": "臺南",
-            "arrival": "23:20",
-            "departure": "23:20"
-          }
-        ]
-      },
-      "3652": {
-        "type": "區間",
-        "note": "在南科跨日。",
-        "line_type": "西部幹線",
-        "dates": [
-          "2026-11-22+",
-          "2026-12-05+",
-          "2026-12-06+"
-        ],
-        "route": "新左營 23:00 -> 嘉義 00:50",
-        "stops": [
-          {
-            "station": "新左營",
-            "arrival": "23:00",
-            "departure": "23:00"
-          },
-          {
-            "station": "楠梓",
-            "arrival": "23:04",
-            "departure": "23:05"
-          },
-          {
-            "station": "橋頭",
-            "arrival": "23:08",
-            "departure": "23:09"
-          },
-          {
-            "station": "岡山",
-            "arrival": "23:12",
-            "departure": "23:13"
-          },
-          {
-            "station": "路竹",
-            "arrival": "23:19",
-            "departure": "23:19"
-          },
-          {
-            "station": "大湖",
-            "arrival": "23:23",
-            "departure": "23:23"
-          },
-          {
-            "station": "中洲",
-            "arrival": "23:27",
-            "departure": "23:27"
-          },
-          {
-            "station": "仁德",
-            "arrival": "23:30",
-            "departure": "23:31"
-          },
-          {
-            "station": "保安",
-            "arrival": "23:33",
-            "departure": "23:34"
-          },
-          {
-            "station": "臺南",
-            "arrival": "23:40",
-            "departure": "23:43"
-          },
-          {
-            "station": "大橋",
-            "arrival": "23:46",
-            "departure": "23:46"
-          },
-          {
-            "station": "永康",
-            "arrival": "23:50",
-            "departure": "23:51"
-          },
-          {
-            "station": "新市",
-            "arrival": "23:56",
-            "departure": "23:57"
-          },
-          {
-            "station": "南科",
-            "arrival": "00:01",
-            "departure": "00:02"
-          },
-          {
-            "station": "善化",
-            "arrival": "00:05",
-            "departure": "00:06"
-          },
-          {
-            "station": "拔林",
-            "arrival": "00:10",
-            "departure": "00:10"
-          },
-          {
-            "station": "隆田",
-            "arrival": "00:13",
-            "departure": "00:14"
-          },
-          {
-            "station": "林鳳營",
-            "arrival": "00:18",
-            "departure": "00:19"
-          },
-          {
-            "station": "柳營",
-            "arrival": "00:22",
-            "departure": "00:23"
-          },
-          {
-            "station": "新營",
-            "arrival": "00:26",
-            "departure": "00:28"
-          },
-          {
-            "station": "後壁",
-            "arrival": "00:34",
-            "departure": "00:34"
-          },
-          {
-            "station": "南靖",
-            "arrival": "00:39",
-            "departure": "00:40"
-          },
-          {
-            "station": "水上",
-            "arrival": "00:42",
-            "departure": "00:43"
-          },
-          {
-            "station": "嘉義",
-            "arrival": "00:50",
-            "departure": "00:50"
-          }
-        ]
-      },
-      "3658": {
-        "type": "區間",
-        "note": "在臺南跨日。",
-        "line_type": "西部幹線",
-        "dates": [
-          "2026-11-22+",
-          "2026-12-05+",
-          "2026-12-06+"
-        ],
-        "route": "新左營 23:25 -> 嘉義 01:15",
-        "stops": [
-          {
-            "station": "新左營",
-            "arrival": "23:25",
-            "departure": "23:25"
-          },
-          {
-            "station": "楠梓",
-            "arrival": "23:29",
-            "departure": "23:30"
-          },
-          {
-            "station": "橋頭",
-            "arrival": "23:34",
-            "departure": "23:34"
-          },
-          {
-            "station": "岡山",
-            "arrival": "23:38",
-            "departure": "23:39"
-          },
-          {
-            "station": "路竹",
-            "arrival": "23:45",
-            "departure": "23:45"
-          },
-          {
-            "station": "大湖",
-            "arrival": "23:49",
-            "departure": "23:49"
-          },
-          {
-            "station": "中洲",
-            "arrival": "23:52",
-            "departure": "23:53"
-          },
-          {
-            "station": "仁德",
-            "arrival": "23:56",
-            "departure": "23:56"
-          },
-          {
-            "station": "保安",
-            "arrival": "23:58",
-            "departure": "23:59"
-          },
-          {
-            "station": "臺南",
-            "arrival": "00:05",
-            "departure": "00:07"
-          },
-          {
-            "station": "大橋",
-            "arrival": "00:10",
-            "departure": "00:10"
-          },
-          {
-            "station": "永康",
-            "arrival": "00:14",
-            "departure": "00:15"
-          },
-          {
-            "station": "新市",
-            "arrival": "00:20",
-            "departure": "00:21"
-          },
-          {
-            "station": "南科",
-            "arrival": "00:25",
-            "departure": "00:26"
-          },
-          {
-            "station": "善化",
-            "arrival": "00:29",
-            "departure": "00:30"
-          },
-          {
-            "station": "拔林",
-            "arrival": "00:34",
-            "departure": "00:34"
-          },
-          {
-            "station": "隆田",
-            "arrival": "00:37",
-            "departure": "00:38"
-          },
-          {
-            "station": "林鳳營",
-            "arrival": "00:42",
-            "departure": "00:43"
-          },
-          {
-            "station": "柳營",
-            "arrival": "00:46",
-            "departure": "00:47"
-          },
-          {
-            "station": "新營",
-            "arrival": "00:50",
-            "departure": "00:52"
-          },
-          {
-            "station": "後壁",
-            "arrival": "00:58",
-            "departure": "00:58"
-          },
-          {
-            "station": "南靖",
-            "arrival": "01:03",
-            "departure": "01:04"
-          },
-          {
-            "station": "水上",
-            "arrival": "01:06",
-            "departure": "01:07"
-          },
-          {
-            "station": "嘉義",
-            "arrival": "01:15",
-            "departure": "01:15"
-          }
-        ]
-      },
-      "3666": {
-        "type": "區間",
-        "note": "在路竹跨日。",
-        "line_type": "西部幹線",
-        "dates": [
-          "2026-11-22+",
-          "2026-12-05+",
-          "2026-12-06+"
-        ],
-        "route": "新左營 23:40 -> 臺南 00:21",
-        "stops": [
-          {
-            "station": "新左營",
-            "arrival": "23:32",
-            "departure": "23:40"
-          },
-          {
-            "station": "楠梓",
-            "arrival": "23:45",
-            "departure": "23:46"
-          },
-          {
-            "station": "橋頭",
-            "arrival": "23:49",
-            "departure": "23:50"
-          },
-          {
-            "station": "岡山",
-            "arrival": "23:54",
-            "departure": "23:55"
-          },
-          {
-            "station": "路竹",
-            "arrival": "00:01",
-            "departure": "00:01"
-          },
-          {
-            "station": "大湖",
-            "arrival": "00:05",
-            "departure": "00:05"
-          },
-          {
-            "station": "中洲",
-            "arrival": "00:08",
-            "departure": "00:09"
-          },
-          {
-            "station": "仁德",
-            "arrival": "00:12",
-            "departure": "00:12"
-          },
-          {
-            "station": "保安",
-            "arrival": "00:14",
-            "departure": "00:15"
-          },
-          {
-            "station": "臺南",
-            "arrival": "00:21",
-            "departure": "00:25"
-          }
-        ]
-      },
-      "5090": {
-        "type": "區間快",
-        "note": "",
-        "line_type": "西部幹線",
-        "dates": [
-          "2026-11-22+",
-          "2026-12-05+",
-          "2026-12-06+"
-        ],
-        "route": "新左營 22:15 -> 嘉義 23:55",
-        "stops": [
-          {
-            "station": "新左營",
-            "arrival": "22:08",
-            "departure": "22:15"
-          },
-          {
-            "station": "楠梓",
-            "arrival": "22:20",
-            "departure": "22:21"
-          },
-          {
-            "station": "岡山",
-            "arrival": "22:27",
-            "departure": "22:29"
-          },
-          {
-            "station": "路竹",
-            "arrival": "22:35",
-            "departure": "22:36"
-          },
-          {
-            "station": "大湖",
-            "arrival": "22:40",
-            "departure": "22:41"
-          },
-          {
-            "station": "臺南",
-            "arrival": "22:53",
-            "departure": "22:56"
-          },
-          {
-            "station": "永康",
-            "arrival": "23:02",
-            "departure": "23:03"
-          },
-          {
-            "station": "新市",
-            "arrival": "23:08",
-            "departure": "23:09"
-          },
-          {
-            "station": "善化",
-            "arrival": "23:16",
-            "departure": "23:18"
-          },
-          {
-            "station": "隆田",
-            "arrival": "23:25",
-            "departure": "23:26"
-          },
-          {
-            "station": "新營",
-            "arrival": "23:37",
-            "departure": "23:38"
-          },
-          {
-            "station": "嘉義",
-            "arrival": "23:55",
-            "departure": "23:55"
-          }
-        ]
-      },
-      "5182": {
-        "type": "自強(推拉式自強號且無自行車車廂)",
-        "note": "",
-        "line_type": "山線",
-        "dates": [
-          "2026-11-22+",
-          "2026-12-04+",
-          "2026-12-06+",
-          "2026-12-11+",
-          "2026-12-13+",
-          "2026-12-18+",
-          "2026-12-20+"
-        ],
-        "route": "潮州 16:12 -> 七堵 22:15",
-        "stops": [
-          {
-            "station": "潮州",
-            "arrival": "16:00",
-            "departure": "16:12"
-          },
-          {
-            "station": "屏東",
-            "arrival": "16:24",
-            "departure": "16:26"
-          },
-          {
-            "station": "鳳山",
-            "arrival": "16:37",
-            "departure": "16:39"
-          },
-          {
-            "station": "高雄",
-            "arrival": "16:45",
-            "departure": "16:50"
-          },
-          {
-            "station": "新左營",
-            "arrival": "16:58",
-            "departure": "17:00"
-          },
-          {
-            "station": "臺南",
-            "arrival": "17:25",
-            "departure": "17:28"
-          },
-          {
-            "station": "新營",
-            "arrival": "17:51",
-            "departure": "17:54"
-          },
-          {
-            "station": "嘉義",
-            "arrival": "18:10",
-            "departure": "18:13"
-          },
-          {
-            "station": "斗六",
-            "arrival": "18:33",
-            "departure": "18:35"
-          },
-          {
-            "station": "員林",
-            "arrival": "18:58",
-            "departure": "18:59"
-          },
-          {
-            "station": "彰化",
-            "arrival": "19:13",
-            "departure": "19:15"
-          },
-          {
-            "station": "臺中",
-            "arrival": "19:29",
-            "departure": "19:31"
-          },
-          {
-            "station": "豐原",
-            "arrival": "19:41",
-            "departure": "19:42"
-          },
-          {
-            "station": "苗栗",
-            "arrival": "20:07",
-            "departure": "20:08"
-          },
-          {
-            "station": "竹南",
-            "arrival": "20:18",
-            "departure": "20:19"
-          },
-          {
-            "station": "新竹",
-            "arrival": "20:33",
-            "departure": "20:35"
-          },
-          {
-            "station": "中壢",
-            "arrival": "21:02",
-            "departure": "21:03"
-          },
-          {
-            "station": "桃園",
-            "arrival": "21:12",
-            "departure": "21:14"
-          },
-          {
-            "station": "板橋",
-            "arrival": "21:34",
-            "departure": "21:36"
-          },
-          {
-            "station": "臺北",
-            "arrival": "21:45",
-            "departure": "21:48"
-          },
-          {
-            "station": "松山",
-            "arrival": "21:55",
-            "departure": "21:56"
-          },
-          {
-            "station": "七堵",
-            "arrival": "22:15",
-            "departure": "22:15"
-          }
-        ]
-      },
       "5202": {
         "type": "普悠瑪(普悠瑪)",
         "note": "本班次不發售無座票，非持本班次車票旅客，請勿搭乘。",
         "line_type": "東部幹線",
         "dates": [
-          "2026-11-22+",
           "2026-11-23+"
         ],
         "route": "樹林 08:05 -> 花蓮 10:56",
@@ -2156,6 +1142,132 @@
           }
         ]
       },
+      "5182": {
+        "type": "自強(推拉式自強號且無自行車車廂)",
+        "note": "",
+        "line_type": "山線",
+        "dates": [
+          "2026-12-04+",
+          "2026-12-06+",
+          "2026-12-11+",
+          "2026-12-13+",
+          "2026-12-18+",
+          "2026-12-20+"
+        ],
+        "route": "潮州 16:12 -> 七堵 22:15",
+        "stops": [
+          {
+            "station": "潮州",
+            "arrival": "16:00",
+            "departure": "16:12"
+          },
+          {
+            "station": "屏東",
+            "arrival": "16:24",
+            "departure": "16:26"
+          },
+          {
+            "station": "鳳山",
+            "arrival": "16:37",
+            "departure": "16:39"
+          },
+          {
+            "station": "高雄",
+            "arrival": "16:45",
+            "departure": "16:50"
+          },
+          {
+            "station": "新左營",
+            "arrival": "16:58",
+            "departure": "17:00"
+          },
+          {
+            "station": "臺南",
+            "arrival": "17:25",
+            "departure": "17:28"
+          },
+          {
+            "station": "新營",
+            "arrival": "17:51",
+            "departure": "17:54"
+          },
+          {
+            "station": "嘉義",
+            "arrival": "18:10",
+            "departure": "18:13"
+          },
+          {
+            "station": "斗六",
+            "arrival": "18:33",
+            "departure": "18:35"
+          },
+          {
+            "station": "員林",
+            "arrival": "18:58",
+            "departure": "18:59"
+          },
+          {
+            "station": "彰化",
+            "arrival": "19:13",
+            "departure": "19:15"
+          },
+          {
+            "station": "臺中",
+            "arrival": "19:29",
+            "departure": "19:31"
+          },
+          {
+            "station": "豐原",
+            "arrival": "19:41",
+            "departure": "19:42"
+          },
+          {
+            "station": "苗栗",
+            "arrival": "20:07",
+            "departure": "20:08"
+          },
+          {
+            "station": "竹南",
+            "arrival": "20:18",
+            "departure": "20:19"
+          },
+          {
+            "station": "新竹",
+            "arrival": "20:33",
+            "departure": "20:35"
+          },
+          {
+            "station": "中壢",
+            "arrival": "21:02",
+            "departure": "21:03"
+          },
+          {
+            "station": "桃園",
+            "arrival": "21:12",
+            "departure": "21:14"
+          },
+          {
+            "station": "板橋",
+            "arrival": "21:34",
+            "departure": "21:36"
+          },
+          {
+            "station": "臺北",
+            "arrival": "21:45",
+            "departure": "21:48"
+          },
+          {
+            "station": "松山",
+            "arrival": "21:55",
+            "departure": "21:56"
+          },
+          {
+            "station": "七堵",
+            "arrival": "22:15",
+            "departure": "22:15"
+          }
+        ]
+      },
       "214": {
         "type": "自強(3000)(EMU3000 型電車)",
         "note": "※配合2026太魯閣峽谷藝術音樂祭活動，本次車於12月5日(1天)增停【新城站】。 本列次不發售無座票，非持本班次車票旅客，請勿搭乘。 第6節為騰雲座艙，為本公司公告指定不發售無座位車票之車廂，持當日當次騰雲座艙車票旅客始可搭乘。",
@@ -2323,6 +1435,813 @@
           }
         ]
       },
+      "3292": {
+        "type": "區間",
+        "note": "在隆田跨日。※本次車配合高雄演唱會活動，於11月19、21-22日及12月5-6日(跨次日，5天)延長行駛至【嘉義站】。",
+        "line_type": "西部幹線",
+        "dates": [
+          "2026-12-05+",
+          "2026-12-06+"
+        ],
+        "route": "潮州 21:45 -> 嘉義 00:37",
+        "stops": [
+          {
+            "station": "潮州",
+            "arrival": "21:36",
+            "departure": "21:45"
+          },
+          {
+            "station": "竹田",
+            "arrival": "21:49",
+            "departure": "21:49"
+          },
+          {
+            "station": "西勢",
+            "arrival": "21:53",
+            "departure": "21:54"
+          },
+          {
+            "station": "麟洛",
+            "arrival": "21:56",
+            "departure": "21:57"
+          },
+          {
+            "station": "歸來",
+            "arrival": "21:59",
+            "departure": "22:00"
+          },
+          {
+            "station": "屏東",
+            "arrival": "22:03",
+            "departure": "22:04"
+          },
+          {
+            "station": "六塊厝",
+            "arrival": "22:06",
+            "departure": "22:07"
+          },
+          {
+            "station": "九曲堂",
+            "arrival": "22:11",
+            "departure": "22:12"
+          },
+          {
+            "station": "後庄",
+            "arrival": "22:15",
+            "departure": "22:16"
+          },
+          {
+            "station": "鳳山",
+            "arrival": "22:20",
+            "departure": "22:21"
+          },
+          {
+            "station": "正義",
+            "arrival": "22:23",
+            "departure": "22:23"
+          },
+          {
+            "station": "科工館",
+            "arrival": "22:26",
+            "departure": "22:27"
+          },
+          {
+            "station": "民族",
+            "arrival": "22:28",
+            "departure": "22:29"
+          },
+          {
+            "station": "高雄",
+            "arrival": "22:31",
+            "departure": "22:32"
+          },
+          {
+            "station": "三塊厝",
+            "arrival": "22:33",
+            "departure": "22:34"
+          },
+          {
+            "station": "鼓山",
+            "arrival": "22:36",
+            "departure": "22:37"
+          },
+          {
+            "station": "美術館",
+            "arrival": "22:39",
+            "departure": "22:40"
+          },
+          {
+            "station": "內惟",
+            "arrival": "22:42",
+            "departure": "22:42"
+          },
+          {
+            "station": "左營",
+            "arrival": "22:44",
+            "departure": "22:44"
+          },
+          {
+            "station": "新左營",
+            "arrival": "22:47",
+            "departure": "22:49"
+          },
+          {
+            "station": "楠梓",
+            "arrival": "22:53",
+            "departure": "22:54"
+          },
+          {
+            "station": "橋頭",
+            "arrival": "22:58",
+            "departure": "22:58"
+          },
+          {
+            "station": "岡山",
+            "arrival": "23:02",
+            "departure": "23:03"
+          },
+          {
+            "station": "路竹",
+            "arrival": "23:09",
+            "departure": "23:09"
+          },
+          {
+            "station": "大湖",
+            "arrival": "23:13",
+            "departure": "23:13"
+          },
+          {
+            "station": "中洲",
+            "arrival": "23:16",
+            "departure": "23:17"
+          },
+          {
+            "station": "仁德",
+            "arrival": "23:20",
+            "departure": "23:20"
+          },
+          {
+            "station": "保安",
+            "arrival": "23:22",
+            "departure": "23:23"
+          },
+          {
+            "station": "臺南",
+            "arrival": "23:29",
+            "departure": "23:31"
+          },
+          {
+            "station": "大橋",
+            "arrival": "23:34",
+            "departure": "23:34"
+          },
+          {
+            "station": "永康",
+            "arrival": "23:38",
+            "departure": "23:39"
+          },
+          {
+            "station": "新市",
+            "arrival": "23:44",
+            "departure": "23:45"
+          },
+          {
+            "station": "南科",
+            "arrival": "23:49",
+            "departure": "23:50"
+          },
+          {
+            "station": "善化",
+            "arrival": "23:53",
+            "departure": "23:54"
+          },
+          {
+            "station": "拔林",
+            "arrival": "23:58",
+            "departure": "23:58"
+          },
+          {
+            "station": "隆田",
+            "arrival": "00:01",
+            "departure": "00:02"
+          },
+          {
+            "station": "林鳳營",
+            "arrival": "00:06",
+            "departure": "00:07"
+          },
+          {
+            "station": "柳營",
+            "arrival": "00:10",
+            "departure": "00:11"
+          },
+          {
+            "station": "新營",
+            "arrival": "00:14",
+            "departure": "00:15"
+          },
+          {
+            "station": "後壁",
+            "arrival": "00:21",
+            "departure": "00:21"
+          },
+          {
+            "station": "南靖",
+            "arrival": "00:26",
+            "departure": "00:27"
+          },
+          {
+            "station": "水上",
+            "arrival": "00:29",
+            "departure": "00:30"
+          },
+          {
+            "station": "嘉義",
+            "arrival": "00:37",
+            "departure": "00:37"
+          }
+        ]
+      },
+      "3348": {
+        "type": "區間",
+        "note": "在新左營跨日。※配合高雄演唱會活動，本次車於11月19、21-22日及12月5-6日(共5天)延長行駛至【台南站】。",
+        "line_type": "西部幹線",
+        "dates": [
+          "2026-12-05+",
+          "2026-12-06+"
+        ],
+        "route": "枋寮 22:19 -> 臺南 00:42",
+        "stops": [
+          {
+            "station": "枋寮",
+            "arrival": "22:19",
+            "departure": "22:19"
+          },
+          {
+            "station": "東海",
+            "arrival": "22:23",
+            "departure": "22:24"
+          },
+          {
+            "station": "佳冬",
+            "arrival": "22:28",
+            "departure": "22:30"
+          },
+          {
+            "station": "林邊",
+            "arrival": "22:36",
+            "departure": "22:37"
+          },
+          {
+            "station": "鎮安",
+            "arrival": "22:40",
+            "departure": "22:41"
+          },
+          {
+            "station": "南州",
+            "arrival": "22:45",
+            "departure": "22:46"
+          },
+          {
+            "station": "崁頂",
+            "arrival": "22:49",
+            "departure": "22:49"
+          },
+          {
+            "station": "潮州",
+            "arrival": "22:54",
+            "departure": "22:55"
+          },
+          {
+            "station": "竹田",
+            "arrival": "22:59",
+            "departure": "22:59"
+          },
+          {
+            "station": "西勢",
+            "arrival": "23:03",
+            "departure": "23:04"
+          },
+          {
+            "station": "麟洛",
+            "arrival": "23:06",
+            "departure": "23:07"
+          },
+          {
+            "station": "歸來",
+            "arrival": "23:09",
+            "departure": "23:10"
+          },
+          {
+            "station": "屏東",
+            "arrival": "23:13",
+            "departure": "23:14"
+          },
+          {
+            "station": "六塊厝",
+            "arrival": "23:16",
+            "departure": "23:17"
+          },
+          {
+            "station": "九曲堂",
+            "arrival": "23:21",
+            "departure": "23:22"
+          },
+          {
+            "station": "後庄",
+            "arrival": "23:25",
+            "departure": "23:26"
+          },
+          {
+            "station": "鳳山",
+            "arrival": "23:30",
+            "departure": "23:31"
+          },
+          {
+            "station": "正義",
+            "arrival": "23:33",
+            "departure": "23:33"
+          },
+          {
+            "station": "科工館",
+            "arrival": "23:36",
+            "departure": "23:37"
+          },
+          {
+            "station": "民族",
+            "arrival": "23:38",
+            "departure": "23:39"
+          },
+          {
+            "station": "高雄",
+            "arrival": "23:41",
+            "departure": "23:43"
+          },
+          {
+            "station": "三塊厝",
+            "arrival": "23:44",
+            "departure": "23:45"
+          },
+          {
+            "station": "鼓山",
+            "arrival": "23:47",
+            "departure": "23:48"
+          },
+          {
+            "station": "美術館",
+            "arrival": "23:50",
+            "departure": "23:51"
+          },
+          {
+            "station": "內惟",
+            "arrival": "23:53",
+            "departure": "23:53"
+          },
+          {
+            "station": "左營",
+            "arrival": "23:55",
+            "departure": "23:55"
+          },
+          {
+            "station": "新左營",
+            "arrival": "23:59",
+            "departure": "00:01"
+          },
+          {
+            "station": "楠梓",
+            "arrival": "00:05",
+            "departure": "00:06"
+          },
+          {
+            "station": "橋頭",
+            "arrival": "00:09",
+            "departure": "00:10"
+          },
+          {
+            "station": "岡山",
+            "arrival": "00:13",
+            "departure": "00:14"
+          },
+          {
+            "station": "路竹",
+            "arrival": "00:20",
+            "departure": "00:20"
+          },
+          {
+            "station": "大湖",
+            "arrival": "00:24",
+            "departure": "00:24"
+          },
+          {
+            "station": "中洲",
+            "arrival": "00:28",
+            "departure": "00:28"
+          },
+          {
+            "station": "仁德",
+            "arrival": "00:31",
+            "departure": "00:32"
+          },
+          {
+            "station": "保安",
+            "arrival": "00:34",
+            "departure": "00:35"
+          },
+          {
+            "station": "臺南",
+            "arrival": "00:42",
+            "departure": "00:42"
+          }
+        ]
+      },
+      "3646": {
+        "type": "區間",
+        "note": "",
+        "line_type": "西部幹線",
+        "dates": [
+          "2026-12-05+",
+          "2026-12-06+"
+        ],
+        "route": "新左營 22:40 -> 臺南 23:20",
+        "stops": [
+          {
+            "station": "新左營",
+            "arrival": "22:40",
+            "departure": "22:40"
+          },
+          {
+            "station": "楠梓",
+            "arrival": "22:44",
+            "departure": "22:45"
+          },
+          {
+            "station": "橋頭",
+            "arrival": "22:48",
+            "departure": "22:49"
+          },
+          {
+            "station": "岡山",
+            "arrival": "22:52",
+            "departure": "22:53"
+          },
+          {
+            "station": "路竹",
+            "arrival": "22:59",
+            "departure": "22:59"
+          },
+          {
+            "station": "大湖",
+            "arrival": "23:03",
+            "departure": "23:03"
+          },
+          {
+            "station": "中洲",
+            "arrival": "23:07",
+            "departure": "23:07"
+          },
+          {
+            "station": "仁德",
+            "arrival": "23:10",
+            "departure": "23:11"
+          },
+          {
+            "station": "保安",
+            "arrival": "23:13",
+            "departure": "23:14"
+          },
+          {
+            "station": "臺南",
+            "arrival": "23:20",
+            "departure": "23:20"
+          }
+        ]
+      },
+      "3652": {
+        "type": "區間",
+        "note": "在南科跨日。",
+        "line_type": "西部幹線",
+        "dates": [
+          "2026-12-05+",
+          "2026-12-06+"
+        ],
+        "route": "新左營 23:00 -> 嘉義 00:50",
+        "stops": [
+          {
+            "station": "新左營",
+            "arrival": "23:00",
+            "departure": "23:00"
+          },
+          {
+            "station": "楠梓",
+            "arrival": "23:04",
+            "departure": "23:05"
+          },
+          {
+            "station": "橋頭",
+            "arrival": "23:08",
+            "departure": "23:09"
+          },
+          {
+            "station": "岡山",
+            "arrival": "23:12",
+            "departure": "23:13"
+          },
+          {
+            "station": "路竹",
+            "arrival": "23:19",
+            "departure": "23:19"
+          },
+          {
+            "station": "大湖",
+            "arrival": "23:23",
+            "departure": "23:23"
+          },
+          {
+            "station": "中洲",
+            "arrival": "23:27",
+            "departure": "23:27"
+          },
+          {
+            "station": "仁德",
+            "arrival": "23:30",
+            "departure": "23:31"
+          },
+          {
+            "station": "保安",
+            "arrival": "23:33",
+            "departure": "23:34"
+          },
+          {
+            "station": "臺南",
+            "arrival": "23:40",
+            "departure": "23:43"
+          },
+          {
+            "station": "大橋",
+            "arrival": "23:46",
+            "departure": "23:46"
+          },
+          {
+            "station": "永康",
+            "arrival": "23:50",
+            "departure": "23:51"
+          },
+          {
+            "station": "新市",
+            "arrival": "23:56",
+            "departure": "23:57"
+          },
+          {
+            "station": "南科",
+            "arrival": "00:01",
+            "departure": "00:02"
+          },
+          {
+            "station": "善化",
+            "arrival": "00:05",
+            "departure": "00:06"
+          },
+          {
+            "station": "拔林",
+            "arrival": "00:10",
+            "departure": "00:10"
+          },
+          {
+            "station": "隆田",
+            "arrival": "00:13",
+            "departure": "00:14"
+          },
+          {
+            "station": "林鳳營",
+            "arrival": "00:18",
+            "departure": "00:19"
+          },
+          {
+            "station": "柳營",
+            "arrival": "00:22",
+            "departure": "00:23"
+          },
+          {
+            "station": "新營",
+            "arrival": "00:26",
+            "departure": "00:28"
+          },
+          {
+            "station": "後壁",
+            "arrival": "00:34",
+            "departure": "00:34"
+          },
+          {
+            "station": "南靖",
+            "arrival": "00:39",
+            "departure": "00:40"
+          },
+          {
+            "station": "水上",
+            "arrival": "00:42",
+            "departure": "00:43"
+          },
+          {
+            "station": "嘉義",
+            "arrival": "00:50",
+            "departure": "00:50"
+          }
+        ]
+      },
+      "3658": {
+        "type": "區間",
+        "note": "在臺南跨日。",
+        "line_type": "西部幹線",
+        "dates": [
+          "2026-12-05+",
+          "2026-12-06+"
+        ],
+        "route": "新左營 23:25 -> 嘉義 01:15",
+        "stops": [
+          {
+            "station": "新左營",
+            "arrival": "23:25",
+            "departure": "23:25"
+          },
+          {
+            "station": "楠梓",
+            "arrival": "23:29",
+            "departure": "23:30"
+          },
+          {
+            "station": "橋頭",
+            "arrival": "23:34",
+            "departure": "23:34"
+          },
+          {
+            "station": "岡山",
+            "arrival": "23:38",
+            "departure": "23:39"
+          },
+          {
+            "station": "路竹",
+            "arrival": "23:45",
+            "departure": "23:45"
+          },
+          {
+            "station": "大湖",
+            "arrival": "23:49",
+            "departure": "23:49"
+          },
+          {
+            "station": "中洲",
+            "arrival": "23:52",
+            "departure": "23:53"
+          },
+          {
+            "station": "仁德",
+            "arrival": "23:56",
+            "departure": "23:56"
+          },
+          {
+            "station": "保安",
+            "arrival": "23:58",
+            "departure": "23:59"
+          },
+          {
+            "station": "臺南",
+            "arrival": "00:05",
+            "departure": "00:07"
+          },
+          {
+            "station": "大橋",
+            "arrival": "00:10",
+            "departure": "00:10"
+          },
+          {
+            "station": "永康",
+            "arrival": "00:14",
+            "departure": "00:15"
+          },
+          {
+            "station": "新市",
+            "arrival": "00:20",
+            "departure": "00:21"
+          },
+          {
+            "station": "南科",
+            "arrival": "00:25",
+            "departure": "00:26"
+          },
+          {
+            "station": "善化",
+            "arrival": "00:29",
+            "departure": "00:30"
+          },
+          {
+            "station": "拔林",
+            "arrival": "00:34",
+            "departure": "00:34"
+          },
+          {
+            "station": "隆田",
+            "arrival": "00:37",
+            "departure": "00:38"
+          },
+          {
+            "station": "林鳳營",
+            "arrival": "00:42",
+            "departure": "00:43"
+          },
+          {
+            "station": "柳營",
+            "arrival": "00:46",
+            "departure": "00:47"
+          },
+          {
+            "station": "新營",
+            "arrival": "00:50",
+            "departure": "00:52"
+          },
+          {
+            "station": "後壁",
+            "arrival": "00:58",
+            "departure": "00:58"
+          },
+          {
+            "station": "南靖",
+            "arrival": "01:03",
+            "departure": "01:04"
+          },
+          {
+            "station": "水上",
+            "arrival": "01:06",
+            "departure": "01:07"
+          },
+          {
+            "station": "嘉義",
+            "arrival": "01:15",
+            "departure": "01:15"
+          }
+        ]
+      },
+      "3666": {
+        "type": "區間",
+        "note": "在路竹跨日。",
+        "line_type": "西部幹線",
+        "dates": [
+          "2026-12-05+",
+          "2026-12-06+"
+        ],
+        "route": "新左營 23:40 -> 臺南 00:21",
+        "stops": [
+          {
+            "station": "新左營",
+            "arrival": "23:32",
+            "departure": "23:40"
+          },
+          {
+            "station": "楠梓",
+            "arrival": "23:45",
+            "departure": "23:46"
+          },
+          {
+            "station": "橋頭",
+            "arrival": "23:49",
+            "departure": "23:50"
+          },
+          {
+            "station": "岡山",
+            "arrival": "23:54",
+            "departure": "23:55"
+          },
+          {
+            "station": "路竹",
+            "arrival": "00:01",
+            "departure": "00:01"
+          },
+          {
+            "station": "大湖",
+            "arrival": "00:05",
+            "departure": "00:05"
+          },
+          {
+            "station": "中洲",
+            "arrival": "00:08",
+            "departure": "00:09"
+          },
+          {
+            "station": "仁德",
+            "arrival": "00:12",
+            "departure": "00:12"
+          },
+          {
+            "station": "保安",
+            "arrival": "00:14",
+            "departure": "00:15"
+          },
+          {
+            "station": "臺南",
+            "arrival": "00:21",
+            "departure": "00:25"
+          }
+        ]
+      },
       "406": {
         "type": "自強(3000)(EMU3000 型電車)",
         "note": "※配合2026太魯閣峽谷藝術音樂祭活動，本次車於12月5日(1天)增停【新城站】。 本列次不發售無座票，非持本班次車票旅客，請勿搭乘。 第6節為騰雲座艙，為本公司公告指定不發售無座位車票之車廂，持當日當次騰雲座艙車票旅客始可搭乘。",
@@ -2472,6 +2391,78 @@
             "station": "花蓮",
             "arrival": "18:50",
             "departure": "18:50"
+          }
+        ]
+      },
+      "5090": {
+        "type": "區間快",
+        "note": "",
+        "line_type": "西部幹線",
+        "dates": [
+          "2026-12-05+",
+          "2026-12-06+"
+        ],
+        "route": "新左營 22:15 -> 嘉義 23:55",
+        "stops": [
+          {
+            "station": "新左營",
+            "arrival": "22:08",
+            "departure": "22:15"
+          },
+          {
+            "station": "楠梓",
+            "arrival": "22:20",
+            "departure": "22:21"
+          },
+          {
+            "station": "岡山",
+            "arrival": "22:27",
+            "departure": "22:29"
+          },
+          {
+            "station": "路竹",
+            "arrival": "22:35",
+            "departure": "22:36"
+          },
+          {
+            "station": "大湖",
+            "arrival": "22:40",
+            "departure": "22:41"
+          },
+          {
+            "station": "臺南",
+            "arrival": "22:53",
+            "departure": "22:56"
+          },
+          {
+            "station": "永康",
+            "arrival": "23:02",
+            "departure": "23:03"
+          },
+          {
+            "station": "新市",
+            "arrival": "23:08",
+            "departure": "23:09"
+          },
+          {
+            "station": "善化",
+            "arrival": "23:16",
+            "departure": "23:18"
+          },
+          {
+            "station": "隆田",
+            "arrival": "23:25",
+            "departure": "23:26"
+          },
+          {
+            "station": "新營",
+            "arrival": "23:37",
+            "departure": "23:38"
+          },
+          {
+            "station": "嘉義",
+            "arrival": "23:55",
+            "departure": "23:55"
           }
         ]
       },
@@ -3946,518 +3937,6 @@
       }
     },
     "ni": {
-      "1467": {
-        "type": "區間",
-        "note": "",
-        "line_type": "西部幹線",
-        "dates": [
-          "2026-11-22+"
-        ],
-        "route": "桃園 20:48 -> 新竹 21:44",
-        "stops": [
-          {
-            "station": "桃園",
-            "arrival": "20:48",
-            "departure": "20:48"
-          },
-          {
-            "station": "內壢",
-            "arrival": "20:54",
-            "departure": "20:54"
-          },
-          {
-            "station": "中壢",
-            "arrival": "20:58",
-            "departure": "20:59"
-          },
-          {
-            "station": "平鎮",
-            "arrival": "21:02",
-            "departure": "21:02"
-          },
-          {
-            "station": "埔心",
-            "arrival": "21:06",
-            "departure": "21:07"
-          },
-          {
-            "station": "楊梅",
-            "arrival": "21:10",
-            "departure": "21:11"
-          },
-          {
-            "station": "富岡",
-            "arrival": "21:16",
-            "departure": "21:17"
-          },
-          {
-            "station": "新富",
-            "arrival": "21:19",
-            "departure": "21:19"
-          },
-          {
-            "station": "北湖",
-            "arrival": "21:21",
-            "departure": "21:22"
-          },
-          {
-            "station": "湖口",
-            "arrival": "21:24",
-            "departure": "21:25"
-          },
-          {
-            "station": "新豐",
-            "arrival": "21:30",
-            "departure": "21:30"
-          },
-          {
-            "station": "竹北",
-            "arrival": "21:35",
-            "departure": "21:36"
-          },
-          {
-            "station": "北新竹",
-            "arrival": "21:40",
-            "departure": "21:40"
-          },
-          {
-            "station": "新竹",
-            "arrival": "21:44",
-            "departure": "21:44"
-          }
-        ]
-      },
-      "4023": {
-        "type": "區間快",
-        "note": "※配合「2026草嶺古道芒花季」活動，本次車於11月14-15、21-22、28-29日及12月5-6、12-13日(共10天)增停【大里站】。",
-        "line_type": "東部幹線",
-        "dates": [
-          "2026-11-22+",
-          "2026-11-28+",
-          "2026-11-29+",
-          "2026-12-05+",
-          "2026-12-06+",
-          "2026-12-12+",
-          "2026-12-13+"
-        ],
-        "route": "宜蘭 11:32 -> 七堵 12:54",
-        "stops": [
-          {
-            "station": "宜蘭",
-            "arrival": "11:32",
-            "departure": "11:32"
-          },
-          {
-            "station": "礁溪",
-            "arrival": "11:40",
-            "departure": "11:41"
-          },
-          {
-            "station": "頭城",
-            "arrival": "11:46",
-            "departure": "11:47"
-          },
-          {
-            "station": "大里",
-            "arrival": "11:58",
-            "departure": "11:59"
-          },
-          {
-            "station": "福隆",
-            "arrival": "12:06",
-            "departure": "12:14"
-          },
-          {
-            "station": "雙溪",
-            "arrival": "12:22",
-            "departure": "12:24"
-          },
-          {
-            "station": "猴硐",
-            "arrival": "12:33",
-            "departure": "12:35"
-          },
-          {
-            "station": "瑞芳",
-            "arrival": "12:40",
-            "departure": "12:42"
-          },
-          {
-            "station": "七堵",
-            "arrival": "12:54",
-            "departure": "12:54"
-          }
-        ]
-      },
-      "4027": {
-        "type": "區間快",
-        "note": "※配合「2026草嶺古道芒花季」活動，本次車於11月14-15、21-22、28-29日及12月5-6、12-13日(共10天)增停【大里站】。",
-        "line_type": "東部幹線",
-        "dates": [
-          "2026-11-22+",
-          "2026-11-28+",
-          "2026-11-29+",
-          "2026-12-05+",
-          "2026-12-06+",
-          "2026-12-12+",
-          "2026-12-13+"
-        ],
-        "route": "蘇澳新 16:09 -> 湖口 19:46",
-        "stops": [
-          {
-            "station": "蘇澳新",
-            "arrival": "16:09",
-            "departure": "16:09"
-          },
-          {
-            "station": "羅東",
-            "arrival": "16:18",
-            "departure": "16:19"
-          },
-          {
-            "station": "宜蘭",
-            "arrival": "16:27",
-            "departure": "16:36"
-          },
-          {
-            "station": "礁溪",
-            "arrival": "16:44",
-            "departure": "16:45"
-          },
-          {
-            "station": "頭城",
-            "arrival": "16:50",
-            "departure": "16:52"
-          },
-          {
-            "station": "大里",
-            "arrival": "17:03",
-            "departure": "17:04"
-          },
-          {
-            "station": "福隆",
-            "arrival": "17:11",
-            "departure": "17:15"
-          },
-          {
-            "station": "瑞芳",
-            "arrival": "17:35",
-            "departure": "17:40"
-          },
-          {
-            "station": "七堵",
-            "arrival": "17:53",
-            "departure": "17:58"
-          },
-          {
-            "station": "汐止",
-            "arrival": "18:06",
-            "departure": "18:08"
-          },
-          {
-            "station": "汐科",
-            "arrival": "18:10",
-            "departure": "18:11"
-          },
-          {
-            "station": "南港",
-            "arrival": "18:15",
-            "departure": "18:16"
-          },
-          {
-            "station": "松山",
-            "arrival": "18:20",
-            "departure": "18:21"
-          },
-          {
-            "station": "臺北",
-            "arrival": "18:28",
-            "departure": "18:31"
-          },
-          {
-            "station": "板橋",
-            "arrival": "18:38",
-            "departure": "18:40"
-          },
-          {
-            "station": "樹林",
-            "arrival": "18:45",
-            "departure": "18:47"
-          },
-          {
-            "station": "鶯歌",
-            "arrival": "18:54",
-            "departure": "18:56"
-          },
-          {
-            "station": "桃園",
-            "arrival": "19:05",
-            "departure": "19:07"
-          },
-          {
-            "station": "內壢",
-            "arrival": "19:12",
-            "departure": "19:13"
-          },
-          {
-            "station": "中壢",
-            "arrival": "19:17",
-            "departure": "19:19"
-          },
-          {
-            "station": "埔心",
-            "arrival": "19:25",
-            "departure": "19:31"
-          },
-          {
-            "station": "楊梅",
-            "arrival": "19:35",
-            "departure": "19:36"
-          },
-          {
-            "station": "湖口",
-            "arrival": "19:46",
-            "departure": "19:46"
-          }
-        ]
-      },
-      "5181": {
-        "type": "自強(推拉式自強號且無自行車車廂)",
-        "note": "",
-        "line_type": "山線",
-        "dates": [
-          "2026-11-22+",
-          "2026-12-04+",
-          "2026-12-06+",
-          "2026-12-11+",
-          "2026-12-13+",
-          "2026-12-18+",
-          "2026-12-20+"
-        ],
-        "route": "七堵 16:41 -> 潮州 22:49",
-        "stops": [
-          {
-            "station": "七堵",
-            "arrival": "16:41",
-            "departure": "16:41"
-          },
-          {
-            "station": "松山",
-            "arrival": "16:58",
-            "departure": "16:59"
-          },
-          {
-            "station": "臺北",
-            "arrival": "17:06",
-            "departure": "17:09"
-          },
-          {
-            "station": "板橋",
-            "arrival": "17:17",
-            "departure": "17:19"
-          },
-          {
-            "station": "桃園",
-            "arrival": "17:39",
-            "departure": "17:40"
-          },
-          {
-            "station": "中壢",
-            "arrival": "17:49",
-            "departure": "17:50"
-          },
-          {
-            "station": "新竹",
-            "arrival": "18:20",
-            "departure": "18:24"
-          },
-          {
-            "station": "竹南",
-            "arrival": "18:39",
-            "departure": "18:41"
-          },
-          {
-            "station": "苗栗",
-            "arrival": "18:53",
-            "departure": "18:54"
-          },
-          {
-            "station": "豐原",
-            "arrival": "19:19",
-            "departure": "19:21"
-          },
-          {
-            "station": "臺中",
-            "arrival": "19:31",
-            "departure": "19:35"
-          },
-          {
-            "station": "彰化",
-            "arrival": "19:49",
-            "departure": "19:51"
-          },
-          {
-            "station": "員林",
-            "arrival": "20:05",
-            "departure": "20:06"
-          },
-          {
-            "station": "斗六",
-            "arrival": "20:27",
-            "departure": "20:29"
-          },
-          {
-            "station": "嘉義",
-            "arrival": "20:48",
-            "departure": "20:50"
-          },
-          {
-            "station": "新營",
-            "arrival": "21:04",
-            "departure": "21:05"
-          },
-          {
-            "station": "臺南",
-            "arrival": "21:29",
-            "departure": "21:31"
-          },
-          {
-            "station": "新左營",
-            "arrival": "21:57",
-            "departure": "22:00"
-          },
-          {
-            "station": "高雄",
-            "arrival": "22:10",
-            "departure": "22:12"
-          },
-          {
-            "station": "鳳山",
-            "arrival": "22:18",
-            "departure": "22:20"
-          },
-          {
-            "station": "屏東",
-            "arrival": "22:33",
-            "departure": "22:36"
-          },
-          {
-            "station": "潮州",
-            "arrival": "22:49",
-            "departure": "22:53"
-          }
-        ]
-      },
-      "5251": {
-        "type": "普悠瑪(普悠瑪)",
-        "note": "在松山跨日。本班次不發售無座票，非持本班次車票旅客，請勿搭乘。",
-        "line_type": "東部幹線",
-        "dates": [
-          "2026-11-22+"
-        ],
-        "route": "花蓮 22:26 -> 樹林 01:01",
-        "stops": [
-          {
-            "station": "花蓮",
-            "arrival": "22:26",
-            "departure": "22:26"
-          },
-          {
-            "station": "羅東",
-            "arrival": "23:23",
-            "departure": "23:24"
-          },
-          {
-            "station": "宜蘭",
-            "arrival": "23:31",
-            "departure": "23:33"
-          },
-          {
-            "station": "松山",
-            "arrival": "00:37",
-            "departure": "00:38"
-          },
-          {
-            "station": "臺北",
-            "arrival": "00:45",
-            "departure": "00:48"
-          },
-          {
-            "station": "板橋",
-            "arrival": "00:55",
-            "departure": "00:56"
-          },
-          {
-            "station": "樹林",
-            "arrival": "01:01",
-            "departure": "01:06"
-          }
-        ]
-      },
-      "5263": {
-        "type": "太魯閣(太魯閣)",
-        "note": "",
-        "line_type": "東部幹線",
-        "dates": [
-          "2026-11-22+",
-          "2026-12-06+",
-          "2026-12-13+",
-          "2026-12-20+"
-        ],
-        "route": "臺東 16:42 -> 樹林 21:23",
-        "stops": [
-          {
-            "station": "臺東",
-            "arrival": "16:42",
-            "departure": "16:42"
-          },
-          {
-            "station": "關山",
-            "arrival": "17:07",
-            "departure": "17:08"
-          },
-          {
-            "station": "池上",
-            "arrival": "17:24",
-            "departure": "17:25"
-          },
-          {
-            "station": "玉里",
-            "arrival": "17:40",
-            "departure": "17:42"
-          },
-          {
-            "station": "瑞穗",
-            "arrival": "17:54",
-            "departure": "17:56"
-          },
-          {
-            "station": "花蓮",
-            "arrival": "18:44",
-            "departure": "18:47"
-          },
-          {
-            "station": "松山",
-            "arrival": "20:58",
-            "departure": "20:59"
-          },
-          {
-            "station": "臺北",
-            "arrival": "21:06",
-            "departure": "21:09"
-          },
-          {
-            "station": "板橋",
-            "arrival": "21:16",
-            "departure": "21:17"
-          },
-          {
-            "station": "樹林",
-            "arrival": "21:23",
-            "departure": "21:25"
-          }
-        ]
-      },
       "5145": {
         "type": "自強(3000)(EMU3000 型電車)",
         "note": "※乘車當日限量發售無座票。非持本班次車票旅客，請勿搭乘。 第6節為騰雲座艙，為本公司公告指定不發售無座位車票之車廂，持當日當次騰雲座艙車票旅客始可搭乘。",
@@ -5009,6 +4488,198 @@
             "station": "彰化",
             "arrival": "21:55",
             "departure": "21:55"
+          }
+        ]
+      },
+      "4023": {
+        "type": "區間快",
+        "note": "※配合「2026草嶺古道芒花季」活動，本次車於11月14-15、21-22、28-29日及12月5-6、12-13日(共10天)增停【大里站】。",
+        "line_type": "東部幹線",
+        "dates": [
+          "2026-11-28+",
+          "2026-11-29+",
+          "2026-12-05+",
+          "2026-12-06+",
+          "2026-12-12+",
+          "2026-12-13+"
+        ],
+        "route": "宜蘭 11:32 -> 七堵 12:54",
+        "stops": [
+          {
+            "station": "宜蘭",
+            "arrival": "11:32",
+            "departure": "11:32"
+          },
+          {
+            "station": "礁溪",
+            "arrival": "11:40",
+            "departure": "11:41"
+          },
+          {
+            "station": "頭城",
+            "arrival": "11:46",
+            "departure": "11:47"
+          },
+          {
+            "station": "大里",
+            "arrival": "11:58",
+            "departure": "11:59"
+          },
+          {
+            "station": "福隆",
+            "arrival": "12:06",
+            "departure": "12:14"
+          },
+          {
+            "station": "雙溪",
+            "arrival": "12:22",
+            "departure": "12:24"
+          },
+          {
+            "station": "猴硐",
+            "arrival": "12:33",
+            "departure": "12:35"
+          },
+          {
+            "station": "瑞芳",
+            "arrival": "12:40",
+            "departure": "12:42"
+          },
+          {
+            "station": "七堵",
+            "arrival": "12:54",
+            "departure": "12:54"
+          }
+        ]
+      },
+      "4027": {
+        "type": "區間快",
+        "note": "※配合「2026草嶺古道芒花季」活動，本次車於11月14-15、21-22、28-29日及12月5-6、12-13日(共10天)增停【大里站】。",
+        "line_type": "東部幹線",
+        "dates": [
+          "2026-11-28+",
+          "2026-11-29+",
+          "2026-12-05+",
+          "2026-12-06+",
+          "2026-12-12+",
+          "2026-12-13+"
+        ],
+        "route": "蘇澳新 16:09 -> 湖口 19:46",
+        "stops": [
+          {
+            "station": "蘇澳新",
+            "arrival": "16:09",
+            "departure": "16:09"
+          },
+          {
+            "station": "羅東",
+            "arrival": "16:18",
+            "departure": "16:19"
+          },
+          {
+            "station": "宜蘭",
+            "arrival": "16:27",
+            "departure": "16:36"
+          },
+          {
+            "station": "礁溪",
+            "arrival": "16:44",
+            "departure": "16:45"
+          },
+          {
+            "station": "頭城",
+            "arrival": "16:50",
+            "departure": "16:52"
+          },
+          {
+            "station": "大里",
+            "arrival": "17:03",
+            "departure": "17:04"
+          },
+          {
+            "station": "福隆",
+            "arrival": "17:11",
+            "departure": "17:15"
+          },
+          {
+            "station": "瑞芳",
+            "arrival": "17:35",
+            "departure": "17:40"
+          },
+          {
+            "station": "七堵",
+            "arrival": "17:53",
+            "departure": "17:58"
+          },
+          {
+            "station": "汐止",
+            "arrival": "18:06",
+            "departure": "18:08"
+          },
+          {
+            "station": "汐科",
+            "arrival": "18:10",
+            "departure": "18:11"
+          },
+          {
+            "station": "南港",
+            "arrival": "18:15",
+            "departure": "18:16"
+          },
+          {
+            "station": "松山",
+            "arrival": "18:20",
+            "departure": "18:21"
+          },
+          {
+            "station": "臺北",
+            "arrival": "18:28",
+            "departure": "18:31"
+          },
+          {
+            "station": "板橋",
+            "arrival": "18:38",
+            "departure": "18:40"
+          },
+          {
+            "station": "樹林",
+            "arrival": "18:45",
+            "departure": "18:47"
+          },
+          {
+            "station": "鶯歌",
+            "arrival": "18:54",
+            "departure": "18:56"
+          },
+          {
+            "station": "桃園",
+            "arrival": "19:05",
+            "departure": "19:07"
+          },
+          {
+            "station": "內壢",
+            "arrival": "19:12",
+            "departure": "19:13"
+          },
+          {
+            "station": "中壢",
+            "arrival": "19:17",
+            "departure": "19:19"
+          },
+          {
+            "station": "埔心",
+            "arrival": "19:25",
+            "departure": "19:31"
+          },
+          {
+            "station": "楊梅",
+            "arrival": "19:35",
+            "departure": "19:36"
+          },
+          {
+            "station": "湖口",
+            "arrival": "19:46",
+            "departure": "19:46"
           }
         ]
       },
@@ -5626,6 +5297,132 @@
           }
         ]
       },
+      "5181": {
+        "type": "自強(推拉式自強號且無自行車車廂)",
+        "note": "",
+        "line_type": "山線",
+        "dates": [
+          "2026-12-04+",
+          "2026-12-06+",
+          "2026-12-11+",
+          "2026-12-13+",
+          "2026-12-18+",
+          "2026-12-20+"
+        ],
+        "route": "七堵 16:41 -> 潮州 22:49",
+        "stops": [
+          {
+            "station": "七堵",
+            "arrival": "16:41",
+            "departure": "16:41"
+          },
+          {
+            "station": "松山",
+            "arrival": "16:58",
+            "departure": "16:59"
+          },
+          {
+            "station": "臺北",
+            "arrival": "17:06",
+            "departure": "17:09"
+          },
+          {
+            "station": "板橋",
+            "arrival": "17:17",
+            "departure": "17:19"
+          },
+          {
+            "station": "桃園",
+            "arrival": "17:39",
+            "departure": "17:40"
+          },
+          {
+            "station": "中壢",
+            "arrival": "17:49",
+            "departure": "17:50"
+          },
+          {
+            "station": "新竹",
+            "arrival": "18:20",
+            "departure": "18:24"
+          },
+          {
+            "station": "竹南",
+            "arrival": "18:39",
+            "departure": "18:41"
+          },
+          {
+            "station": "苗栗",
+            "arrival": "18:53",
+            "departure": "18:54"
+          },
+          {
+            "station": "豐原",
+            "arrival": "19:19",
+            "departure": "19:21"
+          },
+          {
+            "station": "臺中",
+            "arrival": "19:31",
+            "departure": "19:35"
+          },
+          {
+            "station": "彰化",
+            "arrival": "19:49",
+            "departure": "19:51"
+          },
+          {
+            "station": "員林",
+            "arrival": "20:05",
+            "departure": "20:06"
+          },
+          {
+            "station": "斗六",
+            "arrival": "20:27",
+            "departure": "20:29"
+          },
+          {
+            "station": "嘉義",
+            "arrival": "20:48",
+            "departure": "20:50"
+          },
+          {
+            "station": "新營",
+            "arrival": "21:04",
+            "departure": "21:05"
+          },
+          {
+            "station": "臺南",
+            "arrival": "21:29",
+            "departure": "21:31"
+          },
+          {
+            "station": "新左營",
+            "arrival": "21:57",
+            "departure": "22:00"
+          },
+          {
+            "station": "高雄",
+            "arrival": "22:10",
+            "departure": "22:12"
+          },
+          {
+            "station": "鳳山",
+            "arrival": "22:18",
+            "departure": "22:20"
+          },
+          {
+            "station": "屏東",
+            "arrival": "22:33",
+            "departure": "22:36"
+          },
+          {
+            "station": "潮州",
+            "arrival": "22:49",
+            "departure": "22:53"
+          }
+        ]
+      },
       "215": {
         "type": "自強(3000)(EMU3000 型電車)",
         "note": "※配合2026太魯閣峽谷藝術音樂祭活動，本次車於12月5日(1天)增停【新城站】。 本列次不發售無座票，非持本班次車票旅客，請勿搭乘。  第6節為騰雲座艙，為本公司公告指定不發售無座位車票之車廂，持當日當次騰雲座艙車票旅客始可搭乘。",
@@ -5962,6 +5759,69 @@
             "station": "員林",
             "arrival": "21:24",
             "departure": "21:24"
+          }
+        ]
+      },
+      "5263": {
+        "type": "太魯閣(太魯閣)",
+        "note": "",
+        "line_type": "東部幹線",
+        "dates": [
+          "2026-12-06+",
+          "2026-12-13+",
+          "2026-12-20+"
+        ],
+        "route": "臺東 16:42 -> 樹林 21:23",
+        "stops": [
+          {
+            "station": "臺東",
+            "arrival": "16:42",
+            "departure": "16:42"
+          },
+          {
+            "station": "關山",
+            "arrival": "17:07",
+            "departure": "17:08"
+          },
+          {
+            "station": "池上",
+            "arrival": "17:24",
+            "departure": "17:25"
+          },
+          {
+            "station": "玉里",
+            "arrival": "17:40",
+            "departure": "17:42"
+          },
+          {
+            "station": "瑞穗",
+            "arrival": "17:54",
+            "departure": "17:56"
+          },
+          {
+            "station": "花蓮",
+            "arrival": "18:44",
+            "departure": "18:47"
+          },
+          {
+            "station": "松山",
+            "arrival": "20:58",
+            "departure": "20:59"
+          },
+          {
+            "station": "臺北",
+            "arrival": "21:06",
+            "departure": "21:09"
+          },
+          {
+            "station": "板橋",
+            "arrival": "21:16",
+            "departure": "21:17"
+          },
+          {
+            "station": "樹林",
+            "arrival": "21:23",
+            "departure": "21:25"
           }
         ]
       },
@@ -7309,6 +7169,6 @@
       }
     }
   },
-  "start_date": "2026-11-22",
-  "end_date": "2027-01-05"
+  "start_date": "2026-11-23",
+  "end_date": "2027-01-06"
 }
