@@ -549,10 +549,14 @@
       const totalCountEl = document.getElementById('total-train-count');
       if (totalCountEl) {
         const uniqueNos = new Set();
+        // 計算「車次×日期」的筆數：同一車次在不同日期行駛，各算一班
+        let entryCount = 0;
         Object.values(json.data || {}).forEach(dirMap => {
-          Object.keys(dirMap || {}).forEach(no => uniqueNos.add(no));
+          Object.values(dirMap || {}).forEach(info => {
+            entryCount += (info.dates || []).filter(d => d.endsWith('+')).length;
+          });
         });
-        totalCountEl.textContent = uniqueNos.size > 0 ? `共 ${uniqueNos.size} 班` : '';
+        totalCountEl.textContent = entryCount > 0 ? `共 ${entryCount} 班` : '';
       }
 
       if (json.start_date && json.end_date) {
@@ -717,7 +721,8 @@
       const cellEl = event.currentTarget;
       const rect = cellEl.getBoundingClientRect();
 
-      popover.innerHTML = trains.map(t => `<div class="hm-popover-item" style="background: ${t.color};" onclick="scrollToTrain('${t.trainNo}')">${t.trainNo} 次</div>`).join('') + 
+      popover.innerHTML = `<div style="width: 100%; text-align: center; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 4px;">本日共 ${trains.length} 班</div>` +
+        trains.map(t => `<div class="hm-popover-item" style="background: ${t.color};" onclick="scrollToTrain('${t.trainNo}')">${t.trainNo} 次</div>`).join('') + 
         `<div style="width: 100%; border-top: 1px solid var(--border-color); margin-top: 4px; padding-top: 6px; text-align: center;"><button onclick="showDayDistribution('${dateStr}', '${trainsJsonStr}')" style="background: transparent; color: var(--accent-color); border: none; font-size: 0.8rem; cursor: pointer; font-weight: bold; padding: 4px;">查看該日發車時段</button></div>`;
 
       popover.style.left = '0px'; popover.style.top = '0px'; popover.classList.add('is-visible');
