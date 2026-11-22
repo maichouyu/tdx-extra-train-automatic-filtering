@@ -315,6 +315,7 @@
       <div>
         <h1>臺鐵45天內加班或班次調整時刻表</h1>
         <div class="date-range" id="date-range" style="font-size: 0.9rem; color: var(--accent-color); font-weight: bold; margin-top: 4px;"></div>
+        <div class="date-range" id="total-train-count" style="font-size: 0.9rem; color: var(--accent-color); font-weight: bold; margin-top: 2px;"></div>
       </div>
       <div class="update-time" id="last-updated">載入中...</div>
     </header>
@@ -543,6 +544,16 @@
           });
         }
       });
+
+      // 頂端：共幾班（不重複車次數，同一車次跨日只算一次）
+      const totalCountEl = document.getElementById('total-train-count');
+      if (totalCountEl) {
+        const uniqueNos = new Set();
+        Object.values(json.data || {}).forEach(dirMap => {
+          Object.keys(dirMap || {}).forEach(no => uniqueNos.add(no));
+        });
+        totalCountEl.textContent = uniqueNos.size > 0 ? `共 ${uniqueNos.size} 班` : '';
+      }
 
       if (json.start_date && json.end_date) {
         rangeContainer.textContent = `統計區間：${json.start_date} ～ ${json.end_date}`;
