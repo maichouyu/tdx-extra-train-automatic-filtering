@@ -222,17 +222,17 @@
     .hm-popover {
       position: fixed; z-index: 99999; background: var(--card-bg);
       border: 1px solid var(--accent-color); border-radius: 8px; padding: 8px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); display: flex; flex-wrap: wrap; gap: 6px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
       width: auto; max-width: 260px; opacity: 0; transform: translateY(4px) scale(0.96);
       transition: opacity 0.16s ease, transform 0.16s ease; visibility: hidden; pointer-events: none;
     }
     .hm-popover.is-visible { opacity: 1; transform: translateY(0) scale(1); visibility: visible; pointer-events: auto; }
-    .hm-popover-item { font-size: 0.85rem; font-weight: bold; color: #ffffff; padding: 4px 10px; border-radius: 6px; cursor: pointer; text-align: center; transition: filter 0.2s; }
+    .hm-popover-item { font-size: 0.85rem; font-weight: bold; color: #ffffff; padding: 4px 10px; border-radius: 6px; cursor: pointer; text-align: center; transition: filter 0.2s; min-width: 88px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
     .hm-popover-item:hover { filter: brightness(1.2); transform: scale(1.05); }
 
     /* 發車時段的車次清單：車次上下排列，右側顯示發車時間 */
     .hm-popover.hm-popover--list {
-      flex-direction: column; flex-wrap: nowrap; gap: 4px;
+      flex-direction: column; flex-wrap: nowrap; gap: 4px; justify-content: flex-start;
       min-width: 190px; max-width: 260px;
       max-height: min(50vh, 320px); overflow-y: auto;
     }
@@ -560,7 +560,7 @@
           });
         });
         totalCountEl.textContent = entryCount > 0
-          ? `共 ${entryCount} 班⠀⠀${trainNoSet.size} 個車次`
+          ? `共 ${entryCount} 班，${trainNoSet.size} 個車次`
           : '';
       }
 
