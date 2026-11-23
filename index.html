@@ -397,7 +397,7 @@
   <div id="hm-train-popover" class="hm-popover"></div>
 
     <div class="download-row" style="max-width: 100%; padding: 0 0 24px;">
-    <a id="download-report" class="download-btn" href="./train_schedule.txt" download="train_schedule.txt">下載本期車次資訊</a>
+    <a id="report-link" class="download-btn" href="https://tdx-extra-train-report.maichouyu.workers.dev/" target="_blank" rel="noopener">前往產生車次報告</a>
   </div>
 
 <script>
@@ -515,15 +515,6 @@
       const rangeContainer = document.getElementById('date-range');
       if (timeContainer) timeContainer.textContent = `最後更新於：${json.last_updated || '未知'}`;
 
-      // 下載連結：加上更新時間避免讀到舊快取；檔名帶日期區間
-      const dl = document.getElementById('download-report');
-      if (dl) {
-        dl.href = `./train_schedule.txt?v=${encodeURIComponent(json.last_updated || Date.now())}`;
-        dl.setAttribute('download',
-          json.start_date && json.end_date
-            ? `臺鐵加班車彙整_${json.start_date}_${json.end_date}.txt`
-            : 'train_schedule.txt');
-      }
 
       const data = json.data || {};
       const refMatch = String(json.last_updated || '').match(/^(\d{4})-(\d{2})/);
