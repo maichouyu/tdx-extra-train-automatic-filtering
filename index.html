@@ -551,12 +551,17 @@
         const uniqueNos = new Set();
         // 計算「車次×日期」的筆數：同一車次在不同日期行駛，各算一班
         let entryCount = 0;
+        const trainNoSet = new Set();
         Object.values(json.data || {}).forEach(dirMap => {
-          Object.values(dirMap || {}).forEach(info => {
-            entryCount += (info.dates || []).filter(d => d.endsWith('+')).length;
+          Object.entries(dirMap || {}).forEach(([no, info]) => {
+            const n = (info.dates || []).filter(d => d.endsWith('+')).length;
+            if (n > 0) trainNoSet.add(no);
+            entryCount += n;
           });
         });
-        totalCountEl.textContent = entryCount > 0 ? `共 ${entryCount} 班` : '';
+        totalCountEl.textContent = entryCount > 0
+          ? `共 ${entryCount} 班，${trainNoSet.size} 個車次`
+          : '';
       }
 
       if (json.start_date && json.end_date) {
