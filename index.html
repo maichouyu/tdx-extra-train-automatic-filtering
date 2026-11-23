@@ -328,7 +328,7 @@
       <div class="filter-group">
         <span class="filter-label">排序方式：</span>
         <div class="sort-btn-group">
-          <button type="button" class="sort-btn active" id="sort-date" onclick="setSortType('date-first')">先日期再車次</button>
+          <button type="button" class="sort-btn active" id="sort-date" onclick="setSortType('date-first')">先日期再時間</button>
           <button type="button" class="sort-btn" id="sort-num" onclick="setSortType('number-first')">純車次號碼大小</button>
         </div>
       </div>
@@ -647,8 +647,15 @@
       if (displayTrains.length === 0) { container.innerHTML = '<div class="status-msg">沒有找到符合搜尋條件的加班車資料。</div>'; return; }
       displayTrains.sort((a, b) => {
         if (currentSortType === 'number-first') return parseInt(a.trainNo) - parseInt(b.trainNo);
-        const firstDateA = a.cleanDates[0] || ''; const firstDateB = b.cleanDates[0] || '';
-        if (firstDateA !== firstDateB) return firstDateA.localeCompare(firstDateB);
+        // 先日期再時間：以「第一個行駛日 + 起站發車時間」排序，同一時間再依車次號碼
+        const timeKeyOf = (t) => {
+          const date = (t.cleanDates && t.cleanDates[0]) || '';
+          const st = (t.stops && t.stops[0]) || {};
+          const dep = st.departure || st.arrival || '99:99';
+          return `${date} ${dep}`;
+        };
+        const keyA = timeKeyOf(a), keyB = timeKeyOf(b);
+        if (keyA !== keyB) return keyA.localeCompare(keyB);
         return parseInt(a.trainNo) - parseInt(b.trainNo);
       });
 
