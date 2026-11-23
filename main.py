@@ -61,8 +61,6 @@ DAYS_AHEAD = 45  # 統計天數設定為 45 天
 EXCLUDE_TRAINS = []
 STATE_FILE = "last_trains.json"
 CACHE_FILE = "http_cache.json"  # 儲存 HTTP Cache (304 機制)
-REPORT_FILE = "train_schedule.txt"  # 網頁「下載該期車次資訊」用的日期區間報告
-KEY_STATIONS = ["臺北", "臺中", "高雄", "大甲", "花蓮", "臺東", "潮州"]  # 報告中列出開車時間的重要站
 
 # 每筆車次資料（list）各位置的意義：讀、寫都用這些名字，不要直接寫數字
 (
@@ -667,83 +665,6 @@ def compare_new_trains(prev_data, current_train_dates):
     return new_items
 
 
-def build_schedule_report(train_dates, start_str, end_str):
-    """
-    產生「日期區間報告」文字，沿用舊報告工具的版面：
-    順行／逆行 → 依車次分系列 → 每個行駛日一段（區間、車種、備註、重要站開車時間、完整停靠站）。
-    資料是 main.py 判斷與補齊後的結果，且只列加開（+）；停駛（-）不列。
-    """
-    dir_names = [("shun", "順行（雙數車次）"), ("ni", "逆行（單數車次）")]
-    body = []
-    total_entries = 0
-    series_count = {"shun": 0, "ni": 0}
-
-    for dir_key, dir_name in dir_names:
-        body.append(f"\n\n## 【 {dir_name} 】\n")
-        trains = train_dates.get(dir_key, {})
-        wrote_any = False
-
-        for train_no in sorted(trains.keys(), key=lambda x: int(x)):
-            info = trains[train_no]
-            dates = sorted(e[:-1] for e in info["dates"] if e.endswith("+"))
-            if not dates:
-                continue
-
-            wrote_any = True
-            series_count[dir_key] += 1
-            stops = info.get("stops", [])
-            start_stn = stops[0]["station"] if stops else ""
-            end_stn = stops[-1]["station"] if stops else ""
-            raw_note = info.get("raw_note") or info.get("note", "")
-            note_str = f" [備註: {raw_note}]" if raw_note else ""
-
-            body.append(f"\n### 【 {train_no}次系列 】\n")
-            for d in dates:
-                total_entries += 1
-                body.append(
-                    f" - 行駛日期: {d} | 區間: {start_stn} -> {end_stn} | 車種:"
-                    f" {info.get('type', '')} [{info.get('line_type', '')}]{note_str}\n"
-                )
-                for idx, stop in enumerate(stops):
-                    name = stop.get("station", "")
-                    dep_time = stop.get("departure")
-                    arr_time = stop.get("arrival")
-                    if idx == 0:
-                        body.append(f" * [起點] {name} | 開車: {dep_time}\n")
-                    elif idx == len(stops) - 1:
-                        body.append(f" * [終點] {name} | 到站: {arr_time}\n")
-                    elif name in KEY_STATIONS and dep_time:
-                        body.append(f" * {name} | 開車: {dep_time}\n")
-                names = "、".join(s.get("station", "") for s in stops if s.get("station"))
-                body.append(f" 完整停靠站：{names}\n")
-
-        if not wrote_any:
-            body.append(" (無符合資料)\n")
-
-    header = (
-        f"==================== 臺鐵加班車彙整 ({start_str} ~ {end_str}，共"
-        f" {total_entries} 筆) ====================\n"
-    )
-    footer = (
-        f"\n\n全部完成！共彙整順行系列 {series_count['shun']} 個、逆行系列"
-        f" {series_count['ni']} 個。\n"
-    )
-    return header + "".join(body) + footer
-
-
-def save_schedule_report(train_dates, start_str, end_str):
-    """寫出日期區間報告（失敗只提示，不中斷主流程）"""
-    try:
-        text = build_schedule_report(train_dates, start_str, end_str)
-        with open(REPORT_FILE, "w", encoding="utf-8") as f:
-            f.write(text)
-        print(f"[System] 成功儲存日期區間報告至 {REPORT_FILE}")
-        return True
-    except Exception as e:
-        print(f"[!] 儲存日期區間報告失敗: {e}")
-        return False
-
-
 def send_telegram_messages(bot_token, chat_id, messages):
     if not bot_token:
         print("[TG Warning] 未設定 Telegram Bot Token，跳過。")
@@ -963,7 +884,6 @@ def main():
         # 通知成功後才更新狀態；否則下次執行仍會與「上次已通知的版本」比對
         if tg_ok:
             save_current_trains(train_dates, start_str, end_str)
-            save_schedule_report(train_dates, start_str, end_str)
         else:
             print("[Fatal Error] Telegram 通知失敗，未更新 last_trains.json，下次會重新比對。")
             sys.exit(1)
