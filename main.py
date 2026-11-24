@@ -625,7 +625,7 @@ def save_current_trains(train_dates, start_str=None, end_str=None):
                     serializable[dir_key][f"{train_no}|{t}"] = {
                         "train_no": train_no,
                         "type": t,
-                        "note": info.get("note", ""),
+                        "note": info.get("type_notes", {}).get(t, info.get("note", "")),
                         "line_type": info.get("line_type", "西部幹線"),
                         "dates": [d for d in all_dates if dt_map.get(d[:10], info.get("type", "")) == t],
                         "route": info["route"],
@@ -890,6 +890,11 @@ def main():
                         if train_type and train_type not in types_list:
                             types_list.append(train_type)
                             cur["type"] = " / ".join(types_list)
+
+                        # 每種車種各自的備註（不同車種的備註可能不同，例如無座票只適用於 3000）
+                        tn = cur.setdefault("type_notes", {})
+                        if train_type and train_type not in tn:
+                            tn[train_type] = note
 
                         # 每個日期各自的車種（TDX 當天的日期，以及備註補齊的行駛日）
                         dt_map = cur.setdefault("date_types", {})
