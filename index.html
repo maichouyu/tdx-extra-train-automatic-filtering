@@ -233,7 +233,7 @@
     .hm-popover-item:hover { filter: brightness(1.2); transform: scale(1.05); }
     .hm-popover > div:not(.hm-popover-item):not(.hm-popover-row) { grid-column: 1 / -1; }
     .hm-popover-grid-body { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; min-height: 0; }
-    .hm-popover-grid-body.is-scroll { max-height: min(45vh, 300px); overflow-y: auto; padding-right: 4px; }
+    .hm-popover-grid-body.is-scroll { max-height: 200px; overflow-y: auto; padding-right: 4px; } /* 約 5 行高，超過即可捲動 */
 
     /* 發車時段的車次清單：車次上下排列，右側顯示發車時間 */
     .hm-popover.hm-popover--list {
