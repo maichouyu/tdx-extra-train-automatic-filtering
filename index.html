@@ -501,11 +501,25 @@
       return { iso, cancelled: m[6] === '-' };
     }
 
-    function formatDatesWithYear(isoDates) {
+    // 車種的簡短標示（日期旁用）
+    function shortTypeLabel(t) {
+      if (!t) return '';
+      if (t.includes('推拉式')) return '推拉式';
+      if (t.includes('3000') || t.includes('新自強')) return '新自強';
+      if (t.includes('莒光')) return '莒光';
+      if (t.includes('區間')) return '區間';
+      return t.split('(')[0];
+    }
+
+    function formatDatesWithYear(isoDates, dateTypes) {
+      const distinct = new Set(Object.values(dateTypes || {}).filter(Boolean));
+      const showType = distinct.size > 1; // 只有同一車次車種不同時才標示
       const byYear = {};
       isoDates.forEach(iso => {
         const y = iso.slice(0, 4);
-        (byYear[y] = byYear[y] || []).push(iso.slice(5).replace('-', '/'));
+        let md = iso.slice(5).replace('-', '/');
+        if (showType && dateTypes && dateTypes[iso]) md += `（${shortTypeLabel(dateTypes[iso])}）`;
+        (byYear[y] = byYear[y] || []).push(md);
       });
       return Object.keys(byYear).sort().map(y => `<div class="train-dates-row">${y}年：${byYear[y].join(', ')}</div>`).join('');
     }
@@ -531,7 +545,7 @@
             const cleanedDates = rawDates.map(d => parseDateEntry(d, refYear, refMonth)).filter(p => p && !p.cancelled).map(p => p.iso).sort();
             if (cleanedDates.length === 0) return;
             cleanedDates.forEach(d => allDatesSet.add(d));
-            allTrains.push({ trainNo, ...trainData, cleanDates: cleanedDates });
+            allTrains.push({ ...trainData, key: trainNo, trainNo: trainData.train_no || trainNo, cleanDates: cleanedDates });
           });
         }
       });
@@ -659,6 +673,7 @@
       displayTrains.forEach((train, index) => {
         const card = document.createElement('div');
         card.className = 'train-card';
+        card.dataset.key = train.key || '';
         const themeColor = getTrainTypeColor(train.type);
         card.style.borderLeft = `6px solid ${themeColor}`;
         const totalStops = train.stops || [];
@@ -681,7 +696,7 @@
             <span class="train-no" style="color:${themeColor};">${getTrainIcon(train.type)}${train.trainNo} 次</span>
             <div class="badge-group"><span class="train-type-badge" style="background:${themeColor};">${train.type || '其他'}</span>${lineBadge}</div>
             <div class="train-route">${train.route}</div>
-            <div class="train-dates"><div class="train-dates-title">開行日期</div>${formatDatesWithYear(train.cleanDates)}</div>
+            <div class="train-dates"><div class="train-dates-title">開行日期</div>${formatDatesWithYear(train.cleanDates, train.date_types)}</div>
             ${noteHTML}
           </div>
           <button class="toggle-btn" onclick="toggleStops('${wrapperId}', this)"><span>查看詳細停靠站 (${totalStops.length} 站)</span><span class="icon">▼</span></button>
@@ -725,7 +740,7 @@
       const rect = cellEl.getBoundingClientRect();
 
       popover.innerHTML = `<div style="width: 100%; text-align: center; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 4px;">本日共 ${trains.length} 班</div>` +
-        trains.map(t => `<div class="hm-popover-item" style="background: ${t.color};" onclick="scrollToTrain('${t.trainNo}')">${t.trainNo} 次</div>`).join('') + 
+        trains.map(t => `<div class="hm-popover-item" style="background: ${t.color};" onclick="scrollToTrain('${t.key}')">${t.trainNo} 次</div>`).join('') + 
         `<div style="width: 100%; border-top: 1px solid var(--border-color); margin-top: 4px; padding-top: 6px; text-align: center;"><button onclick="showDayDistribution('${dateStr}', '${trainsJsonStr}')" style="background: transparent; color: var(--accent-color); border: none; font-size: 0.8rem; cursor: pointer; font-weight: bold; padding: 4px;">查看該日發車時段</button></div>`;
 
       popover.style.left = '0px'; popover.style.top = '0px'; popover.classList.add('is-visible');
@@ -749,11 +764,11 @@
       }, 10);
     }
 
-    function scrollToTrain(trainNo) {
+    function scrollToTrain(key) {
       if (currentDismissPopover) currentDismissPopover();
       const cards = document.querySelectorAll('.train-card');
       for (let card of cards) {
-        if (card.querySelector('.train-no') && card.querySelector('.train-no').textContent.includes(trainNo)) {
+        if (card.dataset.key === key) {
           // 先清掉其他卡片殘留的高亮與計時器（快速連點時不會互相干擾）
           document.querySelectorAll('.train-card.is-highlight').forEach(c => {
             clearTimeout(c._highlightTimer);
@@ -783,7 +798,7 @@
         train.cleanDates.forEach(d => {
           allDatesSet.add(d);
           if (!dateMap[d]) dateMap[d] = [];
-          dateMap[d].push({ trainNo: train.trainNo, type: train.type || '區間車', color: getTrainTypeColor(train.type) });
+          dateMap[d].push({ key: train.key, trainNo: train.trainNo, type: train.type || '區間車', color: getTrainTypeColor(train.type) });
         });
       });
       
@@ -848,7 +863,7 @@
       
       const hourCounts = {};
       trains.forEach(t => {
-        const fullTrain = cachedTrains.find(ct => ct.trainNo === t.trainNo);
+        const fullTrain = cachedTrains.find(ct => ct.key === t.key);
         if (fullTrain && fullTrain.stops && fullTrain.stops.length > 0) {
           const depTime = fullTrain.stops[0].departure || fullTrain.stops[0].arrival;
           if (depTime) {
@@ -883,20 +898,20 @@
     // 取得某班車的發車時間（起點站的 departure，沒有就用 arrival）
     // 依起站發車時間排序；沒有時間的排最後，同一時間再依車次號碼
     function sortTrainsByDeparture(trains) {
-      const toMinutes = (trainNo) => {
-        const dep = getDepartureTime(trainNo);
+      const toMinutes = (key) => {
+        const dep = getDepartureTime(key);
         if (!dep) return Infinity;
         const [h, m] = dep.split(':').map(Number);
         return h * 60 + m;
       };
       return [...trains].sort((a, b) =>
-        toMinutes(a.trainNo) - toMinutes(b.trainNo) ||
+        toMinutes(a.key) - toMinutes(b.key) ||
         String(a.trainNo).localeCompare(String(b.trainNo), undefined, { numeric: true })
       );
     }
 
-    function getDepartureTime(trainNo) {
-      const fullTrain = cachedTrains.find(ct => ct.trainNo === trainNo);
+    function getDepartureTime(key) {
+      const fullTrain = cachedTrains.find(ct => ct.key === key);
       if (!fullTrain || !fullTrain.stops || fullTrain.stops.length === 0) return '';
       return fullTrain.stops[0].departure || fullTrain.stops[0].arrival || '';
     }
@@ -904,7 +919,7 @@
     // 產生清單：左邊車次、右邊發車時間，一班車一列
     function buildHourRowsHTML(rows) {
       return rows.map(r =>
-        `<div class="hm-popover-row" onclick="scrollToTrain('${r.trainNo}')">` +
+        `<div class="hm-popover-row" onclick="scrollToTrain('${r.key}')">` +
           `<div class="hm-popover-item" style="background: ${r.color};">${r.trainNo} 次</div>` +
           `<span class="hm-popover-time">${r.dep}</span>` +
         `</div>`
@@ -921,7 +936,7 @@
       trains.forEach(t => {
         const dep = getDepartureTime(t.trainNo);
         if (dep && dep.startsWith(hourStr + ':')) {
-          rows.push({ trainNo: t.trainNo, color: t.color, dep });
+          rows.push({ key: t.key, trainNo: t.trainNo, color: t.color, dep });
         }
       });
 
