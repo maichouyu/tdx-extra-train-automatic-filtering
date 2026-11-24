@@ -305,6 +305,27 @@
     .hour-cell .hour-label { color: var(--text-hint); }
     .hour-cell.has-data .hour-label { color: rgba(18, 18, 18, 0.7); }
     .hour-cell .hour-count { font-size: 0.9rem; font-weight: 900; }
+
+    /* 分頁控制列 */
+.hm-pagination {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 8px; border-top: 1px solid var(--border-color);
+  background: var(--card-bg); border-radius: 0 0 8px 8px; font-size: 0.8rem;
+}
+.hm-pagination button {
+  background: var(--input-bg); color: var(--text-main); border: 1px solid var(--border-color);
+  padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8rem;
+}
+.hm-pagination button:disabled { opacity: 0.3; cursor: not-allowed; }
+.hm-pagination span { color: var(--text-hint); }
+
+/* 確保內部列表可以隱藏捲軸，但保留空間 */
+.hm-popover--list .hm-popover-scroll {
+  display: flex; flex-direction: column; gap: 4px; overflow-y: auto;
+  max-height: calc(100vh - 200px); /* 確保不會超出螢幕 */
+}
+.hm-popover--list .hm-popover-scroll::-webkit-scrollbar { width: 0; display: none; } /* 隱藏滑塊 */
+    
   </style>
 </head>
 <body>
@@ -930,59 +951,112 @@
     }
 
     function showHourTrains(hourStr, dateStr, cellEl) {
-      if (currentDismissPopover) currentDismissPopover();
-      const popover = document.getElementById('hm-train-popover');
-      if (!popover) return;
+  if (currentDismissPopover) currentDismissPopover();
+  const popover = document.getElementById('hm-train-popover');
+  if (!popover) return;
 
-      const trains = window.currentDayTrains || [];
-      const rows = [];
-      trains.forEach(t => {
-        const dep = getDepartureTime(t.trainNo);
-        if (dep && dep.startsWith(hourStr + ':')) {
-          rows.push({ key: t.key, trainNo: t.trainNo, color: t.color, dep });
-        }
-      });
+  const trains = window.currentDayTrains || [];
+  const allRows = [];
+  trains.forEach(t => {
+    const dep = getDepartureTime(t.trainNo);
+    if (dep && dep.startsWith(hourStr + ':')) {
+      allRows.push({ key: t.key, trainNo: t.trainNo, color: t.color, dep });
+    }
+  });
 
-      if (rows.length === 0) return;
+  if (allRows.length === 0) return;
 
-      // 依發車時間排序（同分鐘再依車次）
-      rows.sort((x, y) => x.dep.localeCompare(y.dep) || String(x.trainNo).localeCompare(String(y.trainNo), undefined, { numeric: true }));
+  // 依發車時間排序
+  allRows.sort((x, y) => x.dep.localeCompare(y.dep) || String(x.trainNo).localeCompare(String(y.trainNo), undefined, { numeric: true }));
 
-      popover.classList.add('hm-popover--list');
-      popover.scrollTop = 0;
-      popover.innerHTML = buildHourRowsHTML(rows);
+  // 分頁設定
+  const PAGE_SIZE = 10;
+  let currentPage = 0;
+  const totalPages = Math.ceil(allRows.length / PAGE_SIZE);
 
-      const rect = cellEl.getBoundingClientRect();
-      popover.style.left = '0px'; popover.style.top = '0px'; popover.classList.add('is-visible');
-      const popoverWidth = popover.offsetWidth;
-      const popoverHeight = popover.offsetHeight;
-      let leftPos = rect.left + (rect.width / 2) - (popoverWidth / 2);
-      const margin = 16; const maxLeft = window.innerWidth - popoverWidth - margin;
-      if (leftPos < margin) leftPos = margin; else if (leftPos > maxLeft) leftPos = maxLeft;
+  popover.classList.add('hm-popover--list');
+  popover.scrollTop = 0; // 重置外框捲動
 
-      // 預設顯示在格子下方；下方放不下就改放上方，仍放不下就貼齊畫面底部
-      let topPos = rect.bottom + 6;
-      if (topPos + popoverHeight > window.innerHeight - margin) {
-        const above = rect.top - 6 - popoverHeight;
-        topPos = above >= margin ? above : Math.max(margin, window.innerHeight - popoverHeight - margin);
-      }
-      popover.style.left = `${leftPos}px`; popover.style.top = `${topPos}px`;
-
-      const dismissHandler = () => {
-        popover.classList.remove('is-visible');
-        window.removeEventListener('scroll', dismissHandler); window.removeEventListener('touchmove', dismissHandler);
-        document.removeEventListener('click', outsideClickHandler); currentDismissPopover = null;
-      };
-      const outsideClickHandler = (e) => { if (!popover.contains(e.target) && !cellEl.contains(e.target)) dismissHandler(); };
-      currentDismissPopover = dismissHandler;
-      setTimeout(() => {
-        document.addEventListener('click', outsideClickHandler);
-        window.addEventListener('scroll', dismissHandler, { once: true });
-        window.addEventListener('touchmove', dismissHandler, { once: true });
-      }, 10);
+  // 建立 HTML 結構
+  function renderPage() {
+    const start = currentPage * PAGE_SIZE;
+    const pageRows = allRows.slice(start, start + PAGE_SIZE);
+    const rowsHtml = buildHourRowsHTML(pageRows);
+    
+    // 建立分頁按鈕
+    let paginationHtml = '';
+    if (totalPages > 1) {
+      paginationHtml = `
+        <div class="hm-pagination">
+          <button type="button" id="hm-prev-btn" ${currentPage === 0 ? 'disabled' : ''}>上一頁</button>
+          <span>${currentPage + 1} / ${totalPages}</span>
+          <button type="button" id="hm-next-btn" ${currentPage === totalPages - 1 ? 'disabled' : ''}>下一頁</button>
+        </div>
+      `;
     }
 
-    // ===== 回頂端按鈕：捲動超過一個螢幕高度才顯示 =====
+    popover.innerHTML = `
+      <div class="hm-popover-scroll">${rowsHtml}</div>
+      ${paginationHtml}
+    `;
+
+    // 綁定分頁按鈕事件
+    if (totalPages > 1) {
+      document.getElementById('hm-prev-btn').addEventListener('click', (e) => {
+        e.stopPropagation(); // 防止觸發外部的關閉事件
+        if (currentPage > 0) { currentPage--; renderPage(); popover.scrollTop = 0; }
+      });
+      document.getElementById('hm-next-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (currentPage < totalPages - 1) { currentPage++; renderPage(); popover.scrollTop = 0; }
+      });
+    }
+  }
+
+  renderPage();
+
+  // --- 浮窗定位與顯示 ---
+  popover.style.left = '0px'; popover.style.top = '0px'; 
+  popover.classList.add('is-visible');
+  
+  const popoverWidth = popover.offsetWidth;
+  const popoverHeight = popover.offsetHeight;
+  const rect = cellEl.getBoundingClientRect();
+  const margin = 16;
+
+  let leftPos = rect.left + (rect.width / 2) - (popoverWidth / 2);
+  const maxLeft = window.innerWidth - popoverWidth - margin;
+  if (leftPos < margin) leftPos = margin; 
+  else if (leftPos > maxLeft) leftPos = maxLeft;
+
+  let topPos = rect.bottom + 6;
+  if (topPos + popoverHeight > window.innerHeight - margin) {
+    const above = rect.top - 6 - popoverHeight;
+    topPos = above >= margin ? above : Math.max(margin, window.innerHeight - popoverHeight - margin);
+  }
+
+  popover.style.left = `${leftPos}px`; 
+  popover.style.top = `${topPos}px`;
+
+  // --- 關閉事件 ---
+  const dismissHandler = () => {
+    popover.classList.remove('is-visible');
+    document.removeEventListener('click', outsideClickHandler); 
+    currentDismissPopover = null;
+  };
+  
+  const outsideClickHandler = (e) => { 
+    if (!popover.contains(e.target) && !cellEl.contains(e.target)) dismissHandler(); 
+  };
+  
+  currentDismissPopover = dismissHandler;
+  
+  setTimeout(() => {
+    document.addEventListener('click', outsideClickHandler);
+    // 已移除 scroll 和 touchmove 監聽，滑動背景不會消失
+  }, 10);
+}
+  // ===== 回頂端按鈕：捲動超過一個螢幕高度才顯示 =====
     function scrollToTop() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
