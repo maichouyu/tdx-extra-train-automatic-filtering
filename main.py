@@ -601,14 +601,37 @@ def save_current_trains(train_dates, start_str=None, end_str=None):
     for dir_key, trains in train_dates.items():
         serializable[dir_key] = {}
         for train_no, info in trains.items():
-            serializable[dir_key][train_no] = {
-                "type": info.get("type", ""),
-                "note": info.get("note", ""),
-                "line_type": info.get("line_type", "西部幹線"),
-                "dates": sorted(list(info["dates"])),
-                "route": info["route"],
-                "stops": info.get("stops", []),
-            }
+            all_dates = sorted(list(info["dates"]))
+            dt_map = info.get("date_types", {})
+            types = []
+            for d in all_dates:
+                t = dt_map.get(d[:10], info.get("type", ""))
+                if t not in types:
+                    types.append(t)
+            if len(types) <= 1:
+                serializable[dir_key][train_no] = {
+                    "train_no": train_no,
+                    "type": info.get("type", ""),
+                    "note": info.get("note", ""),
+                    "line_type": info.get("line_type", "西部幹線"),
+                    "dates": all_dates,
+                    "route": info["route"],
+                    "stops": info.get("stops", []),
+                    "date_types": dt_map,
+                }
+            else:
+                # 同一車次不同車種 → 各自一筆（網頁顯示為兩張卡）
+                for t in types:
+                    serializable[dir_key][f"{train_no}|{t}"] = {
+                        "train_no": train_no,
+                        "type": t,
+                        "note": info.get("note", ""),
+                        "line_type": info.get("line_type", "西部幹線"),
+                        "dates": [d for d in all_dates if dt_map.get(d[:10], info.get("type", "")) == t],
+                        "route": info["route"],
+                        "stops": info.get("stops", []),
+                        "date_types": {k: v for k, v in dt_map.items() if v == t},
+                    }
 
     output_data = {"last_updated": now_str, "data": serializable}
     if start_str and end_str:
@@ -641,7 +664,13 @@ def compare_new_trains(prev_data, current_train_dates):
 
     for dir_key in ["shun", "ni"]:
         current_dict = current_train_dates.get(dir_key, {})
-        prev_dict = prev_trains_data.get(dir_key, {})
+        prev_dict = {}
+        for pk, pv in prev_trains_data.get(dir_key, {}).items():
+            base = pk.split("|")[0]
+            if base in prev_dict:
+                prev_dict[base] = {**prev_dict[base], "dates": prev_dict[base].get("dates", []) + pv.get("dates", [])}
+            else:
+                prev_dict[base] = pv
 
         for train_no, curr_info in current_dict.items():
             curr_dates = curr_info["dates"]
@@ -853,6 +882,21 @@ def main():
 
                         date_entry = f"{date_str}{status_sign}"
                         train_dates[dir_key][train_no]["dates"].add(date_entry)
+
+                        # 同一車次在不同日期車種可能不同（例如 5145：11/27 為 3000、12/24 為推拉式）
+                        # 不同車種全部列出，用「 / 」串接，依首次出現順序
+                        cur = train_dates[dir_key][train_no]
+                        types_list = cur.setdefault("types", [])
+                        if train_type and train_type not in types_list:
+                            types_list.append(train_type)
+                            cur["type"] = " / ".join(types_list)
+
+                        # 每個日期各自的車種（TDX 當天的日期，以及備註補齊的行駛日）
+                        dt_map = cur.setdefault("date_types", {})
+                        dt_map.setdefault(date_str, train_type)
+                        for rd in run_dates:
+                            if start_str <= rd <= end_str:
+                                dt_map.setdefault(rd, train_type)
 
                         # 以備註列出的行駛日補齊 TDX 缺漏的日期（取聯集，只保留統計範圍內）
                         for rd in run_dates:
