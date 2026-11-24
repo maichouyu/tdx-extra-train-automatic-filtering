@@ -232,9 +232,10 @@
     .hm-popover-item { font-size: 0.85rem; font-weight: bold; color: #ffffff; padding: 4px 10px; border-radius: 6px; cursor: pointer; text-align: center; transition: filter 0.2s; min-width: 0; width: 100%; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
     .hm-popover-item:hover { filter: brightness(1.2); transform: scale(1.05); }
     .hm-popover > div:not(.hm-popover-item):not(.hm-popover-row) { grid-column: 1 / -1; }
+    .hm-popover-grid-body { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; min-height: 0; }
+    .hm-popover-grid-body.is-scroll { max-height: min(45vh, 300px); overflow-y: auto; padding-right: 4px; }
 
     /* 發車時段的車次清單：車次上下排列，右側顯示發車時間 */
-    .hm-popover.hm-popover--scroll { max-height: min(50vh, 320px); overflow-y: auto; }
     .hm-popover.hm-popover--list {
       display: flex; flex-direction: column; flex-wrap: nowrap; gap: 4px; justify-content: flex-start;
       min-width: 190px; max-width: 260px;
@@ -745,12 +746,13 @@
       if (currentDismissPopover) currentDismissPopover();
       popover.classList.remove('hm-popover--list');
       const trains = sortTrainsByDeparture(JSON.parse(decodeURIComponent(trainsJsonStr)));
-      popover.classList.toggle('hm-popover--scroll', trains.length > 15);
       const cellEl = event.currentTarget;
       const rect = cellEl.getBoundingClientRect();
 
       popover.innerHTML = `<div style="width: 100%; text-align: center; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 4px;">本日共 ${trains.length} 班</div>` +
-        trains.map(t => `<div class="hm-popover-item" style="background: ${t.color};" onclick="scrollToTrain('${t.key}')">${t.trainNo} 次</div>`).join('') + 
+        `<div class="hm-popover-grid-body${trains.length > 15 ? ' is-scroll' : ''}">` +
+        trains.map(t => `<div class="hm-popover-item" style="background: ${t.color};" onclick="scrollToTrain('${t.key}')">${t.trainNo} 次</div>`).join('') +
+        `</div>` + 
         `<div style="width: 100%; border-top: 1px solid var(--border-color); margin-top: 4px; padding-top: 6px; text-align: center;"><button onclick="showDayDistribution('${dateStr}', '${trainsJsonStr}')" style="background: transparent; color: var(--accent-color); border: none; font-size: 0.8rem; cursor: pointer; font-weight: bold; padding: 4px;">查看該日發車時段</button></div>`;
 
       popover.style.left = '0px'; popover.style.top = '0px'; popover.classList.add('is-visible');
