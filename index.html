@@ -233,7 +233,7 @@
     .hm-popover-item:hover { filter: brightness(1.2); transform: scale(1.05); }
     .hm-popover > div:not(.hm-popover-item):not(.hm-popover-row) { grid-column: 1 / -1; }
     .hm-popover-grid-body { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; min-height: 0; }
-    .hm-popover-grid-body.is-scroll { max-height: 200px; overflow-y: auto; padding-right: 4px; } /* 約 5 行高，超過即可捲動 */
+    .hm-popover-grid-body.is-scroll { max-height: 200px; overflow-y: auto; padding-right: 4px;  overscroll-behavior: contain; } /* 約 5 行高，超過即可捲動 */
 
     /* 發車時段的車次清單：車次上下排列，右側顯示發車時間 */
     .hm-popover.hm-popover--list {
@@ -242,7 +242,7 @@
       max-height: min(60vh, 400px); /* 限制最大高度，避免超出螢幕 */
       overflow-y: auto; /* 開啟內部捲動 */
       scrollbar-width: none; /* Firefox 隱藏滑塊 */
-    }
+     overscroll-behavior: contain; }
     /* 隱藏 Chrome/Safari 的滑動條，保持美觀 */
     .hm-popover.hm-popover--list::-webkit-scrollbar { width: 0; display: none; }
 
@@ -738,6 +738,23 @@
     }
 
     let currentDismissPopover = null;
+// 頁面層級自動關閉：浮窗開啟時，在浮窗外觸控或捲動頁面就關閉；浮窗內的觸控（含捲到底後繼續拖曳）不關閉
+let popoverTouchActive = false;
+const isPopoverTouch = (target) => {
+  const p = document.getElementById('hm-train-popover');
+  return !!(p && p.classList.contains('is-visible') && target && p.contains(target));
+};
+document.addEventListener('touchstart', (e) => { popoverTouchActive = isPopoverTouch(e.target); }, { passive: true });
+const endPopoverTouch = () => { popoverTouchActive = false; };
+document.addEventListener('touchend', endPopoverTouch, { passive: true });
+document.addEventListener('touchcancel', endPopoverTouch, { passive: true });
+const onGlobalPageMove = (e) => {
+  if (!currentDismissPopover || popoverTouchActive) return;
+  if (e && e.target && isPopoverTouch(e.target)) return;
+  currentDismissPopover();
+};
+window.addEventListener('scroll', onGlobalPageMove, { passive: true });
+window.addEventListener('touchmove', onGlobalPageMove, { passive: true });
 
     function showTrainPopover(event, dateStr, trainsJsonStr) {
       event.stopPropagation();
@@ -768,19 +785,14 @@
       }
       popover.style.left = `${leftPos}px`; popover.style.top = `${topPos}px`;
 
-      // 只有頁面本身移動才關閉；在浮窗內滑動不關閉
-      const onPageMove = (e) => { if (e && e.target && popover.contains(e.target)) return; dismissHandler(); };
       const dismissHandler = () => {
         popover.classList.remove('is-visible');
-        window.removeEventListener('scroll', onPageMove); window.removeEventListener('touchmove', onPageMove);
         document.removeEventListener('click', outsideClickHandler); currentDismissPopover = null;
       };
       const outsideClickHandler = (e) => { if (!popover.contains(e.target) && !cellEl.contains(e.target)) dismissHandler(); };
       currentDismissPopover = dismissHandler;
       setTimeout(() => {
         document.addEventListener('click', outsideClickHandler);
-        window.addEventListener('scroll', onPageMove);
-        window.addEventListener('touchmove', onPageMove);
       }, 10);
     }
 
