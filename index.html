@@ -755,6 +755,18 @@ const onGlobalPageMove = (e) => {
 };
 window.addEventListener('scroll', onGlobalPageMove, { passive: true });
 window.addEventListener('touchmove', onGlobalPageMove, { passive: true });
+// 浮窗可捲動區：捲到底（或頂）後不再捲動，且不把捲動傳給頁面
+let popTouchStartY = 0;
+document.addEventListener('touchstart', (e) => { popTouchStartY = e.touches[0].clientY; }, { passive: true });
+document.addEventListener('touchmove', (e) => {
+  const sc = e.target && e.target.closest && e.target.closest('.hm-popover-grid-body.is-scroll, .hm-popover.hm-popover--list');
+  if (!sc) return;
+  const dy = e.touches[0].clientY - popTouchStartY;
+  const atTop = sc.scrollTop <= 0;
+  const atBottom = sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 1;
+  const cannotScroll = sc.scrollHeight <= sc.clientHeight;
+  if (cannotScroll || (dy > 0 && atTop) || (dy < 0 && atBottom)) e.preventDefault();
+}, { passive: false });
 
     function showTrainPopover(event, dateStr, trainsJsonStr) {
       event.stopPropagation();
