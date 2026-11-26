@@ -978,7 +978,7 @@ document.addEventListener('touchmove', (e) => {
       const trains = window.currentDayTrains || [];
       const rows = [];
       trains.forEach(t => {
-        const dep = getDepartureTime(t.trainNo);
+        const dep = getDepartureTime(t.key);
         if (dep && dep.startsWith(hourStr + ':')) {
           rows.push({ key: t.key, trainNo: t.trainNo, color: t.color, dep });
         }
