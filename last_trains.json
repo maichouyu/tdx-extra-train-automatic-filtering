@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-28 07:53:51",
+  "last_updated": "2026-11-28 11:44:10",
   "data": {
     "shun": {
       "5114|自強(3000)(EMU3000 型電車)": {
@@ -519,6 +519,86 @@
         ],
         "date_types": {
           "2026-11-28": "自強(3000)(EMU3000 型電車)"
+        }
+      },
+      "5450": {
+        "train_no": "5450",
+        "type": "區間快",
+        "note": "",
+        "line_type": "山線",
+        "dates": [
+          "2026-11-28+"
+        ],
+        "route": "彰化 11:05 -> 七堵 14:28",
+        "stops": [
+          {
+            "station": "彰化",
+            "arrival": "11:05",
+            "departure": "11:05"
+          },
+          {
+            "station": "新烏日",
+            "arrival": "11:14",
+            "departure": "11:15"
+          },
+          {
+            "station": "臺中",
+            "arrival": "11:22",
+            "departure": "11:25"
+          },
+          {
+            "station": "豐原",
+            "arrival": "11:35",
+            "departure": "11:36"
+          },
+          {
+            "station": "苗栗",
+            "arrival": "12:01",
+            "departure": "12:02"
+          },
+          {
+            "station": "竹南",
+            "arrival": "12:13",
+            "departure": "12:18"
+          },
+          {
+            "station": "新竹",
+            "arrival": "12:34",
+            "departure": "12:42"
+          },
+          {
+            "station": "中壢",
+            "arrival": "13:12",
+            "departure": "13:20"
+          },
+          {
+            "station": "桃園",
+            "arrival": "13:28",
+            "departure": "13:29"
+          },
+          {
+            "station": "板橋",
+            "arrival": "13:47",
+            "departure": "13:49"
+          },
+          {
+            "station": "臺北",
+            "arrival": "13:57",
+            "departure": "14:00"
+          },
+          {
+            "station": "松山",
+            "arrival": "14:06",
+            "departure": "14:07"
+          },
+          {
+            "station": "七堵",
+            "arrival": "14:28",
+            "departure": "14:28"
+          }
+        ],
+        "date_types": {
+          "2026-11-28": "區間快"
         }
       },
       "5456": {
@@ -6145,6 +6225,86 @@
             "station": "樹林",
             "arrival": "18:59",
             "departure": "19:02"
+          }
+        ],
+        "date_types": {
+          "2026-11-29": "自強(3000)(EMU3000 型電車)"
+        }
+      },
+      "6465": {
+        "train_no": "6465",
+        "type": "自強(3000)(EMU3000 型電車)",
+        "note": "※乘車當日限量發售無座票。",
+        "line_type": "東部幹線",
+        "dates": [
+          "2026-11-29+"
+        ],
+        "route": "臺東 15:00 -> 樹林 19:56",
+        "stops": [
+          {
+            "station": "臺東",
+            "arrival": "15:00",
+            "departure": "15:00"
+          },
+          {
+            "station": "關山",
+            "arrival": "15:19",
+            "departure": "15:20"
+          },
+          {
+            "station": "池上",
+            "arrival": "15:34",
+            "departure": "15:36"
+          },
+          {
+            "station": "玉里",
+            "arrival": "15:55",
+            "departure": "15:58"
+          },
+          {
+            "station": "瑞穗",
+            "arrival": "16:11",
+            "departure": "16:14"
+          },
+          {
+            "station": "花蓮",
+            "arrival": "16:55",
+            "departure": "17:00"
+          },
+          {
+            "station": "羅東",
+            "arrival": "18:02",
+            "departure": "18:04"
+          },
+          {
+            "station": "宜蘭",
+            "arrival": "18:12",
+            "departure": "18:15"
+          },
+          {
+            "station": "南港",
+            "arrival": "19:24",
+            "departure": "19:25"
+          },
+          {
+            "station": "松山",
+            "arrival": "19:29",
+            "departure": "19:30"
+          },
+          {
+            "station": "臺北",
+            "arrival": "19:37",
+            "departure": "19:40"
+          },
+          {
+            "station": "板橋",
+            "arrival": "19:47",
+            "departure": "19:49"
+          },
+          {
+            "station": "樹林",
+            "arrival": "19:56",
+            "departure": "20:00"
           }
         ],
         "date_types": {
