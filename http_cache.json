@@ -2050,7 +2050,7 @@
     "tt_count": 919
   },
   "2026-11-29": {
-    "last_modified": "Sat, 28 Nov 2026 01:19:55 GMT",
+    "last_modified": "Sat, 28 Nov 2026 22:09:52 GMT",
     "results": [
       [
         "4023",
@@ -3059,6 +3059,103 @@
         "民國115年11月29日行駛。本班次不發售無座票，非持本班次車票旅客，請勿搭乘。"
       ],
       [
+        "6402",
+        6402,
+        "2026-11-29",
+        "彰化",
+        "14:50",
+        "七堵",
+        "18:49",
+        "+",
+        [
+          {
+            "station": "彰化",
+            "arrival": "14:50",
+            "departure": "14:50"
+          },
+          {
+            "station": "新烏日",
+            "arrival": "14:59",
+            "departure": "15:02"
+          },
+          {
+            "station": "臺中",
+            "arrival": "15:09",
+            "departure": "15:14"
+          },
+          {
+            "station": "豐原",
+            "arrival": "15:25",
+            "departure": "15:26"
+          },
+          {
+            "station": "苗栗",
+            "arrival": "15:51",
+            "departure": "15:55"
+          },
+          {
+            "station": "竹南",
+            "arrival": "16:05",
+            "departure": "16:07"
+          },
+          {
+            "station": "新竹",
+            "arrival": "16:24",
+            "departure": "16:26"
+          },
+          {
+            "station": "中壢",
+            "arrival": "17:17",
+            "departure": "17:19"
+          },
+          {
+            "station": "桃園",
+            "arrival": "17:28",
+            "departure": "17:30"
+          },
+          {
+            "station": "樹林",
+            "arrival": "17:50",
+            "departure": "17:53"
+          },
+          {
+            "station": "板橋",
+            "arrival": "18:00",
+            "departure": "18:02"
+          },
+          {
+            "station": "臺北",
+            "arrival": "18:12",
+            "departure": "18:14"
+          },
+          {
+            "station": "松山",
+            "arrival": "18:20",
+            "departure": "18:21"
+          },
+          {
+            "station": "南港",
+            "arrival": "18:24",
+            "departure": "18:25"
+          },
+          {
+            "station": "汐止",
+            "arrival": "18:33",
+            "departure": "18:38"
+          },
+          {
+            "station": "七堵",
+            "arrival": "18:49",
+            "departure": "18:49"
+          }
+        ],
+        "區間快",
+        "11月29日加開",
+        "山線",
+        [],
+        "11月29日加開"
+      ],
+      [
         "6465",
         6465,
         "2026-11-29",
@@ -3143,7 +3240,7 @@
         "民國115年11月29日行駛。※乘車當日限量發售無座票。"
       ]
     ],
-    "tt_count": 931
+    "tt_count": 932
   },
   "2026-11-30": {
     "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
