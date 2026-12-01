@@ -24,6 +24,7 @@
       --border-color: #333; --accent-color: #ff9800; --accent-hover: #e68a00;
       --input-bg: #252525; --input-border: #444;
       --toggle-btn-bg: #ffffff; --toggle-btn-text: #121212;
+      --local-train-color: #cfd5de; --local-train-badge-text: #121212;
     }
     body.light-mode {
       --bg-color: #f5f5f7; --card-bg: #ffffff; --text-color: #333333;
@@ -31,6 +32,7 @@
       --border-color: #dddddd; --accent-color: #e67e22; --accent-hover: #d35400;
       --input-bg: #fdfdfd; --input-border: #cccccc;
       --toggle-btn-bg: #111111; --toggle-btn-text: #ffffff;
+      --local-train-color: #6e7989; --local-train-badge-text: #ffffff;
     }
 
     .container { width: 100%; margin: 0 auto; }
@@ -450,18 +452,19 @@
     }
 
     function getTrainTypeColor(typeStr) {
-      if (!typeStr) return '#cfd5de';
+      if (!typeStr) return 'var(--local-train-color)';
       if (typeStr.includes('普悠瑪')) return '#e60021';
       if (typeStr.includes('太魯閣')) return '#f28500';
       if (typeStr.includes('3000') || typeStr.includes('新自強')) return '#948ebd';
       if (typeStr.includes('自強') || typeStr.includes('PP')) return '#d84315';
       if (typeStr.includes('莒光')) return '#ff9800';
       if (typeStr.includes('復興')) return '#0972B0';
-      return '#cfd5de';
+      return 'var(--local-train-color)';
     }
 
-    function getBadgeTextColor(hex) {
-      const c = String(hex || '').replace('#', '');
+    function getBadgeTextColor(color) {
+      if (color === 'var(--local-train-color)') return 'var(--local-train-badge-text)';
+      const c = String(color || '').replace('#', '');
       if (c.length !== 6) return '#ffffff';
       const r = parseInt(c.slice(0, 2), 16);
       const g = parseInt(c.slice(2, 4), 16);
