@@ -450,14 +450,23 @@
     }
 
     function getTrainTypeColor(typeStr) {
-      if (!typeStr) return '#4BE13A';
+      if (!typeStr) return '#cfd5de';
       if (typeStr.includes('普悠瑪')) return '#e60021';
       if (typeStr.includes('太魯閣')) return '#f28500';
-      if (typeStr.includes('3000') || typeStr.includes('新自強')) return '#d84315';
-      if (typeStr.includes('自強') || typeStr.includes('PP')) return '#ff6f00';
+      if (typeStr.includes('3000') || typeStr.includes('新自強')) return '#948ebd';
+      if (typeStr.includes('自強') || typeStr.includes('PP')) return '#d84315';
       if (typeStr.includes('莒光')) return '#ff9800';
       if (typeStr.includes('復興')) return '#0972B0';
-      return '#4BE13A';
+      return '#cfd5de';
+    }
+
+    function getBadgeTextColor(hex) {
+      const c = String(hex || '').replace('#', '');
+      if (c.length !== 6) return '#ffffff';
+      const r = parseInt(c.slice(0, 2), 16);
+      const g = parseInt(c.slice(2, 4), 16);
+      const b = parseInt(c.slice(4, 6), 16);
+      return (r * 299 + g * 587 + b * 114) / 1000 >= 180 ? '#121212' : '#ffffff';
     }
 
     const HM_TYPE_SAMPLES = ['普悠瑪', '太魯閣', '自強(3000)', '自強', '莒光', '復興', '區間'];
@@ -704,7 +713,7 @@
         card.innerHTML = `
           <div class="train-info-sidebar">
             <span class="train-no" style="color:${themeColor};">${getTrainIcon(train.type)}${train.trainNo} 次</span>
-            <div class="badge-group"><span class="train-type-badge" style="background:${themeColor};">${train.type || '其他'}</span>${lineBadge}</div>
+            <div class="badge-group"><span class="train-type-badge" style="background:${themeColor}; color:${getBadgeTextColor(themeColor)};">${train.type || '其他'}</span>${lineBadge}</div>
             <div class="train-route">${train.route}</div>
             <div class="train-dates"><div class="train-dates-title">開行日期</div>${formatDatesWithYear(train.cleanDates, train.date_types)}</div>
             ${noteHTML}
@@ -780,7 +789,7 @@ document.addEventListener('touchmove', (e) => {
 
       popover.innerHTML = `<div style="width: 100%; text-align: center; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 4px;">本日共 ${trains.length} 班</div>` +
         `<div class="hm-popover-grid-body${trains.length > 15 ? ' is-scroll' : ''}">` +
-        trains.map(t => `<div class="hm-popover-item" style="background: ${t.color};" onclick="scrollToTrain('${t.key}')">${t.trainNo} 次</div>`).join('') +
+        trains.map(t => `<div class="hm-popover-item" style="background: ${t.color}; color: ${getBadgeTextColor(t.color)};" onclick="scrollToTrain('${t.key}')">${t.trainNo} 次</div>`).join('') +
         `</div>` + 
         `<div style="width: 100%; border-top: 1px solid var(--border-color); margin-top: 4px; padding-top: 6px; text-align: center;"><button onclick="showDayDistribution('${dateStr}', '${trainsJsonStr}')" style="background: transparent; color: var(--accent-color); border: none; font-size: 0.8rem; cursor: pointer; font-weight: bold; padding: 4px;">查看該日發車時段</button></div>`;
 
@@ -964,7 +973,7 @@ document.addEventListener('touchmove', (e) => {
     function buildHourRowsHTML(rows) {
       return rows.map(r =>
         `<div class="hm-popover-row" onclick="scrollToTrain('${r.key}')">` +
-          `<div class="hm-popover-item" style="background: ${r.color};">${r.trainNo} 次</div>` +
+          `<div class="hm-popover-item" style="background: ${r.color}; color: ${getBadgeTextColor(r.color)};">${r.trainNo} 次</div>` +
           `<span class="hm-popover-time">${r.dep}</span>` +
         `</div>`
       ).join('');
