@@ -267,11 +267,43 @@
       margin-left: auto;
       background: var(--accent-container); color: var(--accent-on-container); border: none;
       padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
       display: inline-flex; align-items: center; gap: 5px;
       transition: background 0.25s ease, color 0.25s ease, transform 0.25s var(--spring-bouncy);
     }
-    .hm-toggle-btn:hover { background: var(--accent-color); color: #121212; }
+    @media (hover: hover) and (pointer: fine) {
+      .hm-toggle-btn:hover { background: var(--accent-color); color: #121212; }
+    }
     .hm-toggle-btn:active { transform: scale(0.93); }
+    #hm-toggle-icon {
+      display: inline-block;
+      transition: transform 0.34s var(--spring-bouncy);
+    }
+    .hm-toggle-btn.is-open #hm-toggle-icon { transform: rotate(180deg); }
+    #hm-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+      pointer-events: none;
+      transition:
+        grid-template-rows 0.36s var(--spring-smooth),
+        opacity 0.28s ease,
+        margin-top 0.36s var(--spring-smooth);
+    }
+    #hm-body.active {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 12px;
+      pointer-events: auto;
+    }
+    .hm-body-inner {
+      overflow: hidden;
+      min-height: 0;
+      transform: translateY(-6px);
+      transition: transform 0.36s var(--spring-smooth);
+    }
+    #hm-body.active .hm-body-inner { transform: translateY(0); }
     
     .hm-meta { font-size: 0.76rem; color: var(--text-hint); display: block; margin-top: 0; line-height: 1.45; }
     .hm-months-container { display: flex; flex-direction: column; gap: 14px; width: 100%; }
@@ -476,9 +508,11 @@
           </button>
         </div>
       </div>
-      <div class="hm-body" id="hm-body" style="display: none; margin-top: 12px;">
-        <div class="hm-months-container" id="hm-months-container"></div>
-        <div class="hm-legend" id="hm-legend"></div>
+      <div class="hm-body" id="hm-body">
+        <div class="hm-body-inner">
+          <div class="hm-months-container" id="hm-months-container"></div>
+          <div class="hm-legend" id="hm-legend"></div>
+        </div>
       </div>
     </div>
 
@@ -838,15 +872,11 @@
 
     function toggleHeatmap() {
       const body = document.getElementById('hm-body');
+      const btn = document.getElementById('hm-toggle-btn');
       const text = document.getElementById('hm-toggle-text');
-      const icon = document.getElementById('hm-toggle-icon');
-      if (body.style.display === 'none') {
-        body.style.display = 'block';
-        text.textContent = '收合'; icon.textContent = '▲';
-      } else {
-        body.style.display = 'none';
-        text.textContent = '展開'; icon.textContent = '▼';
-      }
+      const isOpen = body.classList.toggle('active');
+      btn.classList.toggle('is-open', isOpen);
+      text.textContent = isOpen ? '收合' : '展開';
     }
 
     let currentDismissPopover = null;
