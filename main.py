@@ -300,6 +300,70 @@ def get_line_type(stops):
     """根據停靠站清單判斷經由線路"""
     station_names = [s.get("station", "") for s in stops]
 
+    # 六家線（停靠六家站）
+    if "六家" in station_names:
+        return "六家線"
+
+    # 內灣線（停靠內灣線上任一站，不含新竹、北新竹，且不停靠六家）
+    neiwan_indicators = [
+        "千甲",
+        "新莊",
+        "竹中",
+        "上員",
+        "榮華",
+        "竹東",
+        "橫山",
+        "九讚頭",
+        "合興",
+        "富貴",
+        "內灣",
+    ]
+    if any(stn in station_names for stn in neiwan_indicators) and "六家" not in station_names:
+        return "內灣線"
+
+    # 集集線（停靠集集線上任一站，不含二水）
+    jiji_indicators = [
+        "源泉",
+        "濁水",
+        "龍泉",
+        "集集",
+        "水里",
+        "車埕",
+    ]
+    if any(stn in station_names for stn in jiji_indicators):
+        return "集集線"
+
+    # 沙崙線（停靠沙崙線上任一站，不含中洲）
+    shalun_indicators = [
+        "長榮大學",
+        "沙崙",
+    ]
+    if any(stn in station_names for stn in shalun_indicators):
+        return "沙崙線"
+
+    # 平溪線與深澳線（不含三貂嶺、瑞芳；兩者皆停靠則標記為「經平溪線、深澳線」）
+    pingxi_indicators = [
+        "大華",
+        "十分",
+        "望古",
+        "嶺腳",
+        "平溪",
+        "菁桐",
+    ]
+    shenao_indicators = [
+        "海科館",
+        "八斗子",
+    ]
+    has_pingxi = any(stn in station_names for stn in pingxi_indicators)
+    has_shenao = any(stn in station_names for stn in shenao_indicators)
+
+    if has_pingxi and has_shenao:
+        return "經平溪線、深澳線"
+    if has_pingxi:
+        return "平溪線"
+    if has_shenao:
+        return "深澳線"
+
     # 海線指標站
     coast_indicators = [
         "大甲",
@@ -493,6 +557,8 @@ def fetch_single_day(date_obj, http_cache):
                 # 舊版快取的日期欄位是 MM/DD，這裡統一補成 ISO 日期
                 for cached_item in cached_results:
                     cached_item[IDX_DATE] = api_date_str
+                    if len(cached_item) > IDX_LINE_TYPE and cached_item[IDX_STOPS]:
+                        cached_item[IDX_LINE_TYPE] = get_line_type(cached_item[IDX_STOPS])
                 AUTH_FAILS[current_key_index] = 0
                 return cached_results
 
