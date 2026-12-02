@@ -206,14 +206,41 @@
         display: flex; width: 100%; background: var(--input-bg); color: var(--text-main);
         border: none; border-radius: 999px; padding: 10px 14px;
         font-size: 0.85rem; font-weight: 800; cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
         justify-content: space-between; align-items: center; margin-top: 2px;
         transition: background 0.2s ease, transform 0.2s var(--spring-bouncy);
       }
       .toggle-btn:active { transform: scale(0.97); background: var(--surface-highest); }
-      .toggle-btn .icon { font-size: 0.75rem; color: var(--accent-color); transition: transform 0.25s var(--spring-bouncy); }
-      .stops-wrapper { display: none; margin-top: 6px; padding-top: 6px; }
-      .stops-wrapper.active { display: block; }
-      .stops-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+      .toggle-btn .icon {
+        display: inline-block; font-size: 0.75rem; color: var(--accent-color);
+        transition: transform 0.34s var(--spring-bouncy);
+      }
+      .toggle-btn.is-open .icon { transform: rotate(180deg); }
+      .stops-wrapper {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        margin-top: 0;
+        padding-top: 0;
+        transition:
+          grid-template-rows 0.34s var(--spring-smooth),
+          opacity 0.26s ease,
+          margin-top 0.34s var(--spring-smooth),
+          padding-top 0.34s var(--spring-smooth);
+      }
+      .stops-wrapper.active {
+        grid-template-rows: 1fr;
+        opacity: 1;
+        margin-top: 6px;
+        padding-top: 6px;
+      }
+      .stops-grid {
+        grid-template-columns: repeat(2, 1fr); gap: 6px;
+        overflow: hidden; min-height: 0;
+        transform: translateY(-6px);
+        transition: transform 0.34s var(--spring-smooth);
+      }
+      .stops-wrapper.active .stops-grid { transform: translateY(0); }
       .stop-item { padding: 6px 10px; border-radius: 10px; font-size: 0.72rem; white-space: nowrap; gap: 4px; }
       .station-name { white-space: nowrap; }
       .time-info { font-size: 0.7rem; white-space: nowrap; }
@@ -805,9 +832,8 @@
 
     function toggleStops(wrapperId, btn) {
       const wrapper = document.getElementById(wrapperId);
-      const icon = btn.querySelector('.icon');
-      if (wrapper.classList.contains('active')) { wrapper.classList.remove('active'); icon.textContent = '▼'; }
-      else { wrapper.classList.add('active'); icon.textContent = '▲'; }
+      const isOpen = wrapper.classList.toggle('active');
+      btn.classList.toggle('is-open', isOpen);
     }
 
     function toggleHeatmap() {
