@@ -6,6 +6,9 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="google-site-verification" content="FW3x5ow3uANcbUOC-ALaYv9WSnKwWZDtKrsEpQGTUT0" />
   <title>臺鐵45天內加班或班次調整資訊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
     body {
@@ -18,7 +21,7 @@
     .time-info, .update-time { font-family: var(--font-mono); }
 
     :root {
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-sans: 'Google Sans', 'Google Sans Text', 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", sans-serif;
       --font-mono: 'Noto Sans Mono', ui-monospace, 'SFMono-Regular', 'Roboto Mono', Consolas, 'Noto Sans TC', monospace;
       /* Material Design 3 Expressive — 暖調炭黑表面層級 (Dark) */
       --bg-color: #141311; --card-bg: #1f1d1a; --text-color: #e8e2d9;
@@ -58,10 +61,12 @@
       border: none; width: 38px; height: 38px; border-radius: 14px;
       font-size: 0.85rem; cursor: pointer; font-weight: 800;
       display: flex; align-items: center; justify-content: center;
-      transition: transform 0.3s var(--spring-bouncy), border-radius 0.3s var(--spring-bouncy), background 0.25s ease;
+      transition: transform 0.3s var(--spring-bouncy), background 0.25s ease;
       box-shadow: var(--elevation-card);
     }
-    .theme-toggle-btn:hover { border-radius: 50%; transform: scale(1.06); }
+    @media (hover: hover) and (pointer: fine) {
+      .theme-toggle-btn:hover { transform: scale(1.06); }
+    }
     .theme-toggle-btn:active { transform: scale(0.9); }
 
     header {
@@ -362,7 +367,9 @@
       transition: opacity 0.25s ease, transform 0.35s var(--spring-bouncy), border-radius 0.3s var(--spring-bouncy), visibility 0.25s, color 0.25s, background 0.25s;
     }
     .back-to-top.is-visible { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
-    .back-to-top:hover { background: var(--accent-color); color: #121212; border-radius: 50%; transform: translateY(-2px) scale(1.05); }
+    @media (hover: hover) and (pointer: fine) {
+      .back-to-top:hover { background: var(--accent-color); color: #121212; transform: translateY(-2px) scale(1.05); }
+    }
     .back-to-top:active { transform: scale(0.92); }
     .back-to-top:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
     .back-to-top svg { width: 22px; height: 22px; }
