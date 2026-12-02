@@ -16,7 +16,7 @@
       margin: 0; background: var(--bg-color); color: var(--text-color);
       font-family: var(--font-sans); padding: 16px; display: flex;
       flex-direction: column; align-items: stretch;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      transition: background 0.35s var(--spring-smooth), color 0.35s var(--spring-smooth);
       overflow-x: auto;
     }
     .time-info, .update-time { font-family: var(--font-mono); }
@@ -34,8 +34,8 @@
       --input-bg: #2a2723; --input-border: rgba(255, 240, 220, 0.14);
       --surface-highest: #36322d;
       --toggle-btn-bg: #ffcf87; --toggle-btn-text: #281800;
-      --elevation-card: 0 3px 10px rgba(0, 0, 0, 0.24);
-      --elevation-pop: 0 10px 26px rgba(0, 0, 0, 0.48);
+      --elevation-card: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --elevation-pop: 0 12px 32px rgba(0, 0, 0, 0.55);
       /* M3 Expressive 物理彈簧曲線 */
       --spring-bouncy: cubic-bezier(0.34, 1.56, 0.64, 1);
       --spring-smooth: cubic-bezier(0.2, 0.0, 0.0, 1.0);
@@ -51,8 +51,8 @@
       --input-bg: #f1ede6; --input-border: rgba(60, 45, 25, 0.15);
       --surface-highest: #e6e0d6;
       --toggle-btn-bg: #2b2620; --toggle-btn-text: #f7f4ef;
-      --elevation-card: 0 3px 10px rgba(45, 35, 20, 0.06);
-      --elevation-pop: 0 10px 26px rgba(45, 35, 20, 0.16);
+      --elevation-card: 0 4px 16px rgba(45, 35, 20, 0.06);
+      --elevation-pop: 0 12px 32px rgba(45, 35, 20, 0.18);
     }
 
     .container { width: 100%; margin: 0 auto; }
@@ -63,7 +63,7 @@
       font-size: 0.85rem; cursor: pointer; font-weight: 800;
       display: flex; align-items: center; justify-content: center;
       -webkit-tap-highlight-color: transparent;
-      transition: transform 0.25s var(--spring-bouncy), background-color 0.2s ease;
+      transition: transform 0.3s var(--spring-bouncy), background 0.25s ease;
       box-shadow: var(--elevation-card);
     }
     @media (hover: hover) and (pointer: fine) {
@@ -89,11 +89,9 @@
       width: 100%; background: var(--input-bg); border: 1.5px solid transparent;
       color: var(--text-main); padding: 10px 16px; border-radius: 999px;
       font-size: 0.9rem; outline: none;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+      transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
     }
-    @media (hover: hover) and (pointer: fine) {
-      .search-input:hover { background: var(--surface-highest); }
-    }
+    .search-input:hover { background: var(--surface-highest); }
     .search-input:focus {
       background: var(--card-bg); border-color: var(--accent-color);
       box-shadow: 0 0 0 3px var(--accent-container);
@@ -105,7 +103,7 @@
       color: var(--text-muted); padding: 10px 14px; border-radius: 12px;
       font-size: 0.85rem; font-weight: 700; cursor: pointer;
       -webkit-tap-highlight-color: transparent;
-      transition: border-radius 0.28s var(--spring-smooth), background-color 0.2s ease, color 0.2s ease, transform 0.22s var(--spring-bouncy);
+      transition: border-radius 0.32s var(--spring-smooth), background 0.25s ease, color 0.25s ease, transform 0.25s var(--spring-bouncy), box-shadow 0.25s ease;
       text-align: center; white-space: nowrap;
     }
     @media (hover: hover) and (pointer: fine) {
@@ -115,21 +113,19 @@
     .sort-btn.active {
       background: var(--accent-color); border-color: var(--accent-color);
       color: #121212; font-weight: 800; border-radius: 22px;
-      box-shadow: 0 3px 10px rgba(255, 152, 0, 0.3);
+      box-shadow: 0 4px 14px rgba(255, 152, 0, 0.35);
     }
 
+    /* 下載本期車次資訊：頁面最末端、靠左的小長條膠囊按鈕 */
     .download-row { margin: 24px 0 8px; }
     .download-btn {
       display: inline-block; text-align: center; text-decoration: none; white-space: nowrap;
       background: var(--accent-container); color: var(--accent-on-container);
       border: 1px solid transparent;
       padding: 8px 16px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-      transition: background-color 0.2s ease, color 0.2s ease, transform 0.22s var(--spring-bouncy);
+      transition: background 0.25s ease, color 0.25s ease, transform 0.25s var(--spring-bouncy);
     }
-    @media (hover: hover) and (pointer: fine) {
-      .download-btn:hover { background: var(--accent-color); color: #121212; transform: translateY(-1px); }
-    }
+    .download-btn:hover { background: var(--accent-color); color: #121212; transform: translateY(-1px); }
     .download-btn:active { transform: scale(0.95); }
 
     #train-list { width: 100%; display: flex; flex-direction: column; align-items: stretch; }
@@ -138,14 +134,14 @@
       border-radius: 22px; padding: 18px 20px; margin-bottom: 16px;
       box-shadow: var(--elevation-card); display: flex; gap: 20px;
       align-items: flex-start; width: fit-content; margin-left: auto; margin-right: auto;
-      /* 跳過畫面外的卡片渲染，捲動長列表時不浪費 GPU 算力 */
+      /* 僅跳過視窗外的卡片繪製，完全不影響任何視覺與動畫 */
       content-visibility: auto;
       contain-intrinsic-size: auto 210px;
-      transition: border-color 0.25s ease, transform 0.28s var(--spring-bouncy);
+      transition: background 0.3s var(--spring-smooth), border-color 0.3s var(--spring-smooth), box-shadow 0.3s var(--spring-smooth), transform 0.3s var(--spring-bouncy);
     }
     .train-card.is-highlight {
       border-color: var(--accent-color) !important;
-      box-shadow: 0 0 0 2.5px var(--accent-color), 0 8px 22px rgba(255, 152, 0, 0.24);
+      box-shadow: 0 0 0 2.5px var(--accent-color), 0 10px 28px rgba(255, 152, 0, 0.25);
       transform: scale(1.008);
     }
     
@@ -193,26 +189,14 @@
       background: var(--input-bg); border: 1px solid transparent;
       border-radius: 12px; padding: 8px 12px; font-size: 0.85rem;
       display: flex; justify-content: space-between; align-items: center; gap: 12px; white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
     @media (hover: hover) and (pointer: fine) {
-      .stop-item { transition: background-color 0.2s ease, border-color 0.2s ease; }
       .stop-item:hover { background: var(--surface-highest); border-color: var(--border-color); }
     }
     .station-name { font-weight: 800; color: var(--text-main); white-space: nowrap; }
     .time-info { font-size: 0.76rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
     .toggle-btn { display: none; }
-
-    /* 純 GPU 合成層展開動畫（僅操作 transform 與 opacity，不觸發逐幀 Layout Reflow） */
-    @keyframes expressiveReveal {
-      from {
-        opacity: 0;
-        transform: translateY(-8px) scaleY(0.96);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scaleY(1);
-      }
-    }
 
     @media (max-width: 768px) {
       body { padding: 12px; }
@@ -230,33 +214,49 @@
         font-size: 0.85rem; font-weight: 800; cursor: pointer;
         -webkit-tap-highlight-color: transparent;
         justify-content: space-between; align-items: center; margin-top: 2px;
-        transition: background-color 0.18s ease, transform 0.2s var(--spring-bouncy);
+        transition: background 0.2s ease, transform 0.22s var(--spring-bouncy);
       }
       .toggle-btn:active { transform: scale(0.97); background: var(--surface-highest); }
       .toggle-btn .icon {
         display: inline-block; font-size: 0.75rem; color: var(--accent-color);
-        transition: transform 0.28s var(--spring-bouncy);
+        transition: transform 0.34s var(--spring-bouncy);
       }
       .toggle-btn.is-open .icon { transform: rotate(180deg); }
 
+      /* 完整保留平滑 Grid 高度撐開與微幅位移動畫 */
       .stops-wrapper {
-        display: none;
-        margin-top: 6px;
-        padding-top: 6px;
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        margin-top: 0;
+        padding-top: 0;
+        pointer-events: none;
         width: 100%;
         min-width: 0;
-        transform-origin: top center;
+        transition:
+          grid-template-rows 0.36s var(--spring-smooth),
+          opacity 0.26s ease,
+          margin-top 0.36s var(--spring-smooth),
+          padding-top 0.36s var(--spring-smooth);
       }
       .stops-wrapper.active {
-        display: block;
-        animation: expressiveReveal 0.24s var(--spring-smooth) forwards;
+        grid-template-rows: 1fr;
+        opacity: 1;
+        margin-top: 6px;
+        padding-top: 6px;
+        pointer-events: auto;
       }
       .stops-grid {
+        overflow: hidden;
+        min-height: 0;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 6px;
         width: 100%;
         min-width: 0;
+        transform: translateY(-6px);
+        transition: transform 0.36s var(--spring-smooth);
       }
+      .stops-wrapper.active .stops-grid { transform: translateY(0); }
       .stop-item {
         min-width: 0;
         padding: 6px 8px;
@@ -291,6 +291,7 @@
       border-radius: 22px; padding: 16px 20px; margin-bottom: 20px;
       width: 100%; box-sizing: border-box; box-shadow: var(--elevation-card);
       user-select: none; -webkit-user-select: none;
+      transition: background 0.35s var(--spring-smooth), border-color 0.35s var(--spring-smooth);
     }
     .hm-header { display: flex; flex-direction: column; gap: 6px; margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
     
@@ -304,7 +305,7 @@
       padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
       -webkit-tap-highlight-color: transparent;
       display: inline-flex; align-items: center; gap: 5px;
-      transition: background-color 0.2s ease, color 0.2s ease, transform 0.22s var(--spring-bouncy);
+      transition: background 0.25s ease, color 0.25s ease, transform 0.25s var(--spring-bouncy);
     }
     @media (hover: hover) and (pointer: fine) {
       .hm-toggle-btn:hover { background: var(--accent-color); color: #121212; }
@@ -312,21 +313,33 @@
     .hm-toggle-btn:active { transform: scale(0.93); }
     #hm-toggle-icon {
       display: inline-block;
-      transition: transform 0.28s var(--spring-bouncy);
+      transition: transform 0.34s var(--spring-bouncy);
     }
     .hm-toggle-btn.is-open #hm-toggle-icon { transform: rotate(180deg); }
-
-    /* 熱點日曆同樣採用純 GPU 合成層展開，避免展開瞬間重排整頁 */
     #hm-body {
-      display: none;
-      margin-top: 12px;
-      transform-origin: top center;
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+      pointer-events: none;
+      transition:
+        grid-template-rows 0.36s var(--spring-smooth),
+        opacity 0.28s ease,
+        margin-top 0.36s var(--spring-smooth);
     }
     #hm-body.active {
-      display: block;
-      animation: expressiveReveal 0.26s var(--spring-smooth) forwards;
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 12px;
+      pointer-events: auto;
     }
-    .hm-body-inner { min-height: 0; }
+    .hm-body-inner {
+      overflow: hidden;
+      min-height: 0;
+      transform: translateY(-6px);
+      transition: transform 0.36s var(--spring-smooth);
+    }
+    #hm-body.active .hm-body-inner { transform: translateY(0); }
     
     .hm-meta { font-size: 0.76rem; color: var(--text-hint); display: block; margin-top: 0; line-height: 1.45; }
     .hm-months-container { display: flex; flex-direction: column; gap: 14px; width: 100%; }
@@ -346,7 +359,7 @@
       align-items: center; justify-content: center; box-sizing: border-box;
       font-family: var(--font-mono); padding: 2px; background: transparent;
       border: 1px solid transparent; position: relative;
-      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.25s var(--spring-bouncy), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .hm-cell.empty { background: transparent; border: 1px solid transparent; visibility: hidden; pointer-events: none; }
     .hm-today-badge {
@@ -361,14 +374,11 @@
       margin: 1px 0 2px; line-height: 1.4;
     }
     .hm-num { font-size: 0.8rem; font-weight: 800; line-height: 1; color: var(--text-hint); }
-    .hm-cell.has-trains {
-      cursor: pointer; background: var(--card-bg); border-color: var(--border-color);
-      transition: transform 0.2s var(--spring-bouncy), border-color 0.2s ease;
-    }
+    .hm-cell.has-trains { cursor: pointer; background: var(--card-bg); border-color: var(--border-color); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
     @media (hover: hover) and (pointer: fine) {
-      .hm-cell.has-trains:hover { transform: translateY(-2px) scale(1.03); border-color: var(--accent-color); }
+      .hm-cell.has-trains:hover { transform: translateY(-2px) scale(1.03); border-color: var(--accent-color); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22); }
     }
-    .hm-cell.has-trains:active { transform: scale(0.92); border-color: var(--accent-color); }
+    .hm-cell.has-trains:active { transform: scale(0.92); }
     .hm-cell.has-trains .hm-num { color: var(--text-main); }
     .hm-bars { display: flex; gap: 2px; margin-top: 4px; height: 3.5px; width: 100%; max-width: 28px; justify-content: center; }
     .hm-bar { flex: 1; height: 100%; border-radius: 999px; }
@@ -381,15 +391,14 @@
       border: 1.5px solid var(--accent-color); border-radius: 18px; padding: 10px;
       box-shadow: var(--elevation-pop); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
       width: auto; max-width: 266px; opacity: 0; transform: translateY(6px) scale(0.92);
-      transition: opacity 0.18s ease, transform 0.26s var(--spring-bouncy), visibility 0.18s;
+      transition: opacity 0.2s ease, transform 0.32s var(--spring-bouncy), visibility 0.2s;
       visibility: hidden; pointer-events: none;
     }
     .hm-popover.is-visible { opacity: 1; transform: translateY(0) scale(1); visibility: visible; pointer-events: auto; }
     .hm-popover-item {
       font-size: 0.85rem; font-weight: 800; color: #ffffff; padding: 5px 10px; border-radius: 999px;
       cursor: pointer; text-align: center;
-      -webkit-tap-highlight-color: transparent;
-      transition: transform 0.2s var(--spring-bouncy);
+      transition: filter 0.2s, transform 0.22s var(--spring-bouncy);
       min-width: 0; width: 100%; box-sizing: border-box;
       display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
     }
@@ -414,7 +423,7 @@
     .hm-popover-row {
       display: flex; align-items: center; justify-content: space-between;
       gap: 14px; cursor: pointer; border-radius: 999px; padding: 2px 6px 2px 2px;
-      -webkit-tap-highlight-color: transparent;
+      transition: background 0.2s ease;
     }
     @media (hover: hover) and (pointer: fine) {
       .hm-popover-row:hover { background: var(--input-bg); }
@@ -433,8 +442,8 @@
       transform: translate(-50%, -160%) scale(0.92); opacity: 0; visibility: hidden;
       display: flex; align-items: center; gap: 2px; max-width: calc(100vw - 24px);
       background: var(--accent-color); color: #121212; border-radius: 999px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-      transition: transform 0.36s var(--spring-bouncy), opacity 0.22s ease, visibility 0.22s;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transition: transform 0.42s var(--spring-bouncy), opacity 0.25s ease, visibility 0.25s;
     }
     .update-banner.is-visible { transform: translate(-50%, 0) scale(1); opacity: 1; visibility: visible; }
     .update-banner button {
@@ -444,26 +453,26 @@
     .update-banner-main { padding-left: 16px !important; }
     .update-banner-close { padding-right: 14px !important; opacity: 0.75; }
 
-    /* 回頂端按鈕：M3 Expressive FAB 圓角矩形，實心 Tonal 容器兼顧質感與捲動效能 */
+    /* 回頂端按鈕：M3 Expressive FAB 圓角矩形，完整保留毛玻璃效果 */
     .back-to-top {
       position: fixed; z-index: 8500;
       right: calc(env(safe-area-inset-right, 0px) + 16px);
       bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
       width: 48px; height: 48px; border-radius: 16px;
       display: flex; align-items: center; justify-content: center;
-      background: var(--surface-highest); color: var(--accent-color);
+      background: var(--accent-container); color: var(--accent-on-container);
       border: 1.5px solid var(--border-color);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
       box-shadow: var(--elevation-pop);
       cursor: pointer; padding: 0;
-      -webkit-tap-highlight-color: transparent;
       opacity: 0; visibility: hidden; transform: translateY(16px) scale(0.85);
-      transition: opacity 0.22s ease, transform 0.3s var(--spring-bouncy), visibility 0.22s, color 0.2s, background-color 0.2s;
+      transition: opacity 0.25s ease, transform 0.35s var(--spring-bouncy), border-radius 0.3s var(--spring-bouncy), visibility 0.25s, color 0.25s, background 0.25s;
     }
     .back-to-top.is-visible { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
     @media (hover: hover) and (pointer: fine) {
       .back-to-top:hover { background: var(--accent-color); color: #121212; transform: translateY(-2px) scale(1.05); }
     }
-    .back-to-top:active { transform: scale(0.92); background: var(--accent-color); color: #121212; }
+    .back-to-top:active { transform: scale(0.92); }
     .back-to-top:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
     .back-to-top svg { width: 22px; height: 22px; }
 
@@ -475,13 +484,12 @@
       border-radius: 11px; text-align: center; padding: 8px 0;
       font-size: 0.75rem; display: flex; flex-direction: column;
       align-items: center; justify-content: center; gap: 4px;
-      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.25s var(--spring-bouncy), filter 0.2s ease, box-shadow 0.2s ease;
     }
     .hour-cell.has-data {
       background: var(--accent-color); border-color: var(--accent-color);
-      color: #121212; font-weight: 800; box-shadow: 0 3px 8px rgba(255, 152, 0, 0.25);
+      color: #121212; font-weight: 800; box-shadow: 0 4px 12px rgba(255, 152, 0, 0.28);
       cursor: pointer;
-      transition: transform 0.2s var(--spring-bouncy);
     }
     @media (hover: hover) and (pointer: fine) {
       .hour-cell.has-data:hover { filter: brightness(1.08); transform: translateY(-2px) scale(1.04); }
@@ -564,7 +572,7 @@
           <button type="button" class="hm-toggle-btn" onclick="closeTimeDist()">✕ 關閉</button>
         </div>
       </div>
-      <div class="hm-body active" id="time-dist-body"></div>
+      <div class="hm-body" id="time-dist-body" style="display: block; opacity: 1; pointer-events: auto;"></div>
     </div>
 
     <main id="train-list">
