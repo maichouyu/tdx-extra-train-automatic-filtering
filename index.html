@@ -58,13 +58,34 @@
     .container { width: 100%; margin: 0 auto; }
     .top-controls { display: flex; justify-content: flex-end; margin-bottom: -4px; width: 100%; }
     .theme-toggle-btn {
-      background: var(--toggle-btn-bg); color: var(--toggle-btn-text);
-      border: none; width: 38px; height: 38px; border-radius: 14px;
+      position: relative;
+      background: transparent;
+      color: var(--toggle-btn-text);
+      border: none; width: 38px; height: 38px;
       font-size: 0.85rem; cursor: pointer; font-weight: 800;
       display: flex; align-items: center; justify-content: center;
       -webkit-tap-highlight-color: transparent;
-      transition: transform 0.3s var(--spring-bouncy), background 0.25s ease;
+      transition: transform 0.25s var(--spring-bouncy), color 0.25s ease;
+      --btn-rot: 0deg;
+    }
+    /* 獨立的圓角方形底層，負責順時針旋轉 90 度，不影響文字方向 */
+    .theme-toggle-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background: var(--toggle-btn-bg);
       box-shadow: var(--elevation-card);
+      transform: rotate(var(--btn-rot));
+      transition: transform 0.42s var(--spring-bouncy), background-color 0.25s ease;
+      z-index: 0;
+    }
+    .theme-toggle-btn.no-anim::before {
+      transition: none;
+    }
+    .theme-toggle-btn span {
+      position: relative;
+      z-index: 1;
     }
     @media (hover: hover) and (pointer: fine) {
       .theme-toggle-btn:hover { transform: scale(1.06); }
@@ -134,7 +155,6 @@
       border-radius: 22px; padding: 18px 20px; margin-bottom: 16px;
       box-shadow: var(--elevation-card); display: flex; gap: 20px;
       align-items: flex-start; width: fit-content; margin-left: auto; margin-right: auto;
-      /* 僅跳過視窗外的卡片繪製，完全不影響任何視覺與動畫 */
       content-visibility: auto;
       contain-intrinsic-size: auto 210px;
       transition: background 0.3s var(--spring-smooth), border-color 0.3s var(--spring-smooth), box-shadow 0.3s var(--spring-smooth), transform 0.3s var(--spring-bouncy);
@@ -223,7 +243,6 @@
       }
       .toggle-btn.is-open .icon { transform: rotate(180deg); }
 
-      /* 完整保留平滑 Grid 高度撐開與微幅位移動畫 */
       .stops-wrapper {
         display: grid;
         grid-template-rows: 0fr;
@@ -504,7 +523,7 @@
 
   <div class="container" id="main-container">
     <div class="top-controls" id="top-controls">
-      <button type="button" id="themeToggle" class="theme-toggle-btn" onclick="toggleTheme()">淺</button>
+      <button type="button" id="themeToggle" class="theme-toggle-btn" onclick="toggleTheme()"><span>淺</span></button>
     </div>
 
     <header id="main-header">
@@ -602,11 +621,27 @@
     let cachedTrains = [];
     let currentSortType = 'date-first';
     const THEME_KEY = 'calculator-theme';
+    let themeRotation = 0;
+    let themeInitialized = false;
 
     function applyTheme(isLight) {
       document.body.classList.toggle('light-mode', isLight);
       const btn = document.getElementById('themeToggle');
-      if (btn) btn.innerText = isLight ? '深' : '淺';
+      if (!btn) return;
+
+      const targetParity = isLight ? 1 : 0; // 「淺」(暗色模式)=偶數倍90度，「深」(亮色模式)=奇數倍90度
+      if (!themeInitialized) {
+        themeRotation = targetParity * 90;
+        btn.classList.add('no-anim');
+        btn.style.setProperty('--btn-rot', `${themeRotation}deg`);
+        requestAnimationFrame(() => btn.classList.remove('no-anim'));
+        themeInitialized = true;
+      } else if ((themeRotation / 90) % 2 !== targetParity) {
+        themeRotation += 90; // 每次切換固定 +90deg，確保永遠順時針旋轉
+        btn.style.setProperty('--btn-rot', `${themeRotation}deg`);
+      }
+
+      btn.innerHTML = `<span>${isLight ? '深' : '淺'}</span>`;
     }
 
     function getSystemThemeSupport() {
