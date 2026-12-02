@@ -97,19 +97,22 @@
     }
 
     .sort-btn-group { display: flex; gap: 8px; width: 100%; }
-    /* M3 Expressive Shape Morph：未選中為圓角矩形，選中時彈跳形變成全膠囊 */
+    /* M3 Expressive Shape Morph：用貼合按鈕半高(22px)的膠囊半徑與 12px 圓角對齊，避免 999px 造成前 98% 無變化、最後 2% 瞬間跳變 */
     .sort-btn {
       flex: 1; background: var(--input-bg); border: 1.5px solid transparent;
-      color: var(--text-muted); padding: 10px 14px; border-radius: 14px;
+      color: var(--text-muted); padding: 10px 14px; border-radius: 12px;
       font-size: 0.85rem; font-weight: 700; cursor: pointer;
-      transition: border-radius 0.35s var(--spring-bouncy), background 0.25s ease, color 0.25s ease, transform 0.25s var(--spring-bouncy), box-shadow 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+      transition: border-radius 0.32s var(--spring-smooth), background 0.25s ease, color 0.25s ease, transform 0.25s var(--spring-bouncy), box-shadow 0.25s ease;
       text-align: center; white-space: nowrap;
     }
-    .sort-btn:hover { background: var(--surface-highest); color: var(--text-main); }
+    @media (hover: hover) and (pointer: fine) {
+      .sort-btn:hover { background: var(--surface-highest); color: var(--text-main); }
+    }
     .sort-btn:active { transform: scale(0.95); }
     .sort-btn.active {
       background: var(--accent-color); border-color: var(--accent-color);
-      color: #121212; font-weight: 800; border-radius: 999px;
+      color: #121212; font-weight: 800; border-radius: 22px;
       box-shadow: 0 4px 14px rgba(255, 152, 0, 0.35);
     }
 
