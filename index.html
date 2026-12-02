@@ -16,7 +16,7 @@
       margin: 0; background: var(--bg-color); color: var(--text-color);
       font-family: var(--font-sans); padding: 16px; display: flex;
       flex-direction: column; align-items: stretch;
-      transition: background 0.35s var(--spring-smooth), color 0.35s var(--spring-smooth);
+      transition: background-color 0.25s ease, color 0.25s ease;
       overflow-x: auto;
     }
     .time-info, .update-time { font-family: var(--font-mono); }
@@ -34,8 +34,8 @@
       --input-bg: #2a2723; --input-border: rgba(255, 240, 220, 0.14);
       --surface-highest: #36322d;
       --toggle-btn-bg: #ffcf87; --toggle-btn-text: #281800;
-      --elevation-card: 0 4px 16px rgba(0, 0, 0, 0.28);
-      --elevation-pop: 0 12px 32px rgba(0, 0, 0, 0.55);
+      --elevation-card: 0 3px 10px rgba(0, 0, 0, 0.24);
+      --elevation-pop: 0 10px 26px rgba(0, 0, 0, 0.48);
       /* M3 Expressive 物理彈簧曲線 */
       --spring-bouncy: cubic-bezier(0.34, 1.56, 0.64, 1);
       --spring-smooth: cubic-bezier(0.2, 0.0, 0.0, 1.0);
@@ -51,8 +51,8 @@
       --input-bg: #f1ede6; --input-border: rgba(60, 45, 25, 0.15);
       --surface-highest: #e6e0d6;
       --toggle-btn-bg: #2b2620; --toggle-btn-text: #f7f4ef;
-      --elevation-card: 0 4px 16px rgba(45, 35, 20, 0.06);
-      --elevation-pop: 0 12px 32px rgba(45, 35, 20, 0.18);
+      --elevation-card: 0 3px 10px rgba(45, 35, 20, 0.06);
+      --elevation-pop: 0 10px 26px rgba(45, 35, 20, 0.16);
     }
 
     .container { width: 100%; margin: 0 auto; }
@@ -62,7 +62,8 @@
       border: none; width: 38px; height: 38px; border-radius: 14px;
       font-size: 0.85rem; cursor: pointer; font-weight: 800;
       display: flex; align-items: center; justify-content: center;
-      transition: transform 0.3s var(--spring-bouncy), background 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.25s var(--spring-bouncy), background-color 0.2s ease;
       box-shadow: var(--elevation-card);
     }
     @media (hover: hover) and (pointer: fine) {
@@ -88,22 +89,23 @@
       width: 100%; background: var(--input-bg); border: 1.5px solid transparent;
       color: var(--text-main); padding: 10px 16px; border-radius: 999px;
       font-size: 0.9rem; outline: none;
-      transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
-    .search-input:hover { background: var(--surface-highest); }
+    @media (hover: hover) and (pointer: fine) {
+      .search-input:hover { background: var(--surface-highest); }
+    }
     .search-input:focus {
       background: var(--card-bg); border-color: var(--accent-color);
       box-shadow: 0 0 0 3px var(--accent-container);
     }
 
     .sort-btn-group { display: flex; gap: 8px; width: 100%; }
-    /* M3 Expressive Shape Morph：用貼合按鈕半高(22px)的膠囊半徑與 12px 圓角對齊，避免 999px 造成前 98% 無變化、最後 2% 瞬間跳變 */
     .sort-btn {
       flex: 1; background: var(--input-bg); border: 1.5px solid transparent;
       color: var(--text-muted); padding: 10px 14px; border-radius: 12px;
       font-size: 0.85rem; font-weight: 700; cursor: pointer;
       -webkit-tap-highlight-color: transparent;
-      transition: border-radius 0.32s var(--spring-smooth), background 0.25s ease, color 0.25s ease, transform 0.25s var(--spring-bouncy), box-shadow 0.25s ease;
+      transition: border-radius 0.28s var(--spring-smooth), background-color 0.2s ease, color 0.2s ease, transform 0.22s var(--spring-bouncy);
       text-align: center; white-space: nowrap;
     }
     @media (hover: hover) and (pointer: fine) {
@@ -113,19 +115,21 @@
     .sort-btn.active {
       background: var(--accent-color); border-color: var(--accent-color);
       color: #121212; font-weight: 800; border-radius: 22px;
-      box-shadow: 0 4px 14px rgba(255, 152, 0, 0.35);
+      box-shadow: 0 3px 10px rgba(255, 152, 0, 0.3);
     }
 
-    /* 下載本期車次資訊：頁面最末端、靠左的小長條膠囊按鈕 */
     .download-row { margin: 24px 0 8px; }
     .download-btn {
       display: inline-block; text-align: center; text-decoration: none; white-space: nowrap;
       background: var(--accent-container); color: var(--accent-on-container);
       border: 1px solid transparent;
       padding: 8px 16px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; cursor: pointer;
-      transition: background 0.25s ease, color 0.25s ease, transform 0.25s var(--spring-bouncy);
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.22s var(--spring-bouncy);
     }
-    .download-btn:hover { background: var(--accent-color); color: #121212; transform: translateY(-1px); }
+    @media (hover: hover) and (pointer: fine) {
+      .download-btn:hover { background: var(--accent-color); color: #121212; transform: translateY(-1px); }
+    }
     .download-btn:active { transform: scale(0.95); }
 
     #train-list { width: 100%; display: flex; flex-direction: column; align-items: stretch; }
@@ -134,13 +138,14 @@
       border-radius: 22px; padding: 18px 20px; margin-bottom: 16px;
       box-shadow: var(--elevation-card); display: flex; gap: 20px;
       align-items: flex-start; width: fit-content; margin-left: auto; margin-right: auto;
-      transition: background 0.3s var(--spring-smooth), border-color 0.3s var(--spring-smooth), box-shadow 0.3s var(--spring-smooth), transform 0.3s var(--spring-bouncy);
+      /* 跳過畫面外的卡片渲染，捲動長列表時不浪費 GPU 算力 */
+      content-visibility: auto;
+      contain-intrinsic-size: auto 210px;
+      transition: border-color 0.25s ease, transform 0.28s var(--spring-bouncy);
     }
-    /* 定位車次時的高亮：用 class 疊加，不去改卡片的行內樣式，
-       所以左側的車種色條拿掉 class 後會自然恢復，不會被清成預設灰色 */
     .train-card.is-highlight {
       border-color: var(--accent-color) !important;
-      box-shadow: 0 0 0 2.5px var(--accent-color), 0 10px 28px rgba(255, 152, 0, 0.25);
+      box-shadow: 0 0 0 2.5px var(--accent-color), 0 8px 22px rgba(255, 152, 0, 0.24);
       transform: scale(1.008);
     }
     
@@ -158,7 +163,6 @@
       display: inline-flex; align-items: center; gap: 6px;
       padding: 4px 11px; font-size: 0.78rem; font-weight: 800; line-height: 1.3;
     }
-    /* M3 Expressive 形狀語意分化：車種用全膠囊、路線用圓角矩形 */
     .train-type-badge { border-radius: 999px; color: #ffffff; }
     .line-type-badge { border-radius: 8px; background: var(--surface-highest); color: var(--text-main); }
     .train-no-icon {
@@ -189,18 +193,36 @@
       background: var(--input-bg); border: 1px solid transparent;
       border-radius: 12px; padding: 8px 12px; font-size: 0.85rem;
       display: flex; justify-content: space-between; align-items: center; gap: 12px; white-space: nowrap;
-      transition: background 0.2s ease, border-color 0.2s ease;
     }
-    .stop-item:hover { background: var(--surface-highest); border-color: var(--border-color); }
+    @media (hover: hover) and (pointer: fine) {
+      .stop-item { transition: background-color 0.2s ease, border-color 0.2s ease; }
+      .stop-item:hover { background: var(--surface-highest); border-color: var(--border-color); }
+    }
     .station-name { font-weight: 800; color: var(--text-main); white-space: nowrap; }
     .time-info { font-size: 0.76rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
     .toggle-btn { display: none; }
+
+    /* 純 GPU 合成層展開動畫（僅操作 transform 與 opacity，不觸發逐幀 Layout Reflow） */
+    @keyframes expressiveReveal {
+      from {
+        opacity: 0;
+        transform: translateY(-8px) scaleY(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scaleY(1);
+      }
+    }
 
     @media (max-width: 768px) {
       body { padding: 12px; }
       .container, header, .filter-bar { width: 100% !important; min-width: 100%; }
       header, .filter-bar { flex-direction: column; align-items: stretch; }
-      .train-card { width: 100% !important; flex-direction: column; align-items: stretch; gap: 12px; padding: 16px; border-radius: 20px; margin-left: 0 !important; margin-right: 0 !important; }
+      .train-card {
+        width: 100% !important; flex-direction: column; align-items: stretch;
+        gap: 12px; padding: 16px; border-radius: 20px;
+        margin-left: 0 !important; margin-right: 0 !important;
+      }
       .train-info-sidebar { width: 100%; min-width: 0; border-right: none; border-bottom: 1px dashed var(--border-color); padding-right: 0; padding-bottom: 12px; }
       .toggle-btn {
         display: flex; width: 100%; background: var(--input-bg); color: var(--text-main);
@@ -208,46 +230,33 @@
         font-size: 0.85rem; font-weight: 800; cursor: pointer;
         -webkit-tap-highlight-color: transparent;
         justify-content: space-between; align-items: center; margin-top: 2px;
-        transition: background 0.2s ease, transform 0.2s var(--spring-bouncy);
+        transition: background-color 0.18s ease, transform 0.2s var(--spring-bouncy);
       }
       .toggle-btn:active { transform: scale(0.97); background: var(--surface-highest); }
       .toggle-btn .icon {
         display: inline-block; font-size: 0.75rem; color: var(--accent-color);
-        transition: transform 0.34s var(--spring-bouncy);
+        transition: transform 0.28s var(--spring-bouncy);
       }
       .toggle-btn.is-open .icon { transform: rotate(180deg); }
+
       .stops-wrapper {
-        display: grid;
-        grid-template-rows: 0fr;
-        opacity: 0;
-        margin-top: 0;
-        padding-top: 0;
-        width: 100%;
-        min-width: 0;
-        transition:
-          grid-template-rows 0.34s var(--spring-smooth),
-          opacity 0.26s ease,
-          margin-top 0.34s var(--spring-smooth),
-          padding-top 0.34s var(--spring-smooth);
-      }
-      .stops-wrapper.active {
-        grid-template-rows: 1fr;
-        opacity: 1;
+        display: none;
         margin-top: 6px;
         padding-top: 6px;
+        width: 100%;
+        min-width: 0;
+        transform-origin: top center;
       }
-      /* 做法 B：鎖定雙欄軌道寬度為 minmax(0, 1fr)，防止窄螢幕被文字撑破卡片 */
+      .stops-wrapper.active {
+        display: block;
+        animation: expressiveReveal 0.24s var(--spring-smooth) forwards;
+      }
       .stops-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 6px;
         width: 100%;
         min-width: 0;
-        overflow: hidden;
-        min-height: 0;
-        transform: translateY(-6px);
-        transition: transform 0.34s var(--spring-smooth);
       }
-      .stops-wrapper.active .stops-grid { transform: translateY(0); }
       .stop-item {
         min-width: 0;
         padding: 6px 8px;
@@ -282,23 +291,20 @@
       border-radius: 22px; padding: 16px 20px; margin-bottom: 20px;
       width: 100%; box-sizing: border-box; box-shadow: var(--elevation-card);
       user-select: none; -webkit-user-select: none;
-      transition: background 0.35s var(--spring-smooth), border-color 0.35s var(--spring-smooth);
     }
     .hm-header { display: flex; flex-direction: column; gap: 6px; margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
     
-    /* 標題與按鈕的排版 */
     .hm-header-main { display: flex; justify-content: space-between; align-items: flex-start; width: 100%; gap: 10px; flex-wrap: wrap; }
     .hm-title-group { display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
     .hm-title { display: flex; align-items: center; gap: 6px; font-size: 1rem; font-weight: 900; color: var(--accent-color); letter-spacing: -0.01em; }
     
-    /* 將按鈕推到最右邊，採 M3 Expressive Tonal Pill */
     .hm-toggle-btn {
       margin-left: auto;
       background: var(--accent-container); color: var(--accent-on-container); border: none;
       padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
       -webkit-tap-highlight-color: transparent;
       display: inline-flex; align-items: center; gap: 5px;
-      transition: background 0.25s ease, color 0.25s ease, transform 0.25s var(--spring-bouncy);
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.22s var(--spring-bouncy);
     }
     @media (hover: hover) and (pointer: fine) {
       .hm-toggle-btn:hover { background: var(--accent-color); color: #121212; }
@@ -306,33 +312,21 @@
     .hm-toggle-btn:active { transform: scale(0.93); }
     #hm-toggle-icon {
       display: inline-block;
-      transition: transform 0.34s var(--spring-bouncy);
+      transition: transform 0.28s var(--spring-bouncy);
     }
     .hm-toggle-btn.is-open #hm-toggle-icon { transform: rotate(180deg); }
+
+    /* 熱點日曆同樣採用純 GPU 合成層展開，避免展開瞬間重排整頁 */
     #hm-body {
-      display: grid;
-      grid-template-rows: 0fr;
-      opacity: 0;
-      margin-top: 0;
-      pointer-events: none;
-      transition:
-        grid-template-rows 0.36s var(--spring-smooth),
-        opacity 0.28s ease,
-        margin-top 0.36s var(--spring-smooth);
+      display: none;
+      margin-top: 12px;
+      transform-origin: top center;
     }
     #hm-body.active {
-      grid-template-rows: 1fr;
-      opacity: 1;
-      margin-top: 12px;
-      pointer-events: auto;
+      display: block;
+      animation: expressiveReveal 0.26s var(--spring-smooth) forwards;
     }
-    .hm-body-inner {
-      overflow: hidden;
-      min-height: 0;
-      transform: translateY(-6px);
-      transition: transform 0.36s var(--spring-smooth);
-    }
-    #hm-body.active .hm-body-inner { transform: translateY(0); }
+    .hm-body-inner { min-height: 0; }
     
     .hm-meta { font-size: 0.76rem; color: var(--text-hint); display: block; margin-top: 0; line-height: 1.45; }
     .hm-months-container { display: flex; flex-direction: column; gap: 14px; width: 100%; }
@@ -352,26 +346,29 @@
       align-items: center; justify-content: center; box-sizing: border-box;
       font-family: var(--font-mono); padding: 2px; background: transparent;
       border: 1px solid transparent; position: relative;
-      transition: transform 0.25s var(--spring-bouncy), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
     }
     .hm-cell.empty { background: transparent; border: 1px solid transparent; visibility: hidden; pointer-events: none; }
-    /* 今天：右上角小「今」膠囊標記 */
     .hm-today-badge {
       position: absolute; top: -6px; right: -4px; z-index: 1;
       font-family: var(--font-sans); font-size: 0.52rem; font-weight: 900; line-height: 1;
       padding: 2px 5px; border-radius: 999px; background: var(--accent-color); color: #121212;
       box-shadow: 0 0 0 2px var(--card-bg); pointer-events: none;
     }
-    /* 今日班數（標題與說明文字之間，Expressive 資訊膠囊） */
     .hm-today-note {
       font-size: 0.8rem; font-weight: 800; color: var(--accent-on-container);
       background: var(--accent-container); padding: 3px 10px; border-radius: 999px;
       margin: 1px 0 2px; line-height: 1.4;
     }
     .hm-num { font-size: 0.8rem; font-weight: 800; line-height: 1; color: var(--text-hint); }
-    .hm-cell.has-trains { cursor: pointer; background: var(--card-bg); border-color: var(--border-color); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
-    .hm-cell.has-trains:hover { transform: translateY(-2px) scale(1.03); border-color: var(--accent-color); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22); }
-    .hm-cell.has-trains:active { transform: scale(0.92); }
+    .hm-cell.has-trains {
+      cursor: pointer; background: var(--card-bg); border-color: var(--border-color);
+      transition: transform 0.2s var(--spring-bouncy), border-color 0.2s ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .hm-cell.has-trains:hover { transform: translateY(-2px) scale(1.03); border-color: var(--accent-color); }
+    }
+    .hm-cell.has-trains:active { transform: scale(0.92); border-color: var(--accent-color); }
     .hm-cell.has-trains .hm-num { color: var(--text-main); }
     .hm-bars { display: flex; gap: 2px; margin-top: 4px; height: 3.5px; width: 100%; max-width: 28px; justify-content: center; }
     .hm-bar { flex: 1; height: 100%; border-radius: 999px; }
@@ -384,24 +381,26 @@
       border: 1.5px solid var(--accent-color); border-radius: 18px; padding: 10px;
       box-shadow: var(--elevation-pop); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
       width: auto; max-width: 266px; opacity: 0; transform: translateY(6px) scale(0.92);
-      transition: opacity 0.2s ease, transform 0.32s var(--spring-bouncy), visibility 0.2s;
+      transition: opacity 0.18s ease, transform 0.26s var(--spring-bouncy), visibility 0.18s;
       visibility: hidden; pointer-events: none;
     }
     .hm-popover.is-visible { opacity: 1; transform: translateY(0) scale(1); visibility: visible; pointer-events: auto; }
     .hm-popover-item {
       font-size: 0.85rem; font-weight: 800; color: #ffffff; padding: 5px 10px; border-radius: 999px;
       cursor: pointer; text-align: center;
-      transition: filter 0.2s, transform 0.22s var(--spring-bouncy);
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.2s var(--spring-bouncy);
       min-width: 0; width: 100%; box-sizing: border-box;
       display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
     }
-    .hm-popover-item:hover { filter: brightness(1.15); transform: scale(1.06); }
+    @media (hover: hover) and (pointer: fine) {
+      .hm-popover-item:hover { filter: brightness(1.15); transform: scale(1.06); }
+    }
     .hm-popover-item:active { transform: scale(0.94); }
     .hm-popover > div:not(.hm-popover-item):not(.hm-popover-row) { grid-column: 1 / -1; }
     .hm-popover-grid-body { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; min-height: 0; }
     .hm-popover-grid-body.is-scroll { max-height: 200px; overflow-y: auto; padding-right: 4px; overscroll-behavior: contain; }
 
-    /* 發車時段的車次清單：車次上下排列，右側顯示發車時間 */
     .hm-popover.hm-popover--list {
       display: flex; flex-direction: column; flex-wrap: nowrap; gap: 5px; justify-content: flex-start;
       min-width: 196px; max-width: 266px;
@@ -415,9 +414,11 @@
     .hm-popover-row {
       display: flex; align-items: center; justify-content: space-between;
       gap: 14px; cursor: pointer; border-radius: 999px; padding: 2px 6px 2px 2px;
-      transition: background 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
     }
-    .hm-popover-row:hover { background: var(--input-bg); }
+    @media (hover: hover) and (pointer: fine) {
+      .hm-popover-row:hover { background: var(--input-bg); }
+    }
     .hm-popover-row .hm-popover-item { min-width: 84px; }
     .hm-popover-time {
       font-family: var(--font-mono); font-variant-numeric: tabular-nums;
@@ -432,8 +433,8 @@
       transform: translate(-50%, -160%) scale(0.92); opacity: 0; visibility: hidden;
       display: flex; align-items: center; gap: 2px; max-width: calc(100vw - 24px);
       background: var(--accent-color); color: #121212; border-radius: 999px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      transition: transform 0.42s var(--spring-bouncy), opacity 0.25s ease, visibility 0.25s;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      transition: transform 0.36s var(--spring-bouncy), opacity 0.22s ease, visibility 0.22s;
     }
     .update-banner.is-visible { transform: translate(-50%, 0) scale(1); opacity: 1; visibility: visible; }
     .update-banner button {
@@ -443,26 +444,26 @@
     .update-banner-main { padding-left: 16px !important; }
     .update-banner-close { padding-right: 14px !important; opacity: 0.75; }
 
-    /* 回頂端按鈕：M3 Expressive FAB 圓角矩形，彈簧進場 */
+    /* 回頂端按鈕：M3 Expressive FAB 圓角矩形，實心 Tonal 容器兼顧質感與捲動效能 */
     .back-to-top {
       position: fixed; z-index: 8500;
       right: calc(env(safe-area-inset-right, 0px) + 16px);
       bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
       width: 48px; height: 48px; border-radius: 16px;
       display: flex; align-items: center; justify-content: center;
-      background: var(--accent-container); color: var(--accent-on-container);
+      background: var(--surface-highest); color: var(--accent-color);
       border: 1.5px solid var(--border-color);
-      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
       box-shadow: var(--elevation-pop);
       cursor: pointer; padding: 0;
+      -webkit-tap-highlight-color: transparent;
       opacity: 0; visibility: hidden; transform: translateY(16px) scale(0.85);
-      transition: opacity 0.25s ease, transform 0.35s var(--spring-bouncy), border-radius 0.3s var(--spring-bouncy), visibility 0.25s, color 0.25s, background 0.25s;
+      transition: opacity 0.22s ease, transform 0.3s var(--spring-bouncy), visibility 0.22s, color 0.2s, background-color 0.2s;
     }
     .back-to-top.is-visible { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
     @media (hover: hover) and (pointer: fine) {
       .back-to-top:hover { background: var(--accent-color); color: #121212; transform: translateY(-2px) scale(1.05); }
     }
-    .back-to-top:active { transform: scale(0.92); }
+    .back-to-top:active { transform: scale(0.92); background: var(--accent-color); color: #121212; }
     .back-to-top:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
     .back-to-top svg { width: 22px; height: 22px; }
 
@@ -474,14 +475,17 @@
       border-radius: 11px; text-align: center; padding: 8px 0;
       font-size: 0.75rem; display: flex; flex-direction: column;
       align-items: center; justify-content: center; gap: 4px;
-      transition: transform 0.25s var(--spring-bouncy), filter 0.2s ease, box-shadow 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
     }
     .hour-cell.has-data {
       background: var(--accent-color); border-color: var(--accent-color);
-      color: #121212; font-weight: 800; box-shadow: 0 4px 12px rgba(255, 152, 0, 0.28);
+      color: #121212; font-weight: 800; box-shadow: 0 3px 8px rgba(255, 152, 0, 0.25);
       cursor: pointer;
+      transition: transform 0.2s var(--spring-bouncy);
     }
-    .hour-cell.has-data:hover { filter: brightness(1.08); transform: translateY(-2px) scale(1.04); }
+    @media (hover: hover) and (pointer: fine) {
+      .hour-cell.has-data:hover { filter: brightness(1.08); transform: translateY(-2px) scale(1.04); }
+    }
     .hour-cell.has-data:active { transform: scale(0.92); }
     .hour-cell .hour-label { color: var(--text-hint); font-weight: 600; }
     .hour-cell.has-data .hour-label { color: rgba(18, 18, 18, 0.75); font-weight: 700; }
@@ -560,7 +564,7 @@
           <button type="button" class="hm-toggle-btn" onclick="closeTimeDist()">✕ 關閉</button>
         </div>
       </div>
-      <div class="hm-body" id="time-dist-body"></div>
+      <div class="hm-body active" id="time-dist-body"></div>
     </div>
 
     <main id="train-list">
@@ -582,7 +586,7 @@
 
   <div id="hm-train-popover" class="hm-popover"></div>
 
-    <div class="download-row" style="max-width: 100%; padding: 0 0 24px;">
+  <div class="download-row" style="max-width: 100%; padding: 0 0 24px;">
     <a id="report-link" class="download-btn" href="https://tdx-extra-train-report.maichouyu.workers.dev/" target="_blank" rel="noopener">前往產生車次報告</a>
   </div>
 
@@ -657,7 +661,7 @@
       let svgFile = 'default.svg';
       if (typeStr.includes('普悠瑪')) svgFile = 'puyuma.svg';
       else if (typeStr.includes('太魯閣')) svgFile = 'taroko.svg';
-      else if (typeStr.includes('莒光') || typeStr.includes('復興')) svgFile = 'chukuang.svg'; // 復興號與莒光號共用圖示
+      else if (typeStr.includes('莒光') || typeStr.includes('復興')) svgFile = 'chukuang.svg';
       else if (typeStr.includes('3000')) svgFile = 'emu3000.svg';
       else if (typeStr.includes('推拉式')) svgFile = 'pp.svg';
       else if (typeStr.includes('區間')) svgFile = 'local.svg';
@@ -687,7 +691,6 @@
       return { iso, cancelled: m[6] === '-' };
     }
 
-    // 車種的簡短標示（日期旁用）
     function shortTypeLabel(t) {
       if (!t) return '';
       if (t.includes('推拉式')) return '推拉式';
@@ -699,7 +702,7 @@
 
     function formatDatesWithYear(isoDates, dateTypes) {
       const distinct = new Set(Object.values(dateTypes || {}).filter(Boolean));
-      const showType = distinct.size > 1; // 只有同一車次車種不同時才標示
+      const showType = distinct.size > 1;
       const byYear = {};
       isoDates.forEach(iso => {
         const y = iso.slice(0, 4);
@@ -714,7 +717,6 @@
       const timeContainer = document.getElementById('last-updated');
       const rangeContainer = document.getElementById('date-range');
       if (timeContainer) timeContainer.textContent = `最後更新於：${json.last_updated || '未知'}`;
-
 
       const data = json.data || {};
       const refMatch = String(json.last_updated || '').match(/^(\d{4})-(\d{2})/);
@@ -736,11 +738,8 @@
         }
       });
 
-      // 頂端：共幾班（不重複車次數，同一車次跨日只算一次）
       const totalCountEl = document.getElementById('total-train-count');
       if (totalCountEl) {
-        const uniqueNos = new Set();
-        // 計算「車次×日期」的筆數：同一車次在不同日期行駛，各算一班
         let entryCount = 0;
         const trainNoSet = new Set();
         Object.values(json.data || {}).forEach(dirMap => {
@@ -843,7 +842,6 @@
       if (displayTrains.length === 0) { container.innerHTML = '<div class="status-msg">沒有找到符合搜尋條件的加班車資料。</div>'; return; }
       displayTrains.sort((a, b) => {
         if (currentSortType === 'number-first') return parseInt(a.trainNo) - parseInt(b.trainNo);
-        // 先日期再時間：以「第一個行駛日 + 起站發車時間」排序，同一時間再依車次號碼
         const timeKeyOf = (t) => {
           const date = (t.cleanDates && t.cleanDates[0]) || '';
           const st = (t.stops && t.stops[0]) || {};
@@ -909,35 +907,34 @@
     }
 
     let currentDismissPopover = null;
-// 頁面層級自動關閉：浮窗開啟時，在浮窗外觸控或捲動頁面就關閉；浮窗內的觸控（含捲到底後繼續拖曳）不關閉
-let popoverTouchActive = false;
-const isPopoverTouch = (target) => {
-  const p = document.getElementById('hm-train-popover');
-  return !!(p && p.classList.contains('is-visible') && target && p.contains(target));
-};
-document.addEventListener('touchstart', (e) => { popoverTouchActive = isPopoverTouch(e.target); }, { passive: true });
-const endPopoverTouch = () => { popoverTouchActive = false; };
-document.addEventListener('touchend', endPopoverTouch, { passive: true });
-document.addEventListener('touchcancel', endPopoverTouch, { passive: true });
-const onGlobalPageMove = (e) => {
-  if (!currentDismissPopover || popoverTouchActive) return;
-  if (e && e.target && isPopoverTouch(e.target)) return;
-  currentDismissPopover();
-};
-window.addEventListener('scroll', onGlobalPageMove, { passive: true });
-window.addEventListener('touchmove', onGlobalPageMove, { passive: true });
-// 浮窗可捲動區：捲到底（或頂）後不再捲動，且不把捲動傳給頁面
-let popTouchStartY = 0;
-document.addEventListener('touchstart', (e) => { popTouchStartY = e.touches[0].clientY; }, { passive: true });
-document.addEventListener('touchmove', (e) => {
-  const sc = e.target && e.target.closest && e.target.closest('.hm-popover-grid-body.is-scroll, .hm-popover.hm-popover--list');
-  if (!sc) return;
-  const dy = e.touches[0].clientY - popTouchStartY;
-  const atTop = sc.scrollTop <= 0;
-  const atBottom = sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 1;
-  const cannotScroll = sc.scrollHeight <= sc.clientHeight;
-  if (cannotScroll || (dy > 0 && atTop) || (dy < 0 && atBottom)) e.preventDefault();
-}, { passive: false });
+    let popoverTouchActive = false;
+    const isPopoverTouch = (target) => {
+      const p = document.getElementById('hm-train-popover');
+      return !!(p && p.classList.contains('is-visible') && target && p.contains(target));
+    };
+    document.addEventListener('touchstart', (e) => { popoverTouchActive = isPopoverTouch(e.target); }, { passive: true });
+    const endPopoverTouch = () => { popoverTouchActive = false; };
+    document.addEventListener('touchend', endPopoverTouch, { passive: true });
+    document.addEventListener('touchcancel', endPopoverTouch, { passive: true });
+    const onGlobalPageMove = (e) => {
+      if (!currentDismissPopover || popoverTouchActive) return;
+      if (e && e.target && isPopoverTouch(e.target)) return;
+      currentDismissPopover();
+    };
+    window.addEventListener('scroll', onGlobalPageMove, { passive: true });
+    window.addEventListener('touchmove', onGlobalPageMove, { passive: true });
+
+    let popTouchStartY = 0;
+    document.addEventListener('touchstart', (e) => { popTouchStartY = e.touches[0].clientY; }, { passive: true });
+    document.addEventListener('touchmove', (e) => {
+      const sc = e.target && e.target.closest && e.target.closest('.hm-popover-grid-body.is-scroll, .hm-popover.hm-popover--list');
+      if (!sc) return;
+      const dy = e.touches[0].clientY - popTouchStartY;
+      const atTop = sc.scrollTop <= 0;
+      const atBottom = sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 1;
+      const cannotScroll = sc.scrollHeight <= sc.clientHeight;
+      if (cannotScroll || (dy > 0 && atTop) || (dy < 0 && atBottom)) e.preventDefault();
+    }, { passive: false });
 
     function showTrainPopover(event, dateStr, trainsJsonStr) {
       event.stopPropagation();
@@ -984,7 +981,6 @@ document.addEventListener('touchmove', (e) => {
       const cards = document.querySelectorAll('.train-card');
       for (let card of cards) {
         if (card.dataset.key === key) {
-          // 先清掉其他卡片殘留的高亮與計時器（快速連點時不會互相干擾）
           document.querySelectorAll('.train-card.is-highlight').forEach(c => {
             clearTimeout(c._highlightTimer);
             c.classList.remove('is-highlight');
@@ -997,7 +993,6 @@ document.addEventListener('touchmove', (e) => {
       }
     }
 
-    // 以裝置的本地日期取得今天（YYYY-MM-DD），不用 toISOString 以免被 UTC 差一天
     function getTodayStr(d = new Date()) {
       const y = d.getFullYear();
       const m = String(d.getMonth() + 1).padStart(2, '0');
@@ -1017,7 +1012,6 @@ document.addEventListener('touchmove', (e) => {
         });
       });
       
-      // 今日有 x 班加班車：當天沒有就不顯示
       const todayStr = getTodayStr();
       const todayCount = dateMap[todayStr] ? dateMap[todayStr].length : 0;
       const todayNote = document.getElementById('hm-today-note');
@@ -1031,7 +1025,7 @@ document.addEventListener('touchmove', (e) => {
       
       const monthMap = {}; 
       sortedDates.forEach(d => {
-        const [year, month, day] = d.split('-');
+        const [year, month] = d.split('-');
         const ymKey = `${year}-${month}`;
         if (!monthMap[ymKey]) monthMap[ymKey] = [];
         monthMap[ymKey].push(d);
@@ -1110,8 +1104,6 @@ document.addEventListener('touchmove', (e) => {
       document.getElementById('time-dist-widget').style.display = 'none';
     }
 
-    // 取得某班車的發車時間（起點站的 departure，沒有就用 arrival）
-    // 依起站發車時間排序；沒有時間的排最後，同一時間再依車次號碼
     function sortTrainsByDeparture(trains) {
       const toMinutes = (key) => {
         const dep = getDepartureTime(key);
@@ -1131,7 +1123,6 @@ document.addEventListener('touchmove', (e) => {
       return fullTrain.stops[0].departure || fullTrain.stops[0].arrival || '';
     }
 
-    // 產生清單：左邊車次、右邊發車時間，一班車一列
     function buildHourRowsHTML(rows) {
       return rows.map(r =>
         `<div class="hm-popover-row" onclick="scrollToTrain('${r.key}')">` +
@@ -1157,14 +1148,12 @@ document.addEventListener('touchmove', (e) => {
 
       if (rows.length === 0) return;
 
-      // 依發車時間排序
       rows.sort((x, y) => x.dep.localeCompare(y.dep) || String(x.trainNo).localeCompare(String(y.trainNo), undefined, { numeric: true }));
 
       popover.classList.add('hm-popover--list');
-      popover.scrollTop = 0; // 每次打開重置捲動位置
+      popover.scrollTop = 0;
       popover.innerHTML = buildHourRowsHTML(rows);
 
-      // --- 計算位置 ---
       popover.style.left = '0px'; popover.style.top = '0px'; 
       popover.classList.add('is-visible');
       
@@ -1178,23 +1167,17 @@ document.addEventListener('touchmove', (e) => {
       if (leftPos < margin) leftPos = margin; 
       else if (leftPos > maxLeft) leftPos = maxLeft;
 
-      // 預設顯示在格子下方
       let topPos = rect.bottom + 6;
-      
-      // 如果下方放不下，往上放
       if (topPos + popoverHeight > window.innerHeight - margin) {
         const above = rect.top - 6 - popoverHeight;
-        // 如果上方也放不下，就讓它貼齊底部
         topPos = above >= margin ? above : Math.max(margin, window.innerHeight - popoverHeight - margin);
       }
 
       popover.style.left = `${leftPos}px`; 
       popover.style.top = `${topPos}px`;
 
-      // --- 事件綁定 ---
       const dismissHandler = () => {
         popover.classList.remove('is-visible');
-        // 移除對 window 的 scroll / touchmove 監聽，滑動時就不會消失了
         document.removeEventListener('click', outsideClickHandler); 
         currentDismissPopover = null;
       };
@@ -1210,7 +1193,6 @@ document.addEventListener('touchmove', (e) => {
       }, 10);
     }
 
-    // ===== 回頂端按鈕：捲動超過一個螢幕高度才顯示 =====
     function scrollToTop() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1225,15 +1207,13 @@ document.addEventListener('touchmove', (e) => {
     window.addEventListener('resize', updateBackToTop);
     document.addEventListener('DOMContentLoaded', updateBackToTop);
 
-    // ===== 新資料偵測：偵測到更新時顯示提示條，由使用者決定要不要更新 =====
-    const UPDATE_CHECK_INTERVAL = 10 * 60 * 1000;  // 每 10 分鐘檢查一次
-    const UPDATE_CHECK_MIN_GAP = 60 * 1000;        // 回到前景時，距上次檢查不到 1 分鐘就略過
-    let currentDataSig = '';   // 目前畫面上資料的簽章
-    let pendingJson = null;    // 已抓到、但使用者還沒套用的新資料
-    let dismissedSig = '';     // 使用者按 ✕ 略過的那一版，不再重複提示
+    const UPDATE_CHECK_INTERVAL = 10 * 60 * 1000;
+    const UPDATE_CHECK_MIN_GAP = 60 * 1000;
+    let currentDataSig = '';
+    let pendingJson = null;
+    let dismissedSig = '';
     let lastCheckAt = 0;
 
-    // 用資料內容（不含 last_updated）當簽章：資料沒變就不打擾使用者
     function getDataSig(json) {
       return JSON.stringify({ s: json.start_date, e: json.end_date, d: json.data });
     }
@@ -1258,7 +1238,6 @@ document.addEventListener('touchmove', (e) => {
         const json = await fetchLatestJson();
         const sig = getDataSig(json);
         if (sig === currentDataSig) {
-          // 資料內容沒變：只默默更新「最後更新於」，不提示
           const t = document.getElementById('last-updated');
           if (t) t.textContent = `最後更新於：${json.last_updated || '未知'}`;
           pendingJson = null;
@@ -1272,16 +1251,15 @@ document.addEventListener('touchmove', (e) => {
       }
     }
 
-    // 使用者按下提示條：套用新資料，保留搜尋字、排序方式與捲動位置
     function applyUpdate() {
       setUpdateBannerVisible(false);
       if (!pendingJson) return;
       const json = pendingJson;
       pendingJson = null;
       if (currentDismissPopover) currentDismissPopover();
-      closeTimeDist();                       // 時段分佈是舊資料，先關掉
+      closeTimeDist();
       const y = window.scrollY;
-      contentWidth = 0; layoutViewportWidth = null;   // 新資料可能更寬，重新量一次寬度
+      contentWidth = 0; layoutViewportWidth = null;
       currentDataSig = getDataSig(json);
       processJsonData(json);
       requestAnimationFrame(() => window.scrollTo(0, y));
