@@ -366,6 +366,7 @@ def get_line_type(stops):
 
     # 海線指標站
     coast_indicators = [
+        "追分",
         "大甲",
         "清水",
         "沙鹿",
@@ -375,11 +376,9 @@ def get_line_type(stops):
         "通霄",
         "苑裡",
     ]
-    if any(stn in station_names for stn in coast_indicators):
-        return "海線"
-
     # 山線指標站
     mountain_indicators = [
+        "苗栗",
         "豐原",
         "潭子",
         "臺中",
@@ -388,7 +387,16 @@ def get_line_type(stops):
         "三義",
         "銅鑼",
     ]
-    if any(stn in station_names for stn in mountain_indicators):
+    has_coast = any(stn in station_names for stn in coast_indicators)
+    has_mountain = any(stn in station_names for stn in mountain_indicators)
+
+    # 同時停靠海線與山線站 → 成追線（經成功、追分之間的連絡線）
+    # 竹南不能掉頭，故不會出現山線、海線交替的路線；專車已在前面排除
+    if has_coast and has_mountain:
+        return "成追線"
+    if has_coast:
+        return "海線"
+    if has_mountain:
         return "山線"
 
     # 南迴線指標站（嚴格限縮為知本、加祿、內獅、枋山）
