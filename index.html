@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <meta name="google-site-verification" content="FW3x5ow3uANcbUOC-ALaYv9WSnKwWZDtKrsEpQGTUT0" />
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#141311">
   <title>臺鐵45天內加班或班次調整資訊</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,9 +38,10 @@
       --toggle-btn-bg: #ffcf87; --toggle-btn-text: #281800;
       --elevation-card: 0 4px 16px rgba(0, 0, 0, 0.28);
       --elevation-pop: 0 12px 32px rgba(0, 0, 0, 0.55);
-      /* M3 Expressive 物理彈簧曲線 */
-      --spring-bouncy: cubic-bezier(0.34, 1.56, 0.64, 1);
+      /* M3 Expressive 物理曲線（過衝僅用於縮放/旋轉，圓角與展開採用無負值減速曲線） */
+      --spring-bouncy: cubic-bezier(0.34, 1.45, 0.64, 1);
       --spring-smooth: cubic-bezier(0.2, 0.0, 0.0, 1.0);
+      --snap-in: cubic-bezier(0.2, 0.9, 0.3, 1.0);
     }
     body.light-mode {
       /* Material Design 3 Expressive — 暖米白表面層級 (Light) */
@@ -64,8 +67,9 @@
       border: none; width: 38px; height: 38px;
       font-size: 0.85rem; cursor: pointer; font-weight: 800;
       display: flex; align-items: center; justify-content: center;
-      -webkit-tap-highlight-color: transparent;
-      transition: transform 0.25s var(--spring-bouncy), color 0.25s ease;
+      user-select: none; -webkit-user-select: none;
+      touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      transition: transform 0.32s var(--spring-bouncy), color 0.25s ease;
       --btn-rot: 0deg;
     }
     /* 獨立的圓角方形底層，負責順時針旋轉 90 度，不影響文字方向 */
@@ -86,11 +90,16 @@
     .theme-toggle-btn span {
       position: relative;
       z-index: 1;
+      pointer-events: none;
     }
     @media (hover: hover) and (pointer: fine) {
       .theme-toggle-btn:hover { transform: scale(1.06); }
     }
-    .theme-toggle-btn:active { transform: scale(0.9); }
+    .theme-toggle-btn:active,
+    .theme-toggle-btn.is-pressed {
+      transform: scale(0.88);
+      transition: transform 0.08s var(--snap-in);
+    }
 
     header {
       display: flex; justify-content: space-between; align-items: flex-end;
@@ -108,13 +117,14 @@
     .filter-label { font-size: 0.84rem; color: var(--accent-color); font-weight: 800; padding-left: 4px; }
     .search-input {
       width: 100%; background: var(--input-bg); border: 1.5px solid transparent;
-      color: var(--text-main); padding: 10px 16px; border-radius: 999px;
+      color: var(--text-main); padding: 10px 16px; border-radius: 22px;
       font-size: 0.9rem; outline: none;
-      transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+      transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, border-radius 0.26s var(--spring-smooth);
     }
     .search-input:hover { background: var(--surface-highest); }
     .search-input:focus {
       background: var(--card-bg); border-color: var(--accent-color);
+      border-radius: 14px;
       box-shadow: 0 0 0 3px var(--accent-container);
     }
 
@@ -123,17 +133,27 @@
       flex: 1; background: var(--input-bg); border: 1.5px solid transparent;
       color: var(--text-muted); padding: 10px 14px; border-radius: 12px;
       font-size: 0.85rem; font-weight: 700; cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-      transition: border-radius 0.32s var(--spring-smooth), background 0.25s ease, color 0.25s ease, transform 0.25s var(--spring-bouncy), box-shadow 0.25s ease;
+      user-select: none; -webkit-user-select: none;
+      touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      transition:
+        border-radius 0.28s var(--spring-smooth),
+        background 0.22s ease,
+        color 0.22s ease,
+        transform 0.32s var(--spring-bouncy),
+        box-shadow 0.22s ease;
       text-align: center; white-space: nowrap;
     }
     @media (hover: hover) and (pointer: fine) {
       .sort-btn:hover { background: var(--surface-highest); color: var(--text-main); }
     }
-    .sort-btn:active { transform: scale(0.95); }
+    .sort-btn:active,
+    .sort-btn.is-pressed {
+      transform: scale(0.95);
+      transition: transform 0.08s var(--snap-in), border-radius 0.08s var(--snap-in);
+    }
     .sort-btn.active {
       background: var(--accent-color); border-color: var(--accent-color);
-      color: #121212; font-weight: 800; border-radius: 22px;
+      color: #121212; font-weight: 800; border-radius: 20px;
       box-shadow: 0 4px 14px rgba(255, 152, 0, 0.35);
     }
 
@@ -143,11 +163,24 @@
       display: inline-block; text-align: center; text-decoration: none; white-space: nowrap;
       background: var(--accent-container); color: var(--accent-on-container);
       border: 1px solid transparent;
-      padding: 8px 16px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; cursor: pointer;
-      transition: background 0.25s ease, color 0.25s ease, transform 0.25s var(--spring-bouncy);
+      padding: 8px 16px; border-radius: 18px; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+      user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+      touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      transition:
+        border-radius 0.26s var(--spring-smooth),
+        background 0.22s ease,
+        color 0.22s ease,
+        transform 0.32s var(--spring-bouncy);
     }
-    .download-btn:hover { background: var(--accent-color); color: #121212; transform: translateY(-1px); }
-    .download-btn:active { transform: scale(0.95); }
+    @media (hover: hover) and (pointer: fine) {
+      .download-btn:hover { background: var(--accent-color); color: #121212; border-radius: 11px; transform: translateY(-1px); }
+    }
+    .download-btn:active,
+    .download-btn.is-pressed {
+      background: var(--accent-color); color: #121212;
+      border-radius: 10px; transform: scale(0.94);
+      transition: transform 0.08s var(--snap-in), border-radius 0.08s var(--snap-in);
+    }
 
     #train-list { width: 100%; display: flex; flex-direction: column; align-items: stretch; }
     .train-card {
@@ -157,7 +190,7 @@
       align-items: flex-start; width: fit-content; margin-left: auto; margin-right: auto;
       content-visibility: auto;
       contain-intrinsic-size: auto 210px;
-      transition: background 0.3s var(--spring-smooth), border-color 0.3s var(--spring-smooth), box-shadow 0.3s var(--spring-smooth), transform 0.3s var(--spring-bouncy);
+      transition: background 0.3s var(--spring-smooth), border-color 0.3s var(--spring-smooth), box-shadow 0.3s var(--spring-smooth), transform 0.32s var(--spring-bouncy);
     }
     .train-card.is-highlight {
       border-color: var(--accent-color) !important;
@@ -230,13 +263,27 @@
       .train-info-sidebar { width: 100%; min-width: 0; border-right: none; border-bottom: 1px dashed var(--border-color); padding-right: 0; padding-bottom: 12px; }
       .toggle-btn {
         display: flex; width: 100%; background: var(--input-bg); color: var(--text-main);
-        border: none; border-radius: 999px; padding: 10px 14px;
+        border: none; border-radius: 20px; padding: 10px 14px;
         font-size: 0.85rem; font-weight: 800; cursor: pointer;
-        -webkit-tap-highlight-color: transparent;
+        user-select: none; -webkit-user-select: none;
+        touch-action: manipulation; -webkit-tap-highlight-color: transparent;
         justify-content: space-between; align-items: center; margin-top: 2px;
-        transition: background 0.2s ease, transform 0.22s var(--spring-bouncy);
+        transition:
+          background 0.2s ease,
+          border-radius 0.26s var(--spring-smooth),
+          transform 0.32s var(--spring-bouncy);
       }
-      .toggle-btn:active { transform: scale(0.97); background: var(--surface-highest); }
+      .toggle-btn:active,
+      .toggle-btn.is-pressed {
+        transform: scale(0.97);
+        border-radius: 12px;
+        background: var(--surface-highest);
+        transition: transform 0.08s var(--snap-in), border-radius 0.08s var(--snap-in);
+      }
+      .toggle-btn.is-open {
+        border-radius: 13px;
+        background: var(--surface-highest);
+      }
       .toggle-btn .icon {
         display: inline-block; font-size: 0.75rem; color: var(--accent-color);
         transition: transform 0.34s var(--spring-bouncy);
@@ -253,10 +300,10 @@
         width: 100%;
         min-width: 0;
         transition:
-          grid-template-rows 0.36s var(--spring-smooth),
-          opacity 0.26s ease,
-          margin-top 0.36s var(--spring-smooth),
-          padding-top 0.36s var(--spring-smooth);
+          grid-template-rows 0.34s var(--spring-smooth),
+          opacity 0.24s ease,
+          margin-top 0.34s var(--spring-smooth),
+          padding-top 0.34s var(--spring-smooth);
       }
       .stops-wrapper.active {
         grid-template-rows: 1fr;
@@ -273,7 +320,7 @@
         width: 100%;
         min-width: 0;
         transform: translateY(-6px);
-        transition: transform 0.36s var(--spring-smooth);
+        transition: transform 0.34s var(--spring-smooth);
       }
       .stops-wrapper.active .stops-grid { transform: translateY(0); }
       .stop-item {
@@ -321,15 +368,28 @@
     .hm-toggle-btn {
       margin-left: auto;
       background: var(--accent-container); color: var(--accent-on-container); border: none;
-      padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
+      padding: 6px 14px; border-radius: 18px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+      user-select: none; -webkit-user-select: none;
+      touch-action: manipulation; -webkit-tap-highlight-color: transparent;
       display: inline-flex; align-items: center; gap: 5px;
-      transition: background 0.25s ease, color 0.25s ease, transform 0.25s var(--spring-bouncy);
+      transition:
+        background 0.22s ease,
+        color 0.22s ease,
+        border-radius 0.26s var(--spring-smooth),
+        transform 0.32s var(--spring-bouncy);
     }
     @media (hover: hover) and (pointer: fine) {
-      .hm-toggle-btn:hover { background: var(--accent-color); color: #121212; }
+      .hm-toggle-btn:hover { background: var(--accent-color); color: #121212; border-radius: 11px; }
     }
-    .hm-toggle-btn:active { transform: scale(0.93); }
+    .hm-toggle-btn:active,
+    .hm-toggle-btn.is-pressed {
+      transform: scale(0.92);
+      border-radius: 10px;
+      transition: transform 0.08s var(--snap-in), border-radius 0.08s var(--snap-in);
+    }
+    .hm-toggle-btn.is-open {
+      border-radius: 11px;
+    }
     #hm-toggle-icon {
       display: inline-block;
       transition: transform 0.34s var(--spring-bouncy);
@@ -342,9 +402,9 @@
       margin-top: 0;
       pointer-events: none;
       transition:
-        grid-template-rows 0.36s var(--spring-smooth),
-        opacity 0.28s ease,
-        margin-top 0.36s var(--spring-smooth);
+        grid-template-rows 0.34s var(--spring-smooth),
+        opacity 0.24s ease,
+        margin-top 0.34s var(--spring-smooth);
     }
     #hm-body.active {
       grid-template-rows: 1fr;
@@ -356,9 +416,38 @@
       overflow: hidden;
       min-height: 0;
       transform: translateY(-6px);
-      transition: transform 0.36s var(--spring-smooth);
+      transition: transform 0.34s var(--spring-smooth);
     }
     #hm-body.active .hm-body-inner { transform: translateY(0); }
+
+    /* 發車時段分佈區塊平滑進退場動畫 */
+    #time-dist-widget {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      padding: 0 20px;
+      margin-bottom: 0;
+      border-width: 0;
+      pointer-events: none;
+      overflow: hidden;
+      transition:
+        grid-template-rows 0.34s var(--spring-smooth),
+        opacity 0.24s ease,
+        padding 0.34s var(--spring-smooth),
+        margin-bottom 0.34s var(--spring-smooth);
+    }
+    #time-dist-widget.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      border-width: 1px;
+      pointer-events: auto;
+    }
+    .time-dist-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
     
     .hm-meta { font-size: 0.76rem; color: var(--text-hint); display: block; margin-top: 0; line-height: 1.45; }
     .hm-months-container { display: flex; flex-direction: column; gap: 14px; width: 100%; }
@@ -378,7 +467,12 @@
       align-items: center; justify-content: center; box-sizing: border-box;
       font-family: var(--font-mono); padding: 2px; background: transparent;
       border: 1px solid transparent; position: relative;
-      transition: transform 0.25s var(--spring-bouncy), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition:
+        transform 0.3s var(--spring-bouncy),
+        border-radius 0.24s var(--spring-smooth),
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
     }
     .hm-cell.empty { background: transparent; border: 1px solid transparent; visibility: hidden; pointer-events: none; }
     .hm-today-badge {
@@ -393,11 +487,21 @@
       margin: 1px 0 2px; line-height: 1.4;
     }
     .hm-num { font-size: 0.8rem; font-weight: 800; line-height: 1; color: var(--text-hint); }
-    .hm-cell.has-trains { cursor: pointer; background: var(--card-bg); border-color: var(--border-color); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .hm-cell.has-trains {
+      cursor: pointer; background: var(--card-bg); border-color: var(--border-color);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+    }
     @media (hover: hover) and (pointer: fine) {
       .hm-cell.has-trains:hover { transform: translateY(-2px) scale(1.03); border-color: var(--accent-color); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22); }
     }
-    .hm-cell.has-trains:active { transform: scale(0.92); }
+    .hm-cell.has-trains:active,
+    .hm-cell.has-trains.is-pressed {
+      transform: scale(0.9);
+      border-radius: 18px;
+      border-color: var(--accent-color);
+      transition: transform 0.08s var(--snap-in), border-radius 0.08s var(--snap-in);
+    }
     .hm-cell.has-trains .hm-num { color: var(--text-main); }
     .hm-bars { display: flex; gap: 2px; margin-top: 4px; height: 3.5px; width: 100%; max-width: 28px; justify-content: center; }
     .hm-bar { flex: 1; height: 100%; border-radius: 999px; }
@@ -415,16 +519,18 @@
     }
     .hm-popover.is-visible { opacity: 1; transform: translateY(0) scale(1); visibility: visible; pointer-events: auto; }
     .hm-popover-item {
-      font-size: 0.85rem; font-weight: 800; color: #ffffff; padding: 5px 10px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 800; color: #ffffff; padding: 5px 10px; border-radius: 16px;
       cursor: pointer; text-align: center;
-      transition: filter 0.2s, transform 0.22s var(--spring-bouncy);
+      user-select: none; -webkit-user-select: none;
+      touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      transition: filter 0.2s, transform 0.28s var(--spring-bouncy), border-radius 0.22s var(--spring-smooth);
       min-width: 0; width: 100%; box-sizing: border-box;
       display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
     }
     @media (hover: hover) and (pointer: fine) {
-      .hm-popover-item:hover { filter: brightness(1.15); transform: scale(1.06); }
+      .hm-popover-item:hover { filter: brightness(1.15); transform: scale(1.06); border-radius: 10px; }
     }
-    .hm-popover-item:active { transform: scale(0.94); }
+    .hm-popover-item:active { transform: scale(0.92); border-radius: 9px; }
     .hm-popover > div:not(.hm-popover-item):not(.hm-popover-row) { grid-column: 1 / -1; }
     .hm-popover-grid-body { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; min-height: 0; }
     .hm-popover-grid-body.is-scroll { max-height: 200px; overflow-y: auto; padding-right: 4px; overscroll-behavior: contain; }
@@ -441,7 +547,7 @@
 
     .hm-popover-row {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 14px; cursor: pointer; border-radius: 999px; padding: 2px 6px 2px 2px;
+      gap: 14px; cursor: pointer; border-radius: 16px; padding: 2px 6px 2px 2px;
       transition: background 0.2s ease;
     }
     @media (hover: hover) and (pointer: fine) {
@@ -460,19 +566,20 @@
       top: calc(env(safe-area-inset-top, 0px) + 10px);
       transform: translate(-50%, -160%) scale(0.92); opacity: 0; visibility: hidden;
       display: flex; align-items: center; gap: 2px; max-width: calc(100vw - 24px);
-      background: var(--accent-color); color: #121212; border-radius: 999px;
+      background: var(--accent-color); color: #121212; border-radius: 22px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      transition: transform 0.42s var(--spring-bouncy), opacity 0.25s ease, visibility 0.25s;
+      transition: transform 0.4s var(--spring-bouncy), opacity 0.24s ease, visibility 0.24s;
     }
     .update-banner.is-visible { transform: translate(-50%, 0) scale(1); opacity: 1; visibility: visible; }
     .update-banner button {
       background: transparent; border: none; color: inherit; font: inherit;
       font-size: 0.88rem; font-weight: 800; cursor: pointer; padding: 9px 12px; white-space: nowrap;
+      touch-action: manipulation; -webkit-tap-highlight-color: transparent;
     }
     .update-banner-main { padding-left: 16px !important; }
     .update-banner-close { padding-right: 14px !important; opacity: 0.75; }
 
-    /* 回頂端按鈕：M3 Expressive FAB 圓角矩形，完整保留毛玻璃效果 */
+    /* 回頂端按鈕：圓角改用無負值減速曲線，避免回彈過衝成 0px 直角 */
     .back-to-top {
       position: fixed; z-index: 8500;
       right: calc(env(safe-area-inset-right, 0px) + 16px);
@@ -484,16 +591,29 @@
       backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
       box-shadow: var(--elevation-pop);
       cursor: pointer; padding: 0;
+      user-select: none; -webkit-user-select: none;
+      touch-action: manipulation; -webkit-tap-highlight-color: transparent;
       opacity: 0; visibility: hidden; transform: translateY(16px) scale(0.85);
-      transition: opacity 0.25s ease, transform 0.35s var(--spring-bouncy), border-radius 0.3s var(--spring-bouncy), visibility 0.25s, color 0.25s, background 0.25s;
+      transition:
+        opacity 0.24s ease,
+        transform 0.34s var(--spring-bouncy),
+        border-radius 0.26s var(--spring-smooth),
+        visibility 0.24s,
+        color 0.22s,
+        background 0.22s;
     }
     .back-to-top.is-visible { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
     @media (hover: hover) and (pointer: fine) {
-      .back-to-top:hover { background: var(--accent-color); color: #121212; transform: translateY(-2px) scale(1.05); }
+      .back-to-top:hover { background: var(--accent-color); color: #121212; border-radius: 24px; transform: translateY(-2px) scale(1.05); }
     }
-    .back-to-top:active { transform: scale(0.92); }
+    .back-to-top:active,
+    .back-to-top.is-pressed {
+      transform: scale(0.9);
+      border-radius: 24px;
+      transition: transform 0.08s var(--snap-in), border-radius 0.08s var(--snap-in);
+    }
     .back-to-top:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
-    .back-to-top svg { width: 22px; height: 22px; }
+    .back-to-top svg { width: 22px; height: 22px; pointer-events: none; }
 
     .hour-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; margin-top: 10px; }
     @media (max-width: 768px) { .hour-grid { grid-template-columns: repeat(8, 1fr); } }
@@ -503,20 +623,39 @@
       border-radius: 11px; text-align: center; padding: 8px 0;
       font-size: 0.75rem; display: flex; flex-direction: column;
       align-items: center; justify-content: center; gap: 4px;
-      transition: transform 0.25s var(--spring-bouncy), filter 0.2s ease, box-shadow 0.2s ease;
+      transition:
+        transform 0.3s var(--spring-bouncy),
+        border-radius 0.24s var(--spring-smooth),
+        filter 0.2s ease,
+        box-shadow 0.2s ease;
     }
     .hour-cell.has-data {
       background: var(--accent-color); border-color: var(--accent-color);
       color: #121212; font-weight: 800; box-shadow: 0 4px 12px rgba(255, 152, 0, 0.28);
       cursor: pointer;
+      touch-action: manipulation; -webkit-tap-highlight-color: transparent;
     }
     @media (hover: hover) and (pointer: fine) {
-      .hour-cell.has-data:hover { filter: brightness(1.08); transform: translateY(-2px) scale(1.04); }
+      .hour-cell.has-data:hover { filter: brightness(1.08); transform: translateY(-2px) scale(1.04); border-radius: 18px; }
     }
-    .hour-cell.has-data:active { transform: scale(0.92); }
+    .hour-cell.has-data:active,
+    .hour-cell.has-data.is-pressed {
+      transform: scale(0.9);
+      border-radius: 18px;
+      transition: transform 0.08s var(--snap-in), border-radius 0.08s var(--snap-in);
+    }
     .hour-cell .hour-label { color: var(--text-hint); font-weight: 600; }
     .hour-cell.has-data .hour-label { color: rgba(18, 18, 18, 0.75); font-weight: 700; }
     .hour-cell .hour-count { font-size: 0.92rem; font-weight: 900; }
+
+    /* 無障礙動態降級 */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -577,21 +716,23 @@
     </div>
 
     <!-- ✨ 發車時段分佈 -->
-    <div class="hm-widget" id="time-dist-widget" style="display: none;">
-      <div class="hm-header" style="margin-bottom: 12px;">
-        <div class="hm-header-main">
-          <!-- 左邊：標題 + 小字 -->
-          <div class="hm-title-group">
-            <div class="hm-title"><span id="time-dist-title">起站發車時間分佈</span></div>
-            <div class="hm-meta">
-              可點擊時間，選取車次，自動定位至該車次
+    <div class="hm-widget" id="time-dist-widget">
+      <div class="time-dist-inner">
+        <div class="hm-header" style="margin-bottom: 12px;">
+          <div class="hm-header-main">
+            <!-- 左邊：標題 + 小字 -->
+            <div class="hm-title-group">
+              <div class="hm-title"><span id="time-dist-title">起站發車時間分佈</span></div>
+              <div class="hm-meta">
+                可點擊時間，選取車次，自動定位至該車次
+              </div>
             </div>
+            <!-- 右邊：關閉按鈕 -->
+            <button type="button" class="hm-toggle-btn" id="time-dist-close-btn" onclick="closeTimeDist()">✕ 關閉</button>
           </div>
-          <!-- 右邊：關閉按鈕 -->
-          <button type="button" class="hm-toggle-btn" onclick="closeTimeDist()">✕ 關閉</button>
         </div>
+        <div class="hm-body" id="time-dist-body" style="display: block; opacity: 1; pointer-events: auto;"></div>
       </div>
-      <div class="hm-body" id="time-dist-body" style="display: block; opacity: 1; pointer-events: auto;"></div>
     </div>
 
     <main id="train-list">
@@ -624,8 +765,36 @@
     let themeRotation = 0;
     let themeInitialized = false;
 
+    // 統一的 M3 Expressive 輕點駐留委派器：確保快速輕點也有完整按壓形變與回彈
+    const PRESSABLE_SELECTOR = '.theme-toggle-btn, .sort-btn, .hm-toggle-btn, .toggle-btn, .hm-cell.has-trains, .hour-cell.has-data, .back-to-top, .download-btn';
+    const pressTimers = new WeakMap();
+    const pressStarts = new WeakMap();
+
+    document.addEventListener('pointerdown', (e) => {
+      const target = e.target && e.target.closest && e.target.closest(PRESSABLE_SELECTOR);
+      if (!target) return;
+      clearTimeout(pressTimers.get(target));
+      pressStarts.set(target, performance.now());
+      target.classList.add('is-pressed');
+    }, { passive: true });
+
+    const releasePressedTarget = (e) => {
+      const target = e.target && e.target.closest && e.target.closest(PRESSABLE_SELECTOR);
+      if (!target || !target.classList.contains('is-pressed')) return;
+      const elapsed = performance.now() - (pressStarts.get(target) || 0);
+      const remain = Math.max(0, 150 - elapsed);
+      pressTimers.set(target, setTimeout(() => {
+        target.classList.remove('is-pressed');
+      }, remain));
+    };
+
+    document.addEventListener('pointerup', releasePressedTarget, { passive: true });
+    document.addEventListener('pointercancel', releasePressedTarget, { passive: true });
+
     function applyTheme(isLight) {
       document.body.classList.toggle('light-mode', isLight);
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.setAttribute('content', isLight ? '#f7f4ef' : '#141311');
       const btn = document.getElementById('themeToggle');
       if (!btn) return;
 
@@ -926,7 +1095,7 @@
             <div class="train-dates"><div class="train-dates-title">開行日期</div>${formatDatesWithYear(train.cleanDates, train.date_types)}</div>
             ${noteHTML}
           </div>
-          <button class="toggle-btn" onclick="toggleStops('${wrapperId}', this)"><span>查看詳細停靠站 (${totalStops.length} 站)</span><span class="icon">▼</span></button>
+          <button type="button" class="toggle-btn" onclick="toggleStops('${wrapperId}', this)"><span>查看詳細停靠站 (${totalStops.length} 站)</span><span class="icon">▼</span></button>
           <div id="${wrapperId}" class="stops-wrapper"><div class="stops-grid">${stopsHTML || '<div style="color:var(--text-hint);">無詳細停靠站資料</div>'}</div></div>
         `;
         container.appendChild(card);
@@ -993,7 +1162,7 @@
         `<div class="hm-popover-grid-body${trains.length > 15 ? ' is-scroll' : ''}">` +
         trains.map(t => `<div class="hm-popover-item" style="background: ${t.color};" onclick="scrollToTrain('${t.key}')">${t.trainNo} 次</div>`).join('') +
         `</div>` + 
-        `<div style="width: 100%; border-top: 1px solid var(--border-color); margin-top: 4px; padding-top: 6px; text-align: center;"><button onclick="showDayDistribution('${dateStr}', '${trainsJsonStr}')" style="background: transparent; color: var(--accent-color); border: none; font-size: 0.8rem; cursor: pointer; font-weight: bold; padding: 4px;">查看該日發車時段</button></div>`;
+        `<div style="width: 100%; border-top: 1px solid var(--border-color); margin-top: 4px; padding-top: 6px; text-align: center;"><button type="button" onclick="showDayDistribution('${dateStr}', '${trainsJsonStr}')" style="background: transparent; color: var(--accent-color); border: none; font-size: 0.8rem; cursor: pointer; font-weight: bold; padding: 4px;">查看該日發車時段</button></div>`;
 
       popover.style.left = '0px'; popover.style.top = '0px'; popover.classList.add('is-visible');
       const popoverWidth = popover.offsetWidth;
@@ -1139,12 +1308,12 @@
       html += '</div>';
 
       body.innerHTML = html;
-      widget.style.display = 'block';
+      widget.classList.add('is-open');
       widget.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function closeTimeDist() {
-      document.getElementById('time-dist-widget').style.display = 'none';
+      document.getElementById('time-dist-widget').classList.remove('is-open');
     }
 
     function sortTrainsByDeparture(trains) {
