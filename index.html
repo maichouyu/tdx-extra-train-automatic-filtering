@@ -115,9 +115,10 @@
     .filter-bar { display: flex; gap: 16px; margin-bottom: 20px; width: 100%; }
     .filter-group { display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .filter-label { font-size: 0.84rem; color: var(--accent-color); font-weight: 800; padding-left: 4px; }
+    .search-input-wrap { position: relative; width: 100%; display: flex; align-items: center; }
     .search-input {
       width: 100%; background: var(--input-bg); border: 1.5px solid transparent;
-      color: var(--text-main); padding: 10px 16px; border-radius: 22px;
+      color: var(--text-main); padding: 10px 38px 10px 16px; border-radius: 22px;
       font-size: 0.9rem; outline: none;
       transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, border-radius 0.26s var(--spring-smooth);
     }
@@ -127,6 +128,25 @@
       border-radius: 14px;
       box-shadow: 0 0 0 3px var(--accent-container);
     }
+    .search-clear-btn {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%) scale(0.8);
+      width: 26px; height: 26px; border-radius: 50%; border: none;
+      background: var(--surface-highest); color: var(--text-muted);
+      font-size: 0.78rem; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      user-select: none; -webkit-user-select: none;
+      touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      transition: opacity 0.18s ease, transform 0.24s var(--spring-bouncy), background 0.18s ease, color 0.18s ease, visibility 0.18s;
+    }
+    .search-clear-btn.is-visible {
+      opacity: 1; visibility: visible; pointer-events: auto;
+      transform: translateY(-50%) scale(1);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .search-clear-btn:hover { background: var(--accent-color); color: #121212; }
+    }
+    .search-clear-btn:active { transform: translateY(-50%) scale(0.88); }
 
     .sort-btn-group { display: flex; gap: 8px; width: 100%; }
     .sort-btn {
@@ -225,14 +245,14 @@
     
     .train-dates {
       font-size: 0.76rem; color: var(--text-muted); background: var(--input-bg);
-      padding: 7px 10px; border-radius: 12px; margin-top: 4px; display: block; word-break: break-all;
+      padding: 7px 10px; border-radius: 12px; margin-top: 4px; display: block; word-break: break-word;
     }
     .train-dates-title { font-weight: 800; color: var(--text-main); padding-bottom: 4px; border-bottom: 1px solid var(--border-color); margin-bottom: 4px; }
     .train-dates-row + .train-dates-row { margin-top: 3px; }
 
     .train-note {
       font-size: 0.75rem; color: var(--accent-on-container); background: var(--accent-container);
-      padding: 6px 10px; border-radius: 12px; margin-top: 2px; word-break: break-all;
+      padding: 6px 10px; border-radius: 12px; margin-top: 2px; word-break: break-word;
       border-left: 3px solid var(--accent-color); line-height: 1.4; font-weight: 600;
     }
 
@@ -662,7 +682,7 @@
 
   <div class="container" id="main-container">
     <div class="top-controls" id="top-controls">
-      <button type="button" id="themeToggle" class="theme-toggle-btn" onclick="toggleTheme()"><span>淺</span></button>
+      <button type="button" id="themeToggle" class="theme-toggle-btn" aria-label="切換為淺色模式" title="切換深色／淺色模式" onclick="toggleTheme()"><span>淺</span></button>
     </div>
 
     <header id="main-header">
@@ -676,14 +696,17 @@
 
     <div class="filter-bar" id="filter-bar">
       <div class="filter-group">
-        <span class="filter-label">搜尋車次：</span>
-        <input type="text" id="search-input" class="search-input" placeholder="輸入車次號碼 (例如: 5210)" oninput="filterAndRender()">
+        <label class="filter-label" for="search-input">搜尋車次／站名／車種：</label>
+        <div class="search-input-wrap">
+          <input type="text" id="search-input" class="search-input" placeholder="輸入車次、站名、車種或線路（如：5210、花蓮 3000）" oninput="onSearchInput()">
+          <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="清除搜尋" title="清除搜尋" onclick="clearSearch()">✕</button>
+        </div>
       </div>
       <div class="filter-group">
         <span class="filter-label">排序方式：</span>
         <div class="sort-btn-group">
-          <button type="button" class="sort-btn active" id="sort-date" onclick="setSortType('date-first')">先日期再時間</button>
-          <button type="button" class="sort-btn" id="sort-num" onclick="setSortType('number-first')">純車次號碼大小</button>
+          <button type="button" class="sort-btn active" id="sort-date" aria-pressed="true" onclick="setSortType('date-first')">先日期再時間</button>
+          <button type="button" class="sort-btn" id="sort-num" aria-pressed="false" onclick="setSortType('number-first')">純車次號碼大小</button>
         </div>
       </div>
     </div>
@@ -702,8 +725,8 @@
             </div>
           </div>
           <!-- 右邊：展開/收合按鈕 -->
-          <button type="button" class="hm-toggle-btn" onclick="toggleHeatmap()" id="hm-toggle-btn">
-            <span id="hm-toggle-text">展開</span> <span id="hm-toggle-icon">▼</span>
+          <button type="button" class="hm-toggle-btn" onclick="toggleHeatmap()" id="hm-toggle-btn" aria-expanded="false" aria-controls="hm-body">
+            <span id="hm-toggle-text">展開</span> <span id="hm-toggle-icon" aria-hidden="true">▼</span>
           </button>
         </div>
       </div>
@@ -752,7 +775,7 @@
     </svg>
   </button>
 
-  <div id="hm-train-popover" class="hm-popover"></div>
+  <div id="hm-train-popover" class="hm-popover" role="dialog" aria-label="車次選單"></div>
 
   <div class="download-row" style="max-width: 100%; padding: 0 0 24px;">
     <a id="report-link" class="download-btn" href="https://tdx-extra-train-report.maichouyu.workers.dev/" target="_blank" rel="noopener">前往產生車次報告</a>
@@ -760,10 +783,22 @@
 
 <script>
     let cachedTrains = [];
+    let cachedTrainMap = new Map();
+    let heatmapDateMap = Object.create(null);
     let currentSortType = 'date-first';
     const THEME_KEY = 'calculator-theme';
     let themeRotation = 0;
     let themeInitialized = false;
+    let searchDebounceTimer = null;
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
 
     // 統一的 M3 Expressive 輕點駐留委派器：確保快速輕點也有完整按壓形變與回彈
     const PRESSABLE_SELECTOR = '.theme-toggle-btn, .sort-btn, .hm-toggle-btn, .toggle-btn, .hm-cell.has-trains, .hour-cell.has-data, .back-to-top, .download-btn';
@@ -811,33 +846,42 @@
       }
 
       btn.innerHTML = `<span>${isLight ? '深' : '淺'}</span>`;
+      btn.setAttribute('aria-label', isLight ? '切換為深色模式' : '切換為淺色模式');
     }
 
-    function getSystemThemeSupport() {
-      if (!window.matchMedia) return false;
-      return window.matchMedia('(prefers-color-scheme: dark)').matches || window.matchMedia('(prefers-color-scheme: light)').matches;
+    function getSavedTheme() {
+      try {
+        const val = localStorage.getItem(THEME_KEY);
+        return val === 'light' || val === 'dark' ? val : null;
+      } catch (e) {
+        return null;
+      }
     }
 
     function toggleTheme() {
       const isLight = !document.body.classList.contains('light-mode');
       applyTheme(isLight);
-      if (!getSystemThemeSupport()) {
-        try { localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark'); } catch (e) {}
-      }
+      try { localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark'); } catch (e) {}
     }
 
     function initTheme() {
-      if (getSystemThemeSupport()) {
-        try { localStorage.removeItem(THEME_KEY); } catch (e) {}
-        const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      const saved = getSavedTheme();
+      const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      if (saved) {
+        applyTheme(saved === 'light');
+      } else if (mq) {
         applyTheme(!mq.matches);
-        const onChange = (e) => applyTheme(!e.matches);
+      } else {
+        applyTheme(false);
+      }
+
+      if (mq) {
+        const onChange = (e) => {
+          // 僅在使用者尚未手動指定主題時跟隨系統變更
+          if (!getSavedTheme()) applyTheme(!e.matches);
+        };
         if (mq.addEventListener) mq.addEventListener('change', onChange);
         else if (mq.addListener) mq.addListener(onChange);
-      } else {
-        let saved = null;
-        try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
-        applyTheme(saved === 'light');
       }
     }
 
@@ -864,12 +908,12 @@
       });
       return Array.from(groups.keys()).sort((a, b) => rank(a) - rank(b)).map(color => {
         const g = groups.get(color);
-        return `<span class="hm-bar" style="background:${color};" title="${g[0].type}（${g.length}班）"></span>`;
+        return `<span class="hm-bar" style="background:${color};" title="${escapeHtml(g[0].type)}（${g.length}班）"></span>`;
       }).join('');
     }
 
     function getTrainIcon(typeStr) {
-      if (!typeStr) return 'default.svg';
+      if (!typeStr) return '<span class="train-no-icon" style="-webkit-mask-image: url(\'./icon/default.svg\'); mask-image: url(\'./icon/default.svg\');"></span>';
       let svgFile = 'default.svg';
       if (typeStr.includes('普悠瑪')) svgFile = 'puyuma.svg';
       else if (typeStr.includes('太魯閣')) svgFile = 'taroko.svg';
@@ -882,9 +926,35 @@
 
     function setSortType(type) {
       currentSortType = type;
-      document.getElementById('sort-date').classList.toggle('active', type === 'date-first');
-      document.getElementById('sort-num').classList.toggle('active', type === 'number-first');
+      const dateBtn = document.getElementById('sort-date');
+      const numBtn = document.getElementById('sort-num');
+      dateBtn.classList.toggle('active', type === 'date-first');
+      numBtn.classList.toggle('active', type === 'number-first');
+      dateBtn.setAttribute('aria-pressed', String(type === 'date-first'));
+      numBtn.setAttribute('aria-pressed', String(type === 'number-first'));
       filterAndRender();
+    }
+
+    function updateSearchClearBtn() {
+      const input = document.getElementById('search-input');
+      const btn = document.getElementById('search-clear-btn');
+      if (input && btn) btn.classList.toggle('is-visible', input.value.length > 0);
+    }
+
+    function onSearchInput() {
+      updateSearchClearBtn();
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => filterAndRender(), 120);
+    }
+
+    function clearSearch(focusInput = true) {
+      clearTimeout(searchDebounceTimer);
+      const input = document.getElementById('search-input');
+      if (!input) return;
+      input.value = '';
+      updateSearchClearBtn();
+      filterAndRender();
+      if (focusInput) input.focus();
     }
 
     function parseDateEntry(raw, refYear, refMonth) {
@@ -912,17 +982,49 @@
       return t.split('(')[0];
     }
 
+    function isoToUtcDay(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return Date.UTC(y, m - 1, d) / 86400000;
+    }
+
     function formatDatesWithYear(isoDates, dateTypes) {
       const distinct = new Set(Object.values(dateTypes || {}).filter(Boolean));
       const showType = distinct.size > 1;
       const byYear = {};
       isoDates.forEach(iso => {
         const y = iso.slice(0, 4);
-        let md = iso.slice(5).replace('-', '/');
-        if (showType && dateTypes && dateTypes[iso]) md += `（${shortTypeLabel(dateTypes[iso])}）`;
-        (byYear[y] = byYear[y] || []).push(md);
+        const typeLabel = (showType && dateTypes && dateTypes[iso]) ? shortTypeLabel(dateTypes[iso]) : '';
+        (byYear[y] = byYear[y] || []).push({ iso, dayNum: isoToUtcDay(iso), typeLabel });
       });
-      return Object.keys(byYear).sort().map(y => `<div class="train-dates-row">${y}年：${byYear[y].join(', ')}</div>`).join('');
+
+      const fmtMd = (iso) => iso.slice(5).replace('-', '/');
+
+      return Object.keys(byYear).sort().map(y => {
+        const items = byYear[y];
+        const parts = [];
+        let i = 0;
+        while (i < items.length) {
+          let j = i;
+          while (
+            j + 1 < items.length &&
+            items[j + 1].dayNum === items[j].dayNum + 1 &&
+            items[j + 1].typeLabel === items[i].typeLabel
+          ) {
+            j++;
+          }
+          const runLen = j - i + 1;
+          const suffix = items[i].typeLabel ? `（${escapeHtml(items[i].typeLabel)}）` : '';
+          if (runLen >= 3) {
+            parts.push(`${fmtMd(items[i].iso)}～${fmtMd(items[j].iso)}${suffix}`);
+          } else {
+            for (let k = i; k <= j; k++) {
+              parts.push(`${fmtMd(items[k].iso)}${suffix}`);
+            }
+          }
+          i = j + 1;
+        }
+        return `<div class="train-dates-row">${y}年：${parts.join(', ')}</div>`;
+      }).join('');
     }
 
     function processJsonData(json) {
@@ -936,16 +1038,41 @@
       const refMonth = refMatch ? parseInt(refMatch[2], 10) : new Date().getMonth() + 1;
       const allTrains = [];
       const allDatesSet = new Set();
+      const trainMap = new Map();
 
       ['shun', 'ni'].forEach(dir => {
         if (data[dir]) {
-          Object.keys(data[dir]).forEach(trainNo => {
-            const trainData = data[dir][trainNo];
+          Object.keys(data[dir]).forEach(trainKey => {
+            const trainData = data[dir][trainKey];
             const rawDates = trainData.dates || [];
-            const cleanedDates = rawDates.map(d => parseDateEntry(d, refYear, refMonth)).filter(p => p && !p.cancelled).map(p => p.iso).sort();
+            const cleanedDates = rawDates
+              .map(d => parseDateEntry(d, refYear, refMonth))
+              .filter(p => p && !p.cancelled)
+              .map(p => p.iso)
+              .sort();
             if (cleanedDates.length === 0) return;
             cleanedDates.forEach(d => allDatesSet.add(d));
-            allTrains.push({ ...trainData, key: trainNo, trainNo: trainData.train_no || trainNo, cleanDates: cleanedDates });
+
+            const trainNo = String(trainData.train_no || trainKey.split('|')[0]);
+            const stops = trainData.stops || [];
+            const searchText = [
+              trainNo,
+              trainData.route || '',
+              trainData.type || '',
+              trainData.line_type || '',
+              trainData.note || '',
+              stops.map(s => s.station || '').join(' ')
+            ].join(' ').toLowerCase();
+
+            const entry = {
+              ...trainData,
+              key: trainKey,
+              trainNo,
+              cleanDates: cleanedDates,
+              _searchText: searchText
+            };
+            allTrains.push(entry);
+            trainMap.set(trainKey, entry);
           });
         }
       });
@@ -954,12 +1081,9 @@
       if (totalCountEl) {
         let entryCount = 0;
         const trainNoSet = new Set();
-        Object.values(json.data || {}).forEach(dirMap => {
-          Object.entries(dirMap || {}).forEach(([no, info]) => {
-            const n = (info.dates || []).filter(d => d.endsWith('+')).length;
-            if (n > 0) trainNoSet.add(no);
-            entryCount += n;
-          });
+        allTrains.forEach(t => {
+          entryCount += t.cleanDates.length;
+          trainNoSet.add(t.trainNo);
         });
         totalCountEl.textContent = entryCount > 0
           ? `共 ${entryCount} 班，${trainNoSet.size} 個車次`
@@ -974,6 +1098,7 @@
       }
 
       cachedTrains = allTrains;
+      cachedTrainMap = trainMap;
       renderLegend();
       renderHeatmap(allTrains);
       filterAndRender();
@@ -1048,12 +1173,21 @@
 
     function filterAndRender() {
       const container = document.getElementById('train-list');
-      const searchKeyword = document.getElementById('search-input').value.trim();
+      const rawKeyword = document.getElementById('search-input').value.trim().toLowerCase();
       if (!container) return;
-      let displayTrains = cachedTrains.filter(train => !searchKeyword || train.trainNo.includes(searchKeyword));
-      if (displayTrains.length === 0) { container.innerHTML = '<div class="status-msg">沒有找到符合搜尋條件的加班車資料。</div>'; return; }
+
+      const keywords = rawKeyword ? rawKeyword.split(/\s+/).filter(Boolean) : [];
+      let displayTrains = keywords.length === 0
+        ? cachedTrains.slice()
+        : cachedTrains.filter(train => keywords.every(kw => train._searchText.includes(kw)));
+
+      if (displayTrains.length === 0) {
+        container.innerHTML = '<div class="status-msg">沒有找到符合搜尋條件的加班車資料。</div>';
+        return;
+      }
+
       displayTrains.sort((a, b) => {
-        if (currentSortType === 'number-first') return parseInt(a.trainNo) - parseInt(b.trainNo);
+        if (currentSortType === 'number-first') return parseInt(a.trainNo, 10) - parseInt(b.trainNo, 10);
         const timeKeyOf = (t) => {
           const date = (t.cleanDates && t.cleanDates[0]) || '';
           const st = (t.stops && t.stops[0]) || {};
@@ -1062,10 +1196,10 @@
         };
         const keyA = timeKeyOf(a), keyB = timeKeyOf(b);
         if (keyA !== keyB) return keyA.localeCompare(keyB);
-        return parseInt(a.trainNo) - parseInt(b.trainNo);
+        return parseInt(a.trainNo, 10) - parseInt(b.trainNo, 10);
       });
 
-      container.innerHTML = '';
+      const frag = document.createDocumentFragment();
       displayTrains.forEach((train, index) => {
         const card = document.createElement('div');
         card.className = 'train-card';
@@ -1080,26 +1214,29 @@
           else if (idx === totalStops.length - 1) timeText = `${st.arrival || st.departure}到`;
           else if (st.arrival === st.departure) timeText = `${st.departure}開`;
           else timeText = `${st.arrival}到→${st.departure}開`;
-          return `<div class="stop-item"><span class="station-name">${st.station}</span><span class="time-info" style="color: var(--accent-color); font-weight: 600;">${timeText}</span></div>`;
+          return `<div class="stop-item"><span class="station-name">${escapeHtml(st.station)}</span><span class="time-info" style="color: var(--accent-color); font-weight: 600;">${escapeHtml(timeText)}</span></div>`;
         }).join('');
 
-        const lineBadge = train.line_type ? `<span class="line-type-badge">${train.line_type}</span>` : '';
-        const noteHTML = train.note ? `<div class="train-note">備註：${train.note}</div>` : '';
+        const lineBadge = train.line_type ? `<span class="line-type-badge">${escapeHtml(train.line_type)}</span>` : '';
+        const noteHTML = train.note ? `<div class="train-note">備註：${escapeHtml(train.note)}</div>` : '';
         const wrapperId = `stops-wrapper-${index}`;
 
         card.innerHTML = `
           <div class="train-info-sidebar">
-            <span class="train-no" style="color:${themeColor};">${getTrainIcon(train.type)}${train.trainNo} 次</span>
-            <div class="badge-group"><span class="train-type-badge" style="background:${themeColor};">${train.type || '其他'}</span>${lineBadge}</div>
-            <div class="train-route">${train.route}</div>
+            <span class="train-no" style="color:${themeColor};">${getTrainIcon(train.type)}${escapeHtml(train.trainNo)} 次</span>
+            <div class="badge-group"><span class="train-type-badge" style="background:${themeColor};">${escapeHtml(train.type || '其他')}</span>${lineBadge}</div>
+            <div class="train-route">${escapeHtml(train.route)}</div>
             <div class="train-dates"><div class="train-dates-title">開行日期</div>${formatDatesWithYear(train.cleanDates, train.date_types)}</div>
             ${noteHTML}
           </div>
-          <button type="button" class="toggle-btn" onclick="toggleStops('${wrapperId}', this)"><span>查看詳細停靠站 (${totalStops.length} 站)</span><span class="icon">▼</span></button>
+          <button type="button" class="toggle-btn" aria-expanded="false" aria-controls="${wrapperId}" onclick="toggleStops('${wrapperId}', this)"><span>查看詳細停靠站 (${totalStops.length} 站)</span><span class="icon" aria-hidden="true">▼</span></button>
           <div id="${wrapperId}" class="stops-wrapper"><div class="stops-grid">${stopsHTML || '<div style="color:var(--text-hint);">無詳細停靠站資料</div>'}</div></div>
         `;
-        container.appendChild(card);
+        frag.appendChild(card);
       });
+
+      container.innerHTML = '';
+      container.appendChild(frag);
       setTimeout(() => updateContainerWidth(), 50);
     }
 
@@ -1107,6 +1244,7 @@
       const wrapper = document.getElementById(wrapperId);
       const isOpen = wrapper.classList.toggle('active');
       btn.classList.toggle('is-open', isOpen);
+      btn.setAttribute('aria-expanded', String(isOpen));
     }
 
     function toggleHeatmap() {
@@ -1115,6 +1253,7 @@
       const text = document.getElementById('hm-toggle-text');
       const isOpen = body.classList.toggle('active');
       btn.classList.toggle('is-open', isOpen);
+      btn.setAttribute('aria-expanded', String(isOpen));
       text.textContent = isOpen ? '收合' : '展開';
     }
 
@@ -1136,6 +1275,12 @@
     window.addEventListener('scroll', onGlobalPageMove, { passive: true });
     window.addEventListener('touchmove', onGlobalPageMove, { passive: true });
 
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && currentDismissPopover) {
+        currentDismissPopover();
+      }
+    });
+
     let popTouchStartY = 0;
     document.addEventListener('touchstart', (e) => { popTouchStartY = e.touches[0].clientY; }, { passive: true });
     document.addEventListener('touchmove', (e) => {
@@ -1148,82 +1293,146 @@
       if (cannotScroll || (dy > 0 && atTop) || (dy < 0 && atBottom)) e.preventDefault();
     }, { passive: false });
 
-    function showTrainPopover(event, dateStr, trainsJsonStr) {
-      event.stopPropagation();
-      const popover = document.getElementById('hm-train-popover');
-      if (!popover) return;
-      if (currentDismissPopover) currentDismissPopover();
-      popover.classList.remove('hm-popover--list');
-      const trains = sortTrainsByDeparture(JSON.parse(decodeURIComponent(trainsJsonStr)));
-      const cellEl = event.currentTarget;
-      const rect = cellEl.getBoundingClientRect();
+    // Popover 內部點擊事件委派，避免 train.key 含特殊字元時破壞 inline onclick
+    document.getElementById('hm-train-popover').addEventListener('click', (e) => {
+      const distBtn = e.target.closest('[data-dist-date]');
+      if (distBtn) {
+        showDayDistribution(distBtn.dataset.distDate);
+        return;
+      }
+      const trainTarget = e.target.closest('[data-train-key]');
+      if (trainTarget) {
+        scrollToTrain(trainTarget.dataset.trainKey);
+      }
+    });
 
-      popover.innerHTML = `<div style="width: 100%; text-align: center; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 4px;">本日共 ${trains.length} 班</div>` +
-        `<div class="hm-popover-grid-body${trains.length > 15 ? ' is-scroll' : ''}">` +
-        trains.map(t => `<div class="hm-popover-item" style="background: ${t.color};" onclick="scrollToTrain('${t.key}')">${t.trainNo} 次</div>`).join('') +
-        `</div>` + 
-        `<div style="width: 100%; border-top: 1px solid var(--border-color); margin-top: 4px; padding-top: 6px; text-align: center;"><button type="button" onclick="showDayDistribution('${dateStr}', '${trainsJsonStr}')" style="background: transparent; color: var(--accent-color); border: none; font-size: 0.8rem; cursor: pointer; font-weight: bold; padding: 4px;">查看該日發車時段</button></div>`;
-
-      popover.style.left = '0px'; popover.style.top = '0px'; popover.classList.add('is-visible');
+    function positionPopover(popover, cellEl) {
+      popover.style.left = '0px';
+      popover.style.top = '0px';
+      popover.classList.add('is-visible');
       const popoverWidth = popover.offsetWidth;
-      let leftPos = rect.left + (rect.width / 2) - (popoverWidth / 2);
-      const margin = 16; const maxLeft = window.innerWidth - popoverWidth - margin;
-      if (leftPos < margin) leftPos = margin; else if (leftPos > maxLeft) leftPos = maxLeft;
       const popoverHeight = popover.offsetHeight;
+      const rect = cellEl.getBoundingClientRect();
+      const margin = 16;
+
+      let leftPos = rect.left + (rect.width / 2) - (popoverWidth / 2);
+      const maxLeft = window.innerWidth - popoverWidth - margin;
+      if (leftPos < margin) leftPos = margin;
+      else if (leftPos > maxLeft) leftPos = maxLeft;
+
       let topPos = rect.bottom + 6;
       if (topPos + popoverHeight > window.innerHeight - margin) {
         const above = rect.top - 6 - popoverHeight;
         topPos = above >= margin ? above : Math.max(margin, window.innerHeight - popoverHeight - margin);
       }
-      popover.style.left = `${leftPos}px`; popover.style.top = `${topPos}px`;
 
+      popover.style.left = `${leftPos}px`;
+      popover.style.top = `${topPos}px`;
+    }
+
+    function bindPopoverDismiss(popover, cellEl) {
       const dismissHandler = () => {
         popover.classList.remove('is-visible');
-        document.removeEventListener('click', outsideClickHandler); currentDismissPopover = null;
+        document.removeEventListener('click', outsideClickHandler);
+        currentDismissPopover = null;
       };
-      const outsideClickHandler = (e) => { if (!popover.contains(e.target) && !cellEl.contains(e.target)) dismissHandler(); };
+      const outsideClickHandler = (e) => {
+        if (!popover.contains(e.target) && !cellEl.contains(e.target)) dismissHandler();
+      };
       currentDismissPopover = dismissHandler;
       setTimeout(() => {
         document.addEventListener('click', outsideClickHandler);
       }, 10);
     }
 
+    function showTrainPopover(event, dateStr) {
+      event.stopPropagation();
+      const popover = document.getElementById('hm-train-popover');
+      const dayTrains = heatmapDateMap[dateStr];
+      if (!popover || !dayTrains || dayTrains.length === 0) return;
+      if (currentDismissPopover) currentDismissPopover();
+
+      popover.classList.remove('hm-popover--list');
+      const trains = sortTrainsByDeparture(dayTrains);
+      const cellEl = event.currentTarget;
+
+      popover.innerHTML = `<div style="width: 100%; text-align: center; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 4px;">本日共 ${trains.length} 班</div>` +
+        `<div class="hm-popover-grid-body${trains.length > 15 ? ' is-scroll' : ''}">` +
+        trains.map(t => `<div class="hm-popover-item" style="background: ${t.color};" data-train-key="${escapeHtml(t.key)}">${escapeHtml(t.trainNo)} 次</div>`).join('') +
+        `</div>` +
+        `<div style="width: 100%; border-top: 1px solid var(--border-color); margin-top: 4px; padding-top: 6px; text-align: center;"><button type="button" data-dist-date="${escapeHtml(dateStr)}" style="background: transparent; color: var(--accent-color); border: none; font-size: 0.8rem; cursor: pointer; font-weight: bold; padding: 4px;">查看該日發車時段</button></div>`;
+
+      positionPopover(popover, cellEl);
+      bindPopoverDismiss(popover, cellEl);
+    }
+
+    function findTrainCardByKey(key) {
+      const cards = document.querySelectorAll('.train-card');
+      for (const card of cards) {
+        if (card.dataset.key === key) return card;
+      }
+      return null;
+    }
+
     function scrollToTrain(key) {
       if (currentDismissPopover) currentDismissPopover();
-      const cards = document.querySelectorAll('.train-card');
-      for (let card of cards) {
-        if (card.dataset.key === key) {
-          document.querySelectorAll('.train-card.is-highlight').forEach(c => {
-            clearTimeout(c._highlightTimer);
-            c.classList.remove('is-highlight');
-          });
-          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          card.classList.add('is-highlight');
-          card._highlightTimer = setTimeout(() => card.classList.remove('is-highlight'), 2000);
-          break;
+      let card = findTrainCardByKey(key);
+
+      // 若因搜尋篩選導致目標車次被隱藏，自動清空搜尋並重繪後再定位
+      if (!card) {
+        const searchInput = document.getElementById('search-input');
+        if (searchInput && searchInput.value.trim() !== '') {
+          clearTimeout(searchDebounceTimer);
+          searchInput.value = '';
+          updateSearchClearBtn();
+          filterAndRender();
+          card = findTrainCardByKey(key);
         }
       }
+
+      if (!card) return;
+      document.querySelectorAll('.train-card.is-highlight').forEach(c => {
+        clearTimeout(c._highlightTimer);
+        c.classList.remove('is-highlight');
+      });
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.classList.add('is-highlight');
+      card._highlightTimer = setTimeout(() => card.classList.remove('is-highlight'), 2000);
     }
 
     function getTodayStr(d = new Date()) {
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
+      try {
+        return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(d);
+      } catch (e) {
+        const utc = d.getTime() + d.getTimezoneOffset() * 60000;
+        const tpe = new Date(utc + 8 * 3600000);
+        const y = tpe.getFullYear();
+        const m = String(tpe.getMonth() + 1).padStart(2, '0');
+        const day = String(tpe.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
     }
 
     function renderHeatmap(allTrains) {
       const container = document.getElementById('hm-months-container');
       if (!container) return;
-      const dateMap = {}; const allDatesSet = new Set();
+      const dateMap = Object.create(null);
+      const allDatesSet = new Set();
+
       allTrains.forEach(train => {
         train.cleanDates.forEach(d => {
           allDatesSet.add(d);
           if (!dateMap[d]) dateMap[d] = [];
-          dateMap[d].push({ key: train.key, trainNo: train.trainNo, type: train.type || '區間車', color: getTrainTypeColor(train.type) });
+          dateMap[d].push({
+            key: train.key,
+            trainNo: train.trainNo,
+            type: train.type || '區間車',
+            color: getTrainTypeColor(train.type)
+          });
         });
       });
-      
+      heatmapDateMap = dateMap;
+
       const todayStr = getTodayStr();
       const todayCount = dateMap[todayStr] ? dateMap[todayStr].length : 0;
       const todayNote = document.getElementById('hm-today-note');
@@ -1233,30 +1442,33 @@
       }
 
       const sortedDates = Array.from(allDatesSet).sort();
-      if (sortedDates.length === 0) { container.innerHTML = '<div style="color:var(--text-hint); text-align:center; padding:10px;">無行駛日期資料</div>'; return; }
-      
-      const monthMap = {}; 
+      if (sortedDates.length === 0) {
+        container.innerHTML = '<div style="color:var(--text-hint); text-align:center; padding:10px;">無行駛日期資料</div>';
+        return;
+      }
+
+      const monthMap = {};
       sortedDates.forEach(d => {
         const [year, month] = d.split('-');
         const ymKey = `${year}-${month}`;
         if (!monthMap[ymKey]) monthMap[ymKey] = [];
         monthMap[ymKey].push(d);
       });
-      
-      container.innerHTML = '';
+
+      const htmlParts = [];
       Object.keys(monthMap).sort().forEach(ymKey => {
         const [year, month] = ymKey.split('-');
         const daysInMonth = new Date(year, month, 0).getDate();
         const firstDayOfWeek = new Date(`${ymKey}-01`).getDay();
-        
+
         let monthCardHTML = `
           <div class="hm-month-card">
-            <div class="hm-month-header"><span class="hm-month-name">${year} 年 ${parseInt(month)} 月</span><span class="hm-month-count">共 ${monthMap[ymKey].length} 天有車</span></div>
+            <div class="hm-month-header"><span class="hm-month-name">${year} 年 ${parseInt(month, 10)} 月</span><span class="hm-month-count">共 ${monthMap[ymKey].length} 天有車</span></div>
             <div class="hm-weekdays"><span class="sun">日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span class="sat">六</span></div>
             <div class="hm-grid">`;
-        
+
         for (let i = 0; i < firstDayOfWeek; i++) monthCardHTML += `<div class="hm-cell empty"></div>`;
-        
+
         for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
           const dayStr = String(dayNum).padStart(2, '0');
           const fullDateStr = `${ymKey}-${dayStr}`;
@@ -1264,38 +1476,35 @@
           const todayBadge = fullDateStr === todayStr ? '<span class="hm-today-badge">今</span>' : '';
           if (trainsOnThisDay && trainsOnThisDay.length > 0) {
             const barsHTML = buildHeatmapBars(trainsOnThisDay);
-            const encodedTrains = encodeURIComponent(JSON.stringify(trainsOnThisDay));
-            monthCardHTML += `<div class="hm-cell has-trains" onclick="showTrainPopover(event, '${fullDateStr}', '${encodedTrains}')" title="${year}/${month}/${dayStr} (${trainsOnThisDay.length}班)">${todayBadge}<span class="hm-num">${dayNum}</span><div class="hm-bars">${barsHTML}</div></div>`;
+            monthCardHTML += `<div class="hm-cell has-trains" data-date="${fullDateStr}" onclick="showTrainPopover(event, '${fullDateStr}')" title="${year}/${month}/${dayStr} (${trainsOnThisDay.length}班)">${todayBadge}<span class="hm-num">${dayNum}</span><div class="hm-bars">${barsHTML}</div></div>`;
           } else {
             monthCardHTML += `<div class="hm-cell">${todayBadge}<span class="hm-num" style="opacity: 0.3;">${dayNum}</span></div>`;
           }
         }
         monthCardHTML += `</div></div>`;
-        container.insertAdjacentHTML('beforeend', monthCardHTML);
+        htmlParts.push(monthCardHTML);
       });
+      container.innerHTML = htmlParts.join('');
     }
 
-    function showDayDistribution(dateStr, trainsJsonStr) {
+    function showDayDistribution(dateStr) {
       if (currentDismissPopover) currentDismissPopover();
       const widget = document.getElementById('time-dist-widget');
       const title = document.getElementById('time-dist-title');
       const body = document.getElementById('time-dist-body');
-      const trains = JSON.parse(decodeURIComponent(trainsJsonStr));
-      
+      const trains = heatmapDateMap[dateStr] || [];
+
       const hourCounts = {};
       trains.forEach(t => {
-        const fullTrain = cachedTrains.find(ct => ct.key === t.key);
-        if (fullTrain && fullTrain.stops && fullTrain.stops.length > 0) {
-          const depTime = fullTrain.stops[0].departure || fullTrain.stops[0].arrival;
-          if (depTime) {
-            const hour = depTime.split(':')[0];
-            hourCounts[hour] = (hourCounts[hour] || 0) + 1;
-          }
+        const depTime = getDepartureTime(t.key);
+        if (depTime) {
+          const hour = depTime.split(':')[0];
+          hourCounts[hour] = (hourCounts[hour] || 0) + 1;
         }
       });
 
       title.textContent = `${dateStr.replace(/-/g, '/')} 起站發車時間分佈`;
-      window.currentDayTrains = trains; 
+      window.currentDayTrains = trains;
 
       let html = '<div class="hour-grid">';
       for (let i = 0; i < 24; i++) {
@@ -1316,6 +1525,12 @@
       document.getElementById('time-dist-widget').classList.remove('is-open');
     }
 
+    function getDepartureTime(key) {
+      const fullTrain = cachedTrainMap.get(key);
+      if (!fullTrain || !fullTrain.stops || fullTrain.stops.length === 0) return '';
+      return fullTrain.stops[0].departure || fullTrain.stops[0].arrival || '';
+    }
+
     function sortTrainsByDeparture(trains) {
       const toMinutes = (key) => {
         const dep = getDepartureTime(key);
@@ -1329,17 +1544,11 @@
       );
     }
 
-    function getDepartureTime(key) {
-      const fullTrain = cachedTrains.find(ct => ct.key === key);
-      if (!fullTrain || !fullTrain.stops || fullTrain.stops.length === 0) return '';
-      return fullTrain.stops[0].departure || fullTrain.stops[0].arrival || '';
-    }
-
     function buildHourRowsHTML(rows) {
       return rows.map(r =>
-        `<div class="hm-popover-row" onclick="scrollToTrain('${r.key}')">` +
-          `<div class="hm-popover-item" style="background: ${r.color};">${r.trainNo} 次</div>` +
-          `<span class="hm-popover-time">${r.dep}</span>` +
+        `<div class="hm-popover-row" data-train-key="${escapeHtml(r.key)}">` +
+          `<div class="hm-popover-item" style="background: ${r.color};">${escapeHtml(r.trainNo)} 次</div>` +
+          `<span class="hm-popover-time">${escapeHtml(r.dep)}</span>` +
         `</div>`
       ).join('');
     }
@@ -1366,43 +1575,8 @@
       popover.scrollTop = 0;
       popover.innerHTML = buildHourRowsHTML(rows);
 
-      popover.style.left = '0px'; popover.style.top = '0px'; 
-      popover.classList.add('is-visible');
-      
-      const popoverWidth = popover.offsetWidth;
-      const popoverHeight = popover.offsetHeight;
-      const rect = cellEl.getBoundingClientRect();
-      const margin = 16;
-
-      let leftPos = rect.left + (rect.width / 2) - (popoverWidth / 2);
-      const maxLeft = window.innerWidth - popoverWidth - margin;
-      if (leftPos < margin) leftPos = margin; 
-      else if (leftPos > maxLeft) leftPos = maxLeft;
-
-      let topPos = rect.bottom + 6;
-      if (topPos + popoverHeight > window.innerHeight - margin) {
-        const above = rect.top - 6 - popoverHeight;
-        topPos = above >= margin ? above : Math.max(margin, window.innerHeight - popoverHeight - margin);
-      }
-
-      popover.style.left = `${leftPos}px`; 
-      popover.style.top = `${topPos}px`;
-
-      const dismissHandler = () => {
-        popover.classList.remove('is-visible');
-        document.removeEventListener('click', outsideClickHandler); 
-        currentDismissPopover = null;
-      };
-      
-      const outsideClickHandler = (e) => { 
-        if (!popover.contains(e.target) && !cellEl.contains(e.target)) dismissHandler(); 
-      };
-      
-      currentDismissPopover = dismissHandler;
-      
-      setTimeout(() => {
-        document.addEventListener('click', outsideClickHandler);
-      }, 10);
+      positionPopover(popover, cellEl);
+      bindPopoverDismiss(popover, cellEl);
     }
 
     function scrollToTop() {
@@ -1490,6 +1664,7 @@
 
     async function initApp() {
       initTheme();
+      updateSearchClearBtn();
       try {
         const realJson = await fetchLatestJson();
         currentDataSig = getDataSig(realJson);
