@@ -1228,7 +1228,7 @@
       const todayCount = dateMap[todayStr] ? dateMap[todayStr].length : 0;
       const todayNote = document.getElementById('hm-today-note');
       if (todayNote) {
-        if (todayCount > 0) { todayNote.textContent = `今日有 ${todayCount} 班加班車`; todayNote.style.display = 'block'; }
+        if (todayCount > 0) { todayNote.textContent = `今天有 ${todayCount} 班在列表裡`; todayNote.style.display = 'block'; }
         else { todayNote.textContent = ''; todayNote.style.display = 'none'; }
       }
 
