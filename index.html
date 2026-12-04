@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <meta name="google-site-verification" content="FW3x5ow3uANcbUOC-ALaYv9WSnKwWZDtKrsEpQGTUT0" />
-  <meta name="color-scheme" content="dark light">
+  <meta name="color-" content="dark light">
   <meta name="theme-color" content="#141311">
   <title>臺鐵45天內加班或班次調整資訊</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -800,6 +800,10 @@
         .replace(/'/g, '&#39;');
     }
 
+    function normalizeSearchText(str) {
+      return String(str == null ? '' : str).toLowerCase().replace(/臺/g, '台');
+    }
+
     // 統一的 M3 Expressive 輕點駐留委派器：確保快速輕點也有完整按壓形變與回彈
     const PRESSABLE_SELECTOR = '.theme-toggle-btn, .sort-btn, .hm-toggle-btn, .toggle-btn, .hm-cell.has-trains, .hour-cell.has-data, .back-to-top, .download-btn';
     const pressTimers = new WeakMap();
@@ -1055,11 +1059,11 @@
 
             const trainNo = String(trainData.train_no || trainKey.split('|')[0]);
             const stops = trainData.stops || [];
-            const searchText = [
+            const searchText = normalizeSearchText([
               trainNo,
               trainData.route || '',
               stops.map(s => s.station || '').join(' ')
-            ].join(' ').toLowerCase();
+            ].join(' '));
 
             const entry = {
               ...trainData,
@@ -1170,7 +1174,7 @@
 
     function filterAndRender() {
       const container = document.getElementById('train-list');
-      const rawKeyword = document.getElementById('search-input').value.trim().toLowerCase();
+      const rawKeyword = normalizeSearchText(document.getElementById('search-input').value.trim());
       if (!container) return;
 
       const keywords = rawKeyword ? rawKeyword.split(/\s+/).filter(Boolean) : [];
