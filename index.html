@@ -188,6 +188,36 @@
       box-shadow: 0 4px 14px rgba(255, 152, 0, 0.35);
     }
 
+    /* 車種篩選：位於排序按鈕下方，可複選；未選任何車種＝顯示全部 */
+    .type-filter-label { margin-top: 8px; }
+    .type-btn-group { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
+    .type-btn {
+      --type-color: var(--accent-color);
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--input-bg); border: 1.5px solid transparent;
+      color: var(--text-muted); padding: 7px 12px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+      user-select: none; -webkit-user-select: none;
+      touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.32s var(--spring-bouncy), box-shadow 0.22s ease;
+    }
+    .type-btn .type-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--type-color); flex: none; transition: background 0.22s ease; }
+    @media (hover: hover) and (pointer: fine) {
+      .type-btn:hover { background: var(--surface-highest); color: var(--text-main); }
+    }
+    .type-btn:active,
+    .type-btn.is-pressed {
+      transform: scale(0.93);
+      transition: transform 0.08s var(--snap-in);
+    }
+    .type-btn.active {
+      background: var(--type-color); border-color: var(--type-color);
+      color: #ffffff; font-weight: 800;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+    }
+    .type-btn.active .type-dot { background: #ffffff; }
+    .type-btn.type-btn-all.active { background: var(--accent-color); border-color: var(--accent-color); color: #121212; }
+
     /* 下載本期車次資訊：頁面最末端、靠左的小長條膠囊按鈕 */
     .download-row { margin: 24px 0 8px; }
     .download-btn {
@@ -720,6 +750,8 @@
           <button type="button" class="sort-btn active" id="sort-date" aria-pressed="true" onclick="setSortType('date-first')">先日期再時間</button>
           <button type="button" class="sort-btn" id="sort-num" aria-pressed="false" onclick="setSortType('number-first')">純車次號碼大小</button>
         </div>
+        <span class="filter-label type-filter-label">車種篩選：</span>
+        <div class="type-btn-group" id="type-btn-group" role="group" aria-label="車種篩選"></div>
       </div>
     </div>
 
@@ -801,6 +833,7 @@
     let themeRotation = 0;
     let themeInitialized = false;
     let searchDebounceTimer = null;
+    let selectedTypeIds = new Set(); // 空集合＝不篩選（顯示全部車種）
 
     function escapeHtml(str) {
       return String(str == null ? '' : str)
@@ -816,7 +849,7 @@
     }
 
     // 統一的 M3 Expressive 輕點駐留委派器：確保快速輕點也有完整按壓形變與回彈
-    const PRESSABLE_SELECTOR = '.theme-toggle-btn, .sort-btn, .hm-toggle-btn, .toggle-btn, .hm-cell.has-trains, .hour-cell.has-data, .back-to-top, .download-btn';
+    const PRESSABLE_SELECTOR = '.theme-toggle-btn, .sort-btn, .type-btn, .hm-toggle-btn, .toggle-btn, .hm-cell.has-trains, .hour-cell.has-data, .back-to-top, .download-btn';
     const pressTimers = new WeakMap();
     const pressStarts = new WeakMap();
 
@@ -891,6 +924,22 @@
       return '#4BE13A';
     }
 
+    // 車種清單：熱點分佈圖例與車種篩選共用。分類依 getTrainTypeColor 的顏色判定，確保兩邊一致
+    const TYPE_FILTERS = [
+      { id: 'puyuma',   name: '普悠瑪號',      sample: '普悠瑪' },
+      { id: 'taroko',   name: '太魯閣號',      sample: '太魯閣' },
+      { id: 'zq3000',   name: '新自強(3000)',  sample: '自強(3000)' },
+      { id: 'ziqiang',  name: '自強號 / PP',   sample: '自強' },
+      { id: 'chukuang', name: '莒光號',        sample: '莒光' },
+      { id: 'fuxing',   name: '復興號',        sample: '復興' },
+      { id: 'local',    name: '區間車 / 區間快', sample: '區間' }
+    ];
+    function getTrainTypeId(typeStr) {
+      const color = getTrainTypeColor(typeStr);
+      const hit = TYPE_FILTERS.find(f => getTrainTypeColor(f.sample) === color);
+      return hit ? hit.id : 'local';
+    }
+
     const HM_TYPE_SAMPLES = ['普悠瑪', '太魯閣', '自強(3000)', '自強', '莒光', '復興', '區間'];
 
     function buildHeatmapBars(trains) {
@@ -927,6 +976,32 @@
       numBtn.classList.toggle('active', type === 'number-first');
       dateBtn.setAttribute('aria-pressed', String(type === 'date-first'));
       numBtn.setAttribute('aria-pressed', String(type === 'number-first'));
+      filterAndRender();
+    }
+
+    function renderTypeFilter() {
+      const group = document.getElementById('type-btn-group');
+      if (!group) return;
+      const allActive = selectedTypeIds.size === 0;
+      group.innerHTML =
+        `<button type="button" class="type-btn type-btn-all${allActive ? ' active' : ''}" aria-pressed="${allActive}" onclick="clearTypeFilter()">全部</button>` +
+        TYPE_FILTERS.map(f => {
+          const on = selectedTypeIds.has(f.id);
+          return `<button type="button" class="type-btn${on ? ' active' : ''}" style="--type-color:${getTrainTypeColor(f.sample)};" data-type-id="${f.id}" aria-pressed="${on}" onclick="toggleTypeFilter('${f.id}')"><span class="type-dot"></span>${escapeHtml(f.name)}</button>`;
+        }).join('');
+    }
+
+    function toggleTypeFilter(id) {
+      if (selectedTypeIds.has(id)) selectedTypeIds.delete(id);
+      else selectedTypeIds.add(id);
+      renderTypeFilter();
+      filterAndRender();
+    }
+
+    function clearTypeFilter() {
+      if (selectedTypeIds.size === 0) return;
+      selectedTypeIds.clear();
+      renderTypeFilter();
       filterAndRender();
     }
 
@@ -1092,6 +1167,7 @@
       cachedTrains = allTrains;
       cachedTrainMap = trainMap;
       renderLegend();
+      renderTypeFilter();
       renderHeatmap(allTrains);
       filterAndRender();
     }
@@ -1099,12 +1175,7 @@
     function renderLegend() {
       const legendContainer = document.getElementById('hm-legend');
       if (!legendContainer) return;
-      const legendItems = [
-        { name: '普悠瑪號', sample: '普悠瑪' }, { name: '太魯閣號', sample: '太魯閣' },
-        { name: '新自強(3000)', sample: '自強(3000)' }, { name: '自強號 / PP', sample: '自強' },
-        { name: '莒光號', sample: '莒光' }, { name: '復興號', sample: '復興' },
-        { name: '區間車 / 區間快', sample: '區間' }
-      ];
+      const legendItems = TYPE_FILTERS;
       legendContainer.innerHTML = legendItems.map(item => {
         const color = getTrainTypeColor(item.sample);
         return `<span class="hm-legend-item"><span class="hm-dot" style="background:${color};"></span>${item.name}</span>`;
@@ -1172,6 +1243,10 @@
       let displayTrains = keywords.length === 0
         ? cachedTrains.slice()
         : cachedTrains.filter(train => keywords.every(kw => train._searchText.includes(kw)));
+
+      if (selectedTypeIds.size > 0) {
+        displayTrains = displayTrains.filter(train => selectedTypeIds.has(getTrainTypeId(train.type)));
+      }
 
       if (displayTrains.length === 0) {
         container.innerHTML = '<div class="status-msg">沒有找到符合搜尋條件的加班車資料。</div>';
