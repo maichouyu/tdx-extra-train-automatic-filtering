@@ -5,12 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <meta name="google-site-verification" content="FW3x5ow3uANcbUOC-ALaYv9WSnKwWZDtKrsEpQGTUT0" />
-  <meta name="color-" content="dark light">
+  <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#141311">
+  <script>
+    (function () {
+      var isLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      if (isLight) {
+        document.documentElement.classList.add('light-mode');
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', '#f7f4ef');
+      }
+    })();
+  </script>
   <title>臺鐵45天內加班或班次調整資訊</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
     button, input, select, textarea { font-family: inherit; }
@@ -24,7 +35,7 @@
     .time-info, .update-time { font-family: var(--font-mono); }
 
     :root {
-      --font-sans: 'Google Sans', 'Google Sans Text', 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-sans: 'Google Sans', 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", sans-serif;
       --font-mono: 'Noto Sans Mono', ui-monospace, 'SFMono-Regular', 'Roboto Mono', Consolas, 'Noto Sans TC', monospace;
       /* Material Design 3 Expressive — 暖調炭黑表面層級 (Dark) */
       --bg-color: #141311; --card-bg: #1f1d1a; --text-color: #e8e2d9;
@@ -43,7 +54,7 @@
       --spring-smooth: cubic-bezier(0.2, 0.0, 0.0, 1.0);
       --snap-in: cubic-bezier(0.2, 0.9, 0.3, 1.0);
     }
-    body.light-mode {
+    :root.light-mode {
       /* Material Design 3 Expressive — 暖米白表面層級 (Light) */
       --bg-color: #f7f4ef; --card-bg: #ffffff; --text-color: #312e29;
       --text-main: #181613; --text-muted: #5c564e; --text-hint: #7c756c;
@@ -786,7 +797,6 @@
     let cachedTrainMap = new Map();
     let heatmapDateMap = Object.create(null);
     let currentSortType = 'date-first';
-    const THEME_KEY = 'calculator-theme';
     let themeRotation = 0;
     let themeInitialized = false;
     let searchDebounceTimer = null;
@@ -831,7 +841,7 @@
     document.addEventListener('pointercancel', releasePressedTarget, { passive: true });
 
     function applyTheme(isLight) {
-      document.body.classList.toggle('light-mode', isLight);
+      document.documentElement.classList.toggle('light-mode', isLight);
       const themeMeta = document.querySelector('meta[name="theme-color"]');
       if (themeMeta) themeMeta.setAttribute('content', isLight ? '#f7f4ef' : '#141311');
       const btn = document.getElementById('themeToggle');
@@ -853,37 +863,17 @@
       btn.setAttribute('aria-label', isLight ? '切換為深色模式' : '切換為淺色模式');
     }
 
-    function getSavedTheme() {
-      try {
-        const val = localStorage.getItem(THEME_KEY);
-        return val === 'light' || val === 'dark' ? val : null;
-      } catch (e) {
-        return null;
-      }
-    }
-
     function toggleTheme() {
-      const isLight = !document.body.classList.contains('light-mode');
+      const isLight = !document.documentElement.classList.contains('light-mode');
       applyTheme(isLight);
-      try { localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark'); } catch (e) {}
     }
 
     function initTheme() {
-      const saved = getSavedTheme();
-      const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-      if (saved) {
-        applyTheme(saved === 'light');
-      } else if (mq) {
-        applyTheme(!mq.matches);
-      } else {
-        applyTheme(false);
-      }
+      const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+      applyTheme(mq ? mq.matches : false);
 
       if (mq) {
-        const onChange = (e) => {
-          // 僅在使用者尚未手動指定主題時跟隨系統變更
-          if (!getSavedTheme()) applyTheme(!e.matches);
-        };
+        const onChange = (e) => applyTheme(e.matches);
         if (mq.addEventListener) mq.addEventListener('change', onChange);
         else if (mq.addListener) mq.addListener(onChange);
       }
