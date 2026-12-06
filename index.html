@@ -118,7 +118,7 @@
       transition: background 0.35s var(--spring-smooth), border-color 0.35s var(--spring-smooth);
     }
     h1 {
-      margin: 0; font-size: 1.35rem; color: var(--accent-color);
+      margin: 0; font-size: 1.48rem; color: var(--accent-color);
       font-weight: 900; letter-spacing: -0.02em; line-height: 1.3;
     }
     .header-sub {
@@ -385,7 +385,11 @@
       .container, header, .filter-bar { width: 100% !important; min-width: 100%; }
       header, .filter-bar { flex-direction: column; align-items: stretch; }
       header { border-radius: 22px; padding: 14px 16px; gap: 8px; }
-      h1 { font-size: 1.15rem; }
+      h1 {
+        font-size: clamp(0.95rem, calc((100vw - 64px) / 15.4), 1.45rem);
+        letter-spacing: -0.025em;
+        white-space: nowrap;
+      }
       .header-sub { margin-top: 5px; }
       .date-range { font-size: 0.78rem; }
       .update-time { font-size: 0.72rem; }
@@ -472,9 +476,8 @@
 
     /* 窄螢幕（如 360px 寬度）微調內距、字級與字距，確保 3 字站名＋完整到開時間雙欄不爆版 */
     @media (max-width: 400px) {
-      h1 { font-size: 1.05rem; }
-      .date-range { font-size: 0.74rem; }
-      .update-time { font-size: 0.7rem; }
+      .date-range { font-size: 0.76rem; }
+      .update-time { font-size: 0.72rem; }
       .train-card { padding: 14px 12px; }
       .stops-grid { gap: 5px; }
       .stop-item { padding: 6px 6px; border-radius: 8px; gap: 2px; }
