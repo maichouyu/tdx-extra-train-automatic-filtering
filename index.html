@@ -982,10 +982,15 @@
     function renderTypeFilter() {
       const group = document.getElementById('type-btn-group');
       if (!group) return;
+      // 只列出目前資料中實際存在的車種
+      const presentIds = new Set(cachedTrains.map(t => getTrainTypeId(t.type)));
+      const availableTypes = TYPE_FILTERS.filter(f => presentIds.has(f.id));
+      // 資料更新後，已不存在的車種不應繼續處於選取狀態
+      selectedTypeIds.forEach(id => { if (!presentIds.has(id)) selectedTypeIds.delete(id); });
       const allActive = selectedTypeIds.size === 0;
       group.innerHTML =
         `<button type="button" class="type-btn type-btn-all${allActive ? ' active' : ''}" aria-pressed="${allActive}" onclick="clearTypeFilter()">全部</button>` +
-        TYPE_FILTERS.map(f => {
+        availableTypes.map(f => {
           const on = selectedTypeIds.has(f.id);
           return `<button type="button" class="type-btn${on ? ' active' : ''}" style="--type-color:${getTrainTypeColor(f.sample)};" data-type-id="${f.id}" aria-pressed="${on}" onclick="toggleTypeFilter('${f.id}')"><span class="type-dot"></span>${escapeHtml(f.name)}</button>`;
         }).join('');
