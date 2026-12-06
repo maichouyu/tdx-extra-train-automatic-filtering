@@ -118,13 +118,21 @@
       transition: background 0.35s var(--spring-smooth), border-color 0.35s var(--spring-smooth);
     }
     h1 {
-      margin: 0; font-size: 1.3rem; color: var(--accent-color);
-      font-weight: 900; letter-spacing: -0.02em;
+      margin: 0; font-size: 1.35rem; color: var(--accent-color);
+      font-weight: 900; letter-spacing: -0.02em; line-height: 1.3;
     }
-    .update-time { font-size: 0.8rem; color: var(--text-hint); white-space: nowrap; }
+    .header-sub {
+      display: flex; flex-direction: column; gap: 2px; margin-top: 6px;
+    }
+    .date-range {
+      font-size: 0.82rem; color: var(--text-muted); font-weight: 600;
+      line-height: 1.45;
+    }
+    .update-time { font-size: 0.76rem; color: var(--text-hint); white-space: nowrap; }
 
-    .filter-bar { display: flex; gap: 16px; margin-bottom: 20px; width: 100%; }
-    .filter-group { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 14px 16px; margin-bottom: 20px; width: 100%; }
+    .filter-group { display: flex; flex-direction: column; gap: 6px; flex: 1 1 280px; min-width: 0; }
+    .filter-group-full { flex: 1 0 100%; }
     .filter-label { font-size: 0.84rem; color: var(--accent-color); font-weight: 800; padding-left: 4px; }
     .search-input-wrap { position: relative; width: 100%; display: flex; align-items: center; }
     .search-input {
@@ -192,7 +200,7 @@
     }
 
     /* 車種篩選：M3 Expressive Filter Chip（可複選；未選任何車種＝顯示全部） */
-    .type-filter-label { margin-top: 8px; }
+    .type-filter-label { margin-top: 0; }
     .type-btn-group { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
     .type-btn {
       --type-color: var(--accent-color);
@@ -376,8 +384,12 @@
       body { padding: 12px; }
       .container, header, .filter-bar { width: 100% !important; min-width: 100%; }
       header, .filter-bar { flex-direction: column; align-items: stretch; }
-      header { border-radius: 22px; padding: 14px 16px; gap: 10px; }
+      header { border-radius: 22px; padding: 14px 16px; gap: 8px; }
       h1 { font-size: 1.15rem; }
+      .header-sub { margin-top: 5px; }
+      .date-range { font-size: 0.78rem; }
+      .update-time { font-size: 0.72rem; }
+      .filter-group { flex: 1 1 auto; }
       .train-card {
         width: 100% !important; flex-direction: column; align-items: stretch;
         gap: 12px; padding: 16px; border-radius: 20px;
@@ -461,6 +473,8 @@
     /* 窄螢幕（如 360px 寬度）微調內距、字級與字距，確保 3 字站名＋完整到開時間雙欄不爆版 */
     @media (max-width: 400px) {
       h1 { font-size: 1.05rem; }
+      .date-range { font-size: 0.74rem; }
+      .update-time { font-size: 0.7rem; }
       .train-card { padding: 14px 12px; }
       .stops-grid { gap: 5px; }
       .stop-item { padding: 6px 6px; border-radius: 8px; gap: 2px; }
@@ -789,8 +803,10 @@
     <header id="main-header">
       <div>
         <h1>臺鐵45天內加班或班次調整時刻表</h1>
-        <div class="date-range" id="date-range" style="font-size: 0.9rem; color: var(--accent-color); font-weight: bold; margin-top: 4px;"></div>
-        <div class="date-range" id="total-train-count" style="font-size: 0.9rem; color: var(--accent-color); font-weight: bold; margin-top: 2px;"></div>
+        <div class="header-sub">
+          <div class="date-range" id="date-range"></div>
+          <div class="date-range" id="total-train-count"></div>
+        </div>
       </div>
       <div class="update-time" id="last-updated">載入中...</div>
     </header>
@@ -809,6 +825,8 @@
           <button type="button" class="sort-btn active" id="sort-date" aria-pressed="true" onclick="setSortType('date-first')">先日期再時間</button>
           <button type="button" class="sort-btn" id="sort-num" aria-pressed="false" onclick="setSortType('number-first')">純車次號碼大小</button>
         </div>
+      </div>
+      <div class="filter-group filter-group-full">
         <span class="filter-label type-filter-label">車種篩選：</span>
         <div class="type-btn-group" id="type-btn-group" role="group" aria-label="車種篩選"></div>
       </div>
