@@ -547,6 +547,7 @@
       width: auto; max-width: 266px; opacity: 0; transform: translateY(6px) scale(0.92);
       transition: opacity 0.2s ease, transform 0.32s var(--spring-bouncy), visibility 0.2s;
       visibility: hidden; pointer-events: none;
+      overscroll-behavior: contain;
     }
     .hm-popover.is-visible { opacity: 1; transform: translateY(0) scale(1); visibility: visible; pointer-events: auto; }
     .hm-popover-item {
@@ -1272,16 +1273,46 @@
       }
     });
 
+    // 彈出視窗內的捲動控制：
+    // 1. 手指在彈窗內滑動時，一律阻止事件傳遞到外部頁面（避免背景頁面跟著動）
+    // 2. 只有彈窗內真正可捲動的區域（且尚未到達邊界）才允許捲動
     let popTouchStartY = 0;
+    const getPopoverScrollable = (el, popover) => {
+      let node = el;
+      while (node && node.nodeType === 1) {
+        if (node.scrollHeight > node.clientHeight) {
+          const ov = getComputedStyle(node).overflowY;
+          if (ov === 'auto' || ov === 'scroll') return node;
+        }
+        if (node === popover) break;
+        node = node.parentNode;
+      }
+      return null;
+    };
+    const isInOpenPopover = (target) => {
+      const p = document.getElementById('hm-train-popover');
+      return !!(p && p.classList.contains('is-visible') && target && p.contains(target)) ? p : null;
+    };
     document.addEventListener('touchstart', (e) => { popTouchStartY = e.touches[0].clientY; }, { passive: true });
     document.addEventListener('touchmove', (e) => {
-      const sc = e.target && e.target.closest && e.target.closest('.hm-popover-grid-body.is-scroll, .hm-popover.hm-popover--list');
-      if (!sc) return;
+      const p = isInOpenPopover(e.target);
+      if (!p) return;
+      const sc = getPopoverScrollable(e.target, p);
+      if (!sc) { e.preventDefault(); return; }
       const dy = e.touches[0].clientY - popTouchStartY;
       const atTop = sc.scrollTop <= 0;
       const atBottom = sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 1;
-      const cannotScroll = sc.scrollHeight <= sc.clientHeight;
-      if (cannotScroll || (dy > 0 && atTop) || (dy < 0 && atBottom)) e.preventDefault();
+      if ((dy > 0 && atTop) || (dy < 0 && atBottom)) e.preventDefault();
+    }, { passive: false });
+    // 桌機滾輪同樣處理
+    document.addEventListener('wheel', (e) => {
+      const p = isInOpenPopover(e.target);
+      if (!p) return;
+      const sc = getPopoverScrollable(e.target, p);
+      if (!sc) { e.preventDefault(); return; }
+      const atTop = sc.scrollTop <= 0;
+      const atBottom = sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 1;
+      if ((e.deltaY < 0 && atTop) || (e.deltaY > 0 && atBottom)) e.preventDefault();
     }, { passive: false });
 
     // Popover 內部點擊事件委派，避免 train.key 含特殊字元時破壞 inline onclick
