@@ -894,6 +894,7 @@
     let themeInitialized = false;
     let searchDebounceTimer = null;
     let selectedTypeIds = new Set(); // 空集合＝不篩選（顯示全部車種）
+    let currentTimeDistDate = null;
 
     function escapeHtml(str) {
       return String(str == null ? '' : str)
@@ -1078,18 +1079,33 @@
         }).join('');
     }
 
+    function getTypeFilteredTrains() {
+      if (selectedTypeIds.size === 0) return cachedTrains;
+      return cachedTrains.filter(train => selectedTypeIds.has(getTrainTypeId(train.type)));
+    }
+
+    function onTypeFilterChanged() {
+      if (currentDismissPopover) currentDismissPopover();
+      syncTypeFilterState();
+      renderHeatmap(getTypeFilteredTrains());
+      if (currentTimeDistDate) {
+        const dayTrains = heatmapDateMap[currentTimeDistDate];
+        if (dayTrains && dayTrains.length > 0) showDayDistribution(currentTimeDistDate, false);
+        else closeTimeDist();
+      }
+      filterAndRender();
+    }
+
     function toggleTypeFilter(id) {
       if (selectedTypeIds.has(id)) selectedTypeIds.delete(id);
       else selectedTypeIds.add(id);
-      syncTypeFilterState();
-      filterAndRender();
+      onTypeFilterChanged();
     }
 
     function clearTypeFilter() {
       if (selectedTypeIds.size === 0) return;
       selectedTypeIds.clear();
-      syncTypeFilterState();
-      filterAndRender();
+      onTypeFilterChanged();
     }
 
     function updateSearchClearBtn() {
@@ -1255,7 +1271,7 @@
       cachedTrainMap = trainMap;
       renderLegend();
       renderTypeFilter();
-      renderHeatmap(allTrains);
+      renderHeatmap(getTypeFilteredTrains());
       filterAndRender();
     }
 
@@ -1671,12 +1687,13 @@
       container.innerHTML = htmlParts.join('');
     }
 
-    function showDayDistribution(dateStr) {
+    function showDayDistribution(dateStr, shouldScroll = true) {
       if (currentDismissPopover) currentDismissPopover();
       const widget = document.getElementById('time-dist-widget');
       const title = document.getElementById('time-dist-title');
       const body = document.getElementById('time-dist-body');
       const trains = heatmapDateMap[dateStr] || [];
+      currentTimeDistDate = dateStr;
 
       const hourCounts = {};
       trains.forEach(t => {
@@ -1702,10 +1719,11 @@
 
       body.innerHTML = html;
       widget.classList.add('is-open');
-      widget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (shouldScroll) widget.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function closeTimeDist() {
+      currentTimeDistDate = null;
       document.getElementById('time-dist-widget').classList.remove('is-open');
     }
 
