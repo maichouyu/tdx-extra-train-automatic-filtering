@@ -145,7 +145,7 @@
 
     .filter-bar { display: flex; flex-wrap: wrap; gap: 14px 16px; margin-bottom: 20px; width: 100%; }
     .filter-group { display: flex; flex-direction: column; gap: 6px; flex: 1 1 260px; min-width: 0; }
-    .filter-group-dir { flex: 0 0 116px; }
+    .filter-group-dir { flex: 0 0 auto; }
     .filter-group-full { flex: 1 0 100%; }
     .filter-label { font-size: 0.84rem; color: var(--accent-color); font-weight: 800; padding-left: 4px; }
     .search-input-wrap { position: relative; width: 100%; display: flex; align-items: center; }
@@ -222,25 +222,60 @@
       transition: transform 0.08s var(--snap-in);
     }
 
-    /* 行車方向（順／逆）：沿用排序方式滑動膠囊樣式，未選取時顯示全部 */
-    .dir-btn-group .dir-thumb {
-      opacity: 0;
-      transform: translateX(0) scale(0.8);
-      transition: transform 0.38s var(--spring-bouncy), opacity 0.2s ease, background 0.22s ease;
+    /* 方向篩選（順／逆）：M3 Expressive 摺疊打勾 Filter Chip（單選可取消；未選＝顯示全部） */
+    .dir-btn-group { display: inline-flex; align-items: center; gap: 6px; }
+    .dir-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0;
+      background: var(--input-bg); border: 1.5px solid var(--border-color);
+      color: var(--text-muted); padding: 10px 16px; border-radius: 14px;
+      font-size: 0.85rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+      user-select: none; -webkit-user-select: none;
+      touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      transition:
+        gap 0.26s var(--spring-smooth),
+        border-radius 0.28s var(--spring-smooth),
+        background 0.22s ease,
+        color 0.22s ease,
+        border-color 0.22s ease,
+        transform 0.32s var(--spring-bouncy);
     }
-    .dir-btn-group[data-side="ni"] .dir-thumb {
-      transform: translateX(100%) scale(0.8);
+    .dir-btn .dir-indicator {
+      position: relative; width: 0; height: 14px; flex: none; overflow: hidden;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: width 0.26s var(--spring-smooth);
     }
-    .dir-btn-group[data-active="shun"] .dir-thumb {
-      opacity: 1;
-      transform: translateX(0) scale(1);
+    .dir-btn .dir-check {
+      width: 14px; height: 14px; flex: none;
+      stroke: currentColor; stroke-width: 2.8;
+      stroke-linecap: round; stroke-linejoin: round; fill: none;
+      transform: scale(0) rotate(-25deg); opacity: 0;
+      transition: transform 0.34s var(--spring-bouncy), opacity 0.18s ease;
     }
-    .dir-btn-group[data-active="ni"] .dir-thumb {
-      opacity: 1;
-      transform: translateX(100%) scale(1);
+    .dir-btn.active {
+      gap: 5px;
+      background: var(--accent-color); border-color: var(--accent-color);
+      color: #121212; font-weight: 800; border-radius: 22px;
     }
-    .dir-btn-group .sort-btn {
-      padding: 8px 10px;
+    .dir-btn.active .dir-indicator { width: 14px; }
+    .dir-btn.active .dir-check { transform: scale(1) rotate(0deg); opacity: 1; }
+    @media (hover: hover) and (pointer: fine) {
+      .dir-btn:hover {
+        background: var(--surface-highest);
+        color: var(--text-main);
+        border-color: color-mix(in srgb, var(--accent-color) 42%, transparent);
+      }
+      .dir-btn.active:hover {
+        background: var(--accent-color);
+        border-color: var(--accent-color);
+        color: #121212;
+        filter: brightness(1.06);
+      }
+    }
+    .dir-btn:active,
+    .dir-btn.is-pressed {
+      transform: scale(0.93);
+      border-radius: 9px;
+      transition: transform 0.08s var(--snap-in), border-radius 0.08s var(--snap-in);
     }
 
     /* 車種篩選：M3 Expressive Filter Chip（可複選；未選任何車種＝顯示全部） */
@@ -447,7 +482,10 @@
       .date-range { font-size: 0.78rem; }
       .update-time { grid-column: 1 / -1; grid-row: 3; justify-self: start; font-size: 0.72rem; }
       .filter-group { flex: 1 1 auto; }
-      .filter-group-dir { flex: 1 1 auto; }
+      .filter-group-dir { flex: 0 0 auto; flex-direction: row; align-items: center; gap: 8px; }
+      .filter-group-dir .filter-label { white-space: nowrap; }
+      .dir-btn { padding: 6px 13px; font-size: 0.8rem; border-radius: 12px; }
+      .dir-btn.active { border-radius: 20px; }
       .train-card {
         width: 100% !important; flex-direction: column; align-items: stretch;
         gap: 12px; padding: 16px; border-radius: 20px;
@@ -881,10 +919,9 @@
       </div>
       <div class="filter-group filter-group-dir">
         <span class="filter-label">方向篩選：</span>
-        <div class="sort-btn-group dir-btn-group" id="dir-btn-group" data-active="" data-side="shun" role="group" aria-label="方向篩選">
-          <span class="sort-thumb dir-thumb" aria-hidden="true"></span>
-          <button type="button" class="sort-btn" id="dir-shun" aria-pressed="false" onclick="toggleDirFilter('shun')">順</button>
-          <button type="button" class="sort-btn" id="dir-ni" aria-pressed="false" onclick="toggleDirFilter('ni')">逆</button>
+        <div class="dir-btn-group" id="dir-btn-group" role="group" aria-label="方向篩選">
+          <button type="button" class="dir-btn" id="dir-shun" aria-pressed="false" onclick="toggleDirFilter('shun')"><span class="dir-indicator" aria-hidden="true"><svg class="dir-check" viewBox="0 0 16 16"><polyline points="3.2 8.5 6.6 11.8 12.8 4.6"></polyline></svg></span><span>順</span></button>
+          <button type="button" class="dir-btn" id="dir-ni" aria-pressed="false" onclick="toggleDirFilter('ni')"><span class="dir-indicator" aria-hidden="true"><svg class="dir-check" viewBox="0 0 16 16"><polyline points="3.2 8.5 6.6 11.8 12.8 4.6"></polyline></svg></span><span>逆</span></button>
         </div>
       </div>
       <div class="filter-group filter-group-full">
@@ -990,7 +1027,7 @@
     }
 
     // 統一的 M3 Expressive 輕點駐留委派器：確保快速輕點也有完整按壓形變與回彈
-    const PRESSABLE_SELECTOR = '.theme-toggle-btn, .sort-btn, .type-btn, .hm-toggle-btn, .toggle-btn, .hm-cell.has-trains, .hour-cell.has-data, .back-to-top, .download-btn';
+    const PRESSABLE_SELECTOR = '.theme-toggle-btn, .sort-btn, .dir-btn, .type-btn, .hm-toggle-btn, .toggle-btn, .hm-cell.has-trains, .hour-cell.has-data, .back-to-top, .download-btn';
     const pressTimers = new WeakMap();
     const pressStarts = new WeakMap();
 
@@ -1166,13 +1203,8 @@
     }
 
     function syncDirFilterState() {
-      const group = document.getElementById('dir-btn-group');
       const shunBtn = document.getElementById('dir-shun');
       const niBtn = document.getElementById('dir-ni');
-      if (group) {
-        if (selectedDir) group.dataset.side = selectedDir;
-        group.dataset.active = selectedDir;
-      }
       if (shunBtn) {
         shunBtn.classList.toggle('active', selectedDir === 'shun');
         shunBtn.setAttribute('aria-pressed', String(selectedDir === 'shun'));
@@ -1184,19 +1216,7 @@
     }
 
     function toggleDirFilter(dir) {
-      const prevDir = selectedDir;
       selectedDir = (selectedDir === dir) ? '' : dir;
-      // 若從未選狀態直接切換到另一側，先無動畫對齊滑塊位置再淡入展開
-      if (!prevDir && selectedDir) {
-        const group = document.getElementById('dir-btn-group');
-        const thumb = group && group.querySelector('.dir-thumb');
-        if (group && thumb && group.dataset.side !== selectedDir) {
-          thumb.style.transition = 'none';
-          group.dataset.side = selectedDir;
-          void thumb.offsetWidth;
-          thumb.style.transition = '';
-        }
-      }
       onFacetFilterChanged();
     }
 
