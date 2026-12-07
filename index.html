@@ -941,6 +941,7 @@
     let themeInitialized = false;
     let searchDebounceTimer = null;
     let selectedTypeIds = new Set(); // 空集合＝不篩選（顯示全部車種）
+    let availableTypeIds = [];
     let currentTimeDistDate = null;
 
     function escapeHtml(str) {
@@ -1112,8 +1113,12 @@
       // 只列出目前資料中實際存在的車種
       const presentIds = new Set(cachedTrains.map(t => getTrainTypeId(t.type)));
       const availableTypes = TYPE_FILTERS.filter(f => presentIds.has(f.id));
-      // 資料更新後，已不存在的車種不應繼續處於選取狀態
+      availableTypeIds = availableTypes.map(f => f.id);
+      // 資料更新後，已不存在的車種不應繼續處於選取狀態；若剩餘車種已全選則切回「全部」
       selectedTypeIds.forEach(id => { if (!presentIds.has(id)) selectedTypeIds.delete(id); });
+      if (availableTypeIds.length > 0 && availableTypeIds.every(tid => selectedTypeIds.has(tid))) {
+        selectedTypeIds.clear();
+      }
       const allActive = selectedTypeIds.size === 0;
       group.innerHTML =
         `<button type="button" class="type-btn type-btn-all${allActive ? ' active' : ''}" aria-pressed="${allActive}" onclick="clearTypeFilter()">` +
@@ -1148,6 +1153,9 @@
     function toggleTypeFilter(id) {
       if (selectedTypeIds.has(id)) selectedTypeIds.delete(id);
       else selectedTypeIds.add(id);
+      if (availableTypeIds.length > 0 && availableTypeIds.every(tid => selectedTypeIds.has(tid))) {
+        selectedTypeIds.clear();
+      }
       onTypeFilterChanged();
     }
 
