@@ -231,6 +231,10 @@
       font-size: 0.85rem; font-weight: 700; cursor: pointer; white-space: nowrap;
       user-select: none; -webkit-user-select: none;
       touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      /* 強制獨立 GPU 合成層，修正 Android WebView 圓角動畫未重繪殘留方形 Bug */
+      transform: translateZ(0);
+      backface-visibility: hidden;
+      will-change: transform, border-radius;
       transition:
         gap 0.26s var(--spring-smooth),
         border-radius 0.28s var(--spring-smooth),
@@ -273,7 +277,7 @@
     }
     .dir-btn:active,
     .dir-btn.is-pressed {
-      transform: scale(0.93);
+      transform: translateZ(0) scale(0.93);
       border-radius: 9px;
       transition: transform 0.08s var(--snap-in), border-radius 0.08s var(--snap-in);
     }
@@ -289,6 +293,10 @@
       font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap;
       user-select: none; -webkit-user-select: none;
       touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      /* 強制獨立 GPU 合成層，修正 Android WebView 圓角動畫未重繪殘留方形 Bug */
+      transform: translateZ(0);
+      backface-visibility: hidden;
+      will-change: transform, border-radius;
       transition:
         border-radius 0.28s var(--spring-smooth),
         background 0.22s ease,
@@ -351,7 +359,7 @@
     }
     .type-btn:active,
     .type-btn.is-pressed {
-      transform: scale(0.93);
+      transform: translateZ(0) scale(0.93);
       border-radius: 8px;
       transition: transform 0.08s var(--snap-in), border-radius 0.08s var(--snap-in);
     }
