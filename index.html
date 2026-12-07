@@ -68,7 +68,6 @@
     }
 
     .container { width: 100%; margin: 0 auto; }
-    .top-controls { display: flex; justify-content: flex-end; margin-bottom: 10px; width: 100%; }
     .theme-toggle-btn {
       position: relative;
       background: transparent;
@@ -110,25 +109,39 @@
     }
 
     header {
-      display: flex; justify-content: space-between; align-items: flex-end;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: auto auto;
+      column-gap: 20px; row-gap: 6px;
+      align-items: center;
       background: var(--card-bg);
       border: 1.5px solid color-mix(in srgb, var(--accent-color) 45%, var(--border-color));
       border-radius: 26px; padding: 16px 20px;
-      margin-bottom: 18px; gap: 20px; width: 100%;
+      margin-bottom: 18px; width: 100%;
       transition: background 0.35s var(--spring-smooth), border-color 0.35s var(--spring-smooth);
     }
     h1 {
+      grid-column: 1; grid-row: 1;
       margin: 0; font-size: 1.48rem; color: var(--accent-color);
       font-weight: 900; letter-spacing: -0.02em; line-height: 1.3;
     }
+    header .theme-toggle-btn {
+      grid-column: 2; grid-row: 1;
+      justify-self: end; align-self: start;
+    }
     .header-sub {
-      display: flex; flex-direction: column; gap: 2px; margin-top: 6px;
+      grid-column: 1; grid-row: 2;
+      display: flex; flex-direction: column; gap: 2px; margin-top: 0;
     }
     .date-range {
       font-size: 0.82rem; color: var(--text-muted); font-weight: 600;
       line-height: 1.45;
     }
-    .update-time { font-size: 0.76rem; color: var(--text-hint); white-space: nowrap; }
+    .update-time {
+      grid-column: 2; grid-row: 2;
+      justify-self: end; align-self: end;
+      font-size: 0.76rem; color: var(--text-hint); white-space: nowrap;
+    }
 
     .filter-bar { display: flex; flex-wrap: wrap; gap: 14px 16px; margin-bottom: 20px; width: 100%; }
     .filter-group { display: flex; flex-direction: column; gap: 6px; flex: 1 1 280px; min-width: 0; }
@@ -166,37 +179,46 @@
     }
     .search-clear-btn:active { transform: translateY(-50%) scale(0.88); }
 
-    /* 排序方式：M3 Expressive Connected Button Group */
-    .sort-btn-group { display: flex; gap: 3px; width: 100%; }
+    /* 排序方式：M3 Expressive 滑動膠囊分段選擇器（單選） */
+    .sort-btn-group {
+      position: relative; display: flex; align-items: center;
+      width: 100%; padding: 4px; border-radius: 999px;
+      background: var(--input-bg); border: 1.5px solid var(--border-color);
+    }
+    .sort-thumb {
+      position: absolute; top: 4px; bottom: 4px; left: 4px;
+      width: calc(50% - 4px); border-radius: 999px;
+      background: var(--accent-color);
+      pointer-events: none; z-index: 0;
+      transform: translateX(0);
+      transition: transform 0.38s var(--spring-bouncy), background 0.22s ease;
+    }
+    .sort-btn-group[data-active="number-first"] .sort-thumb {
+      transform: translateX(100%);
+    }
     .sort-btn {
-      flex: 1; background: var(--input-bg); border: 1.5px solid var(--border-color);
-      color: var(--text-muted); padding: 10px 14px; border-radius: 6px;
+      position: relative; z-index: 1; flex: 1;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: transparent; border: none; border-radius: 999px;
+      color: var(--text-muted); padding: 8px 12px;
       font-size: 0.85rem; font-weight: 700; cursor: pointer;
       user-select: none; -webkit-user-select: none;
       touch-action: manipulation; -webkit-tap-highlight-color: transparent;
-      transition:
-        border-radius 0.28s var(--spring-smooth),
-        background 0.22s ease,
-        color 0.22s ease,
-        border-color 0.22s ease,
-        transform 0.32s var(--spring-bouncy);
       text-align: center; white-space: nowrap;
+      transition:
+        color 0.22s ease,
+        transform 0.3s var(--spring-bouncy);
     }
-    .sort-btn:first-child { border-radius: 22px 6px 6px 22px; }
-    .sort-btn:last-child { border-radius: 6px 22px 22px 6px; }
+    .sort-btn.active {
+      color: #121212; font-weight: 800;
+    }
     @media (hover: hover) and (pointer: fine) {
-      .sort-btn:hover { background: var(--surface-highest); color: var(--text-main); }
-      .sort-btn.active:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #121212; }
+      .sort-btn:not(.active):hover { color: var(--text-main); }
     }
     .sort-btn:active,
     .sort-btn.is-pressed {
-      transform: scale(0.96);
-      border-radius: 10px;
-      transition: transform 0.08s var(--snap-in), border-radius 0.08s var(--snap-in);
-    }
-    .sort-btn.active {
-      background: var(--accent-color); border-color: var(--accent-color);
-      color: #121212; font-weight: 800; border-radius: 22px;
+      transform: scale(0.95);
+      transition: transform 0.08s var(--snap-in);
     }
 
     /* 車種篩選：M3 Expressive Filter Chip（可複選；未選任何車種＝顯示全部） */
@@ -383,16 +405,25 @@
     @media (max-width: 768px) {
       body { padding: 12px; }
       .container, header, .filter-bar { width: 100% !important; min-width: 100%; }
-      header, .filter-bar { flex-direction: column; align-items: stretch; }
-      header { border-radius: 22px; padding: 14px 16px; gap: 8px; }
+      .filter-bar { flex-direction: column; align-items: stretch; }
+      header {
+        border-radius: 22px; padding: 14px;
+        column-gap: 8px; row-gap: 5px;
+      }
       h1 {
-        font-size: clamp(0.95rem, calc((100vw - 64px) / 15.4), 1.45rem);
+        align-self: center;
+        font-size: clamp(0.88rem, calc((100vw - 102px) / 15.2), 1.45rem);
         letter-spacing: -0.025em;
         white-space: nowrap;
       }
-      .header-sub { margin-top: 5px; }
+      header .theme-toggle-btn {
+        width: 34px; height: 34px; font-size: 0.8rem;
+        align-self: center;
+      }
+      header .theme-toggle-btn::before { border-radius: 12px; }
+      .header-sub { grid-column: 1 / -1; grid-row: 2; margin-top: 2px; }
       .date-range { font-size: 0.78rem; }
-      .update-time { font-size: 0.72rem; }
+      .update-time { grid-column: 1 / -1; grid-row: 3; justify-self: start; font-size: 0.72rem; }
       .filter-group { flex: 1 1 auto; }
       .train-card {
         width: 100% !important; flex-direction: column; align-items: stretch;
@@ -799,17 +830,12 @@
 <body>
 
   <div class="container" id="main-container">
-    <div class="top-controls" id="top-controls">
-      <button type="button" id="themeToggle" class="theme-toggle-btn" aria-label="切換為淺色模式" title="切換深色／淺色模式" onclick="toggleTheme()"><span>淺</span></button>
-    </div>
-
     <header id="main-header">
-      <div>
-        <h1>臺鐵45天內加班或班次調整時刻表</h1>
-        <div class="header-sub">
-          <div class="date-range" id="date-range"></div>
-          <div class="date-range" id="total-train-count"></div>
-        </div>
+      <h1>臺鐵45天內加班或班次調整時刻表</h1>
+      <button type="button" id="themeToggle" class="theme-toggle-btn" aria-label="切換為淺色模式" title="切換深色／淺色模式" onclick="toggleTheme()"><span>淺</span></button>
+      <div class="header-sub">
+        <div class="date-range" id="date-range"></div>
+        <div class="date-range" id="total-train-count"></div>
       </div>
       <div class="update-time" id="last-updated">載入中...</div>
     </header>
@@ -824,7 +850,8 @@
       </div>
       <div class="filter-group">
         <span class="filter-label">排序方式：</span>
-        <div class="sort-btn-group">
+        <div class="sort-btn-group" id="sort-btn-group" data-active="date-first" role="group" aria-label="排序方式">
+          <span class="sort-thumb" aria-hidden="true"></span>
           <button type="button" class="sort-btn active" id="sort-date" aria-pressed="true" onclick="setSortType('date-first')">先日期再時間</button>
           <button type="button" class="sort-btn" id="sort-num" aria-pressed="false" onclick="setSortType('number-first')">純車次號碼大小</button>
         </div>
@@ -1051,8 +1078,10 @@
 
     function setSortType(type) {
       currentSortType = type;
+      const group = document.getElementById('sort-btn-group');
       const dateBtn = document.getElementById('sort-date');
       const numBtn = document.getElementById('sort-num');
+      if (group) group.dataset.active = type;
       dateBtn.classList.toggle('active', type === 'date-first');
       numBtn.classList.toggle('active', type === 'number-first');
       dateBtn.setAttribute('aria-pressed', String(type === 'date-first'));
@@ -1325,7 +1354,7 @@
 
     function updateContainerWidth(force = false) {
       if (layoutViewportWidth !== null && !force) return;
-      const targets = [document.getElementById('main-container'), document.getElementById('main-header'), document.getElementById('filter-bar'), document.getElementById('top-controls')];
+      const targets = [document.getElementById('main-container'), document.getElementById('main-header'), document.getElementById('filter-bar')].filter(Boolean);
       targets.forEach(el => { el.style.width = ''; });
       document.body.style.minWidth = '';
       const screenWidth = window.innerWidth;
