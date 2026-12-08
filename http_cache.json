@@ -3731,22 +3731,22 @@
     "tt_count": 911
   },
   "2026-12-08": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [],
     "tt_count": 906
   },
   "2026-12-09": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [],
     "tt_count": 905
   },
   "2026-12-10": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [],
     "tt_count": 908
   },
   "2026-12-11": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [
       [
         "5181",
@@ -4024,8 +4024,672 @@
     "tt_count": 929
   },
   "2026-12-12": {
-    "last_modified": "Wed, 02 Dec 2026 01:10:05 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [
+      [
+        "1283",
+        1283,
+        "2026-12-12",
+        "基隆",
+        "22:18",
+        "新竹",
+        "00:43",
+        "+",
+        [
+          {
+            "station": "基隆",
+            "arrival": "22:18",
+            "departure": "22:18"
+          },
+          {
+            "station": "三坑",
+            "arrival": "22:22",
+            "departure": "22:22"
+          },
+          {
+            "station": "八堵",
+            "arrival": "22:25",
+            "departure": "22:26"
+          },
+          {
+            "station": "七堵",
+            "arrival": "22:30",
+            "departure": "22:32"
+          },
+          {
+            "station": "百福",
+            "arrival": "22:35",
+            "departure": "22:36"
+          },
+          {
+            "station": "五堵",
+            "arrival": "22:39",
+            "departure": "22:40"
+          },
+          {
+            "station": "汐止",
+            "arrival": "22:42",
+            "departure": "22:43"
+          },
+          {
+            "station": "汐科",
+            "arrival": "22:45",
+            "departure": "22:45"
+          },
+          {
+            "station": "南港",
+            "arrival": "22:50",
+            "departure": "22:50"
+          },
+          {
+            "station": "松山",
+            "arrival": "22:54",
+            "departure": "22:55"
+          },
+          {
+            "station": "臺北",
+            "arrival": "23:02",
+            "departure": "23:06"
+          },
+          {
+            "station": "萬華",
+            "arrival": "23:10",
+            "departure": "23:10"
+          },
+          {
+            "station": "板橋",
+            "arrival": "23:15",
+            "departure": "23:16"
+          },
+          {
+            "station": "浮洲",
+            "arrival": "23:19",
+            "departure": "23:19"
+          },
+          {
+            "station": "樹林",
+            "arrival": "23:22",
+            "departure": "23:23"
+          },
+          {
+            "station": "南樹林",
+            "arrival": "23:26",
+            "departure": "23:26"
+          },
+          {
+            "station": "山佳",
+            "arrival": "23:29",
+            "departure": "23:29"
+          },
+          {
+            "station": "鶯歌",
+            "arrival": "23:33",
+            "departure": "23:34"
+          },
+          {
+            "station": "鳳鳴",
+            "arrival": "23:39",
+            "departure": "23:40"
+          },
+          {
+            "station": "桃園",
+            "arrival": "23:44",
+            "departure": "23:45"
+          },
+          {
+            "station": "內壢",
+            "arrival": "23:50",
+            "departure": "23:51"
+          },
+          {
+            "station": "中壢",
+            "arrival": "23:55",
+            "departure": "23:56"
+          },
+          {
+            "station": "平鎮",
+            "arrival": "23:58",
+            "departure": "23:59"
+          },
+          {
+            "station": "埔心",
+            "arrival": "00:03",
+            "departure": "00:03"
+          },
+          {
+            "station": "楊梅",
+            "arrival": "00:08",
+            "departure": "00:10"
+          },
+          {
+            "station": "富岡",
+            "arrival": "00:15",
+            "departure": "00:15"
+          },
+          {
+            "station": "新富",
+            "arrival": "00:18",
+            "departure": "00:20"
+          },
+          {
+            "station": "北湖",
+            "arrival": "00:22",
+            "departure": "00:22"
+          },
+          {
+            "station": "湖口",
+            "arrival": "00:25",
+            "departure": "00:25"
+          },
+          {
+            "station": "新豐",
+            "arrival": "00:30",
+            "departure": "00:31"
+          },
+          {
+            "station": "竹北",
+            "arrival": "00:35",
+            "departure": "00:36"
+          },
+          {
+            "station": "北新竹",
+            "arrival": "00:40",
+            "departure": "00:40"
+          },
+          {
+            "station": "新竹",
+            "arrival": "00:43",
+            "departure": "00:43"
+          }
+        ],
+        "區間",
+        "在埔心跨日。※配合「2026新北市歡樂耶誕活動」，本次車於12月12-13日(2天，各跨次日)延長行駛至【新竹站】。",
+        "西部幹線",
+        [
+          "2026-12-12",
+          "2026-12-13"
+        ],
+        "民國115年12月12、13日行駛。在埔心跨日。※配合「2026新北市歡樂耶誕活動」，本次車於12月12-13日(2天，各跨次日)延長行駛至【新竹站】。"
+      ],
+      [
+        "1477",
+        1477,
+        "2026-12-12",
+        "板橋",
+        "21:54",
+        "新竹",
+        "23:22",
+        "+",
+        [
+          {
+            "station": "板橋",
+            "arrival": "21:47",
+            "departure": "21:54"
+          },
+          {
+            "station": "浮洲",
+            "arrival": "21:57",
+            "departure": "21:57"
+          },
+          {
+            "station": "樹林",
+            "arrival": "22:01",
+            "departure": "22:02"
+          },
+          {
+            "station": "南樹林",
+            "arrival": "22:04",
+            "departure": "22:05"
+          },
+          {
+            "station": "山佳",
+            "arrival": "22:07",
+            "departure": "22:08"
+          },
+          {
+            "station": "鶯歌",
+            "arrival": "22:12",
+            "departure": "22:13"
+          },
+          {
+            "station": "鳳鳴",
+            "arrival": "22:17",
+            "departure": "22:17"
+          },
+          {
+            "station": "桃園",
+            "arrival": "22:21",
+            "departure": "22:22"
+          },
+          {
+            "station": "內壢",
+            "arrival": "22:27",
+            "departure": "22:27"
+          },
+          {
+            "station": "中壢",
+            "arrival": "22:32",
+            "departure": "22:33"
+          },
+          {
+            "station": "平鎮",
+            "arrival": "22:35",
+            "departure": "22:36"
+          },
+          {
+            "station": "埔心",
+            "arrival": "22:40",
+            "departure": "22:40"
+          },
+          {
+            "station": "楊梅",
+            "arrival": "22:44",
+            "departure": "22:50"
+          },
+          {
+            "station": "富岡",
+            "arrival": "22:55",
+            "departure": "22:55"
+          },
+          {
+            "station": "新富",
+            "arrival": "22:57",
+            "departure": "22:58"
+          },
+          {
+            "station": "北湖",
+            "arrival": "23:00",
+            "departure": "23:00"
+          },
+          {
+            "station": "湖口",
+            "arrival": "23:03",
+            "departure": "23:04"
+          },
+          {
+            "station": "新豐",
+            "arrival": "23:09",
+            "departure": "23:10"
+          },
+          {
+            "station": "竹北",
+            "arrival": "23:14",
+            "departure": "23:15"
+          },
+          {
+            "station": "北新竹",
+            "arrival": "23:19",
+            "departure": "23:19"
+          },
+          {
+            "station": "新竹",
+            "arrival": "23:22",
+            "departure": "23:22"
+          }
+        ],
+        "區間",
+        "",
+        "西部幹線",
+        [
+          "2026-12-12",
+          "2026-12-13"
+        ],
+        "民國115年12月12、13日行駛。"
+      ],
+      [
+        "1481",
+        1481,
+        "2026-12-12",
+        "板橋",
+        "22:20",
+        "湖口",
+        "23:25",
+        "+",
+        [
+          {
+            "station": "板橋",
+            "arrival": "22:15",
+            "departure": "22:20"
+          },
+          {
+            "station": "浮洲",
+            "arrival": "22:23",
+            "departure": "22:23"
+          },
+          {
+            "station": "樹林",
+            "arrival": "22:27",
+            "departure": "22:28"
+          },
+          {
+            "station": "南樹林",
+            "arrival": "22:30",
+            "departure": "22:31"
+          },
+          {
+            "station": "山佳",
+            "arrival": "22:33",
+            "departure": "22:34"
+          },
+          {
+            "station": "鶯歌",
+            "arrival": "22:38",
+            "departure": "22:39"
+          },
+          {
+            "station": "鳳鳴",
+            "arrival": "22:43",
+            "departure": "22:43"
+          },
+          {
+            "station": "桃園",
+            "arrival": "22:47",
+            "departure": "22:48"
+          },
+          {
+            "station": "內壢",
+            "arrival": "22:53",
+            "departure": "22:53"
+          },
+          {
+            "station": "中壢",
+            "arrival": "22:58",
+            "departure": "22:59"
+          },
+          {
+            "station": "平鎮",
+            "arrival": "23:01",
+            "departure": "23:02"
+          },
+          {
+            "station": "埔心",
+            "arrival": "23:06",
+            "departure": "23:06"
+          },
+          {
+            "station": "楊梅",
+            "arrival": "23:10",
+            "departure": "23:11"
+          },
+          {
+            "station": "富岡",
+            "arrival": "23:16",
+            "departure": "23:16"
+          },
+          {
+            "station": "新富",
+            "arrival": "23:18",
+            "departure": "23:19"
+          },
+          {
+            "station": "北湖",
+            "arrival": "23:21",
+            "departure": "23:21"
+          },
+          {
+            "station": "湖口",
+            "arrival": "23:25",
+            "departure": "23:25"
+          }
+        ],
+        "區間",
+        "",
+        "西部幹線",
+        [
+          "2026-12-12",
+          "2026-12-13"
+        ],
+        "民國115年12月12、13日行駛。"
+      ],
+      [
+        "1485",
+        1485,
+        "2026-12-12",
+        "板橋",
+        "22:30",
+        "新竹",
+        "23:56",
+        "+",
+        [
+          {
+            "station": "板橋",
+            "arrival": "22:30",
+            "departure": "22:30"
+          },
+          {
+            "station": "浮洲",
+            "arrival": "22:33",
+            "departure": "22:33"
+          },
+          {
+            "station": "樹林",
+            "arrival": "22:37",
+            "departure": "22:38"
+          },
+          {
+            "station": "南樹林",
+            "arrival": "22:40",
+            "departure": "22:41"
+          },
+          {
+            "station": "山佳",
+            "arrival": "22:43",
+            "departure": "22:44"
+          },
+          {
+            "station": "鶯歌",
+            "arrival": "22:48",
+            "departure": "22:49"
+          },
+          {
+            "station": "鳳鳴",
+            "arrival": "22:53",
+            "departure": "22:53"
+          },
+          {
+            "station": "桃園",
+            "arrival": "22:57",
+            "departure": "22:58"
+          },
+          {
+            "station": "內壢",
+            "arrival": "23:03",
+            "departure": "23:03"
+          },
+          {
+            "station": "中壢",
+            "arrival": "23:08",
+            "departure": "23:09"
+          },
+          {
+            "station": "平鎮",
+            "arrival": "23:11",
+            "departure": "23:12"
+          },
+          {
+            "station": "埔心",
+            "arrival": "23:16",
+            "departure": "23:17"
+          },
+          {
+            "station": "楊梅",
+            "arrival": "23:21",
+            "departure": "23:22"
+          },
+          {
+            "station": "富岡",
+            "arrival": "23:27",
+            "departure": "23:28"
+          },
+          {
+            "station": "新富",
+            "arrival": "23:30",
+            "departure": "23:30"
+          },
+          {
+            "station": "北湖",
+            "arrival": "23:32",
+            "departure": "23:33"
+          },
+          {
+            "station": "湖口",
+            "arrival": "23:36",
+            "departure": "23:37"
+          },
+          {
+            "station": "新豐",
+            "arrival": "23:42",
+            "departure": "23:43"
+          },
+          {
+            "station": "竹北",
+            "arrival": "23:48",
+            "departure": "23:49"
+          },
+          {
+            "station": "北新竹",
+            "arrival": "23:53",
+            "departure": "23:53"
+          },
+          {
+            "station": "新竹",
+            "arrival": "23:56",
+            "departure": "23:56"
+          }
+        ],
+        "區間",
+        "",
+        "西部幹線",
+        [
+          "2026-12-12",
+          "2026-12-13"
+        ],
+        "民國115年12月12、13日行駛。"
+      ],
+      [
+        "1489",
+        1489,
+        "2026-12-12",
+        "板橋",
+        "23:06",
+        "新竹",
+        "00:28",
+        "+",
+        [
+          {
+            "station": "板橋",
+            "arrival": "23:00",
+            "departure": "23:06"
+          },
+          {
+            "station": "浮洲",
+            "arrival": "23:09",
+            "departure": "23:09"
+          },
+          {
+            "station": "樹林",
+            "arrival": "23:13",
+            "departure": "23:14"
+          },
+          {
+            "station": "南樹林",
+            "arrival": "23:16",
+            "departure": "23:17"
+          },
+          {
+            "station": "山佳",
+            "arrival": "23:19",
+            "departure": "23:20"
+          },
+          {
+            "station": "鶯歌",
+            "arrival": "23:24",
+            "departure": "23:25"
+          },
+          {
+            "station": "鳳鳴",
+            "arrival": "23:29",
+            "departure": "23:29"
+          },
+          {
+            "station": "桃園",
+            "arrival": "23:33",
+            "departure": "23:34"
+          },
+          {
+            "station": "內壢",
+            "arrival": "23:39",
+            "departure": "23:39"
+          },
+          {
+            "station": "中壢",
+            "arrival": "23:44",
+            "departure": "23:45"
+          },
+          {
+            "station": "平鎮",
+            "arrival": "23:47",
+            "departure": "23:48"
+          },
+          {
+            "station": "埔心",
+            "arrival": "23:52",
+            "departure": "23:52"
+          },
+          {
+            "station": "楊梅",
+            "arrival": "23:56",
+            "departure": "23:57"
+          },
+          {
+            "station": "富岡",
+            "arrival": "00:02",
+            "departure": "00:02"
+          },
+          {
+            "station": "新富",
+            "arrival": "00:04",
+            "departure": "00:05"
+          },
+          {
+            "station": "北湖",
+            "arrival": "00:07",
+            "departure": "00:07"
+          },
+          {
+            "station": "湖口",
+            "arrival": "00:10",
+            "departure": "00:10"
+          },
+          {
+            "station": "新豐",
+            "arrival": "00:15",
+            "departure": "00:16"
+          },
+          {
+            "station": "竹北",
+            "arrival": "00:20",
+            "departure": "00:21"
+          },
+          {
+            "station": "北新竹",
+            "arrival": "00:25",
+            "departure": "00:25"
+          },
+          {
+            "station": "新竹",
+            "arrival": "00:28",
+            "departure": "00:28"
+          }
+        ],
+        "區間",
+        "在富岡跨日。",
+        "西部幹線",
+        [
+          "2026-12-12"
+        ],
+        "民國115年12月12日行駛。在富岡跨日。"
+      ],
       [
         "4023",
         4023,
@@ -4293,11 +4957,551 @@
         "民國115年11月21日，民國115年12月5、12、19日行駛。"
       ]
     ],
-    "tt_count": 917
+    "tt_count": 921
   },
   "2026-12-13": {
-    "last_modified": "Wed, 02 Dec 2026 01:10:05 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [
+      [
+        "1283",
+        1283,
+        "2026-12-13",
+        "基隆",
+        "22:18",
+        "新竹",
+        "00:43",
+        "+",
+        [
+          {
+            "station": "基隆",
+            "arrival": "22:18",
+            "departure": "22:18"
+          },
+          {
+            "station": "三坑",
+            "arrival": "22:22",
+            "departure": "22:22"
+          },
+          {
+            "station": "八堵",
+            "arrival": "22:25",
+            "departure": "22:26"
+          },
+          {
+            "station": "七堵",
+            "arrival": "22:30",
+            "departure": "22:32"
+          },
+          {
+            "station": "百福",
+            "arrival": "22:35",
+            "departure": "22:36"
+          },
+          {
+            "station": "五堵",
+            "arrival": "22:39",
+            "departure": "22:40"
+          },
+          {
+            "station": "汐止",
+            "arrival": "22:42",
+            "departure": "22:43"
+          },
+          {
+            "station": "汐科",
+            "arrival": "22:45",
+            "departure": "22:45"
+          },
+          {
+            "station": "南港",
+            "arrival": "22:50",
+            "departure": "22:50"
+          },
+          {
+            "station": "松山",
+            "arrival": "22:54",
+            "departure": "22:55"
+          },
+          {
+            "station": "臺北",
+            "arrival": "23:02",
+            "departure": "23:06"
+          },
+          {
+            "station": "萬華",
+            "arrival": "23:10",
+            "departure": "23:10"
+          },
+          {
+            "station": "板橋",
+            "arrival": "23:15",
+            "departure": "23:16"
+          },
+          {
+            "station": "浮洲",
+            "arrival": "23:19",
+            "departure": "23:19"
+          },
+          {
+            "station": "樹林",
+            "arrival": "23:22",
+            "departure": "23:23"
+          },
+          {
+            "station": "南樹林",
+            "arrival": "23:26",
+            "departure": "23:26"
+          },
+          {
+            "station": "山佳",
+            "arrival": "23:29",
+            "departure": "23:29"
+          },
+          {
+            "station": "鶯歌",
+            "arrival": "23:33",
+            "departure": "23:34"
+          },
+          {
+            "station": "鳳鳴",
+            "arrival": "23:39",
+            "departure": "23:40"
+          },
+          {
+            "station": "桃園",
+            "arrival": "23:44",
+            "departure": "23:45"
+          },
+          {
+            "station": "內壢",
+            "arrival": "23:50",
+            "departure": "23:51"
+          },
+          {
+            "station": "中壢",
+            "arrival": "23:55",
+            "departure": "23:56"
+          },
+          {
+            "station": "平鎮",
+            "arrival": "23:58",
+            "departure": "23:59"
+          },
+          {
+            "station": "埔心",
+            "arrival": "00:03",
+            "departure": "00:03"
+          },
+          {
+            "station": "楊梅",
+            "arrival": "00:08",
+            "departure": "00:10"
+          },
+          {
+            "station": "富岡",
+            "arrival": "00:15",
+            "departure": "00:15"
+          },
+          {
+            "station": "新富",
+            "arrival": "00:18",
+            "departure": "00:20"
+          },
+          {
+            "station": "北湖",
+            "arrival": "00:22",
+            "departure": "00:22"
+          },
+          {
+            "station": "湖口",
+            "arrival": "00:25",
+            "departure": "00:25"
+          },
+          {
+            "station": "新豐",
+            "arrival": "00:30",
+            "departure": "00:31"
+          },
+          {
+            "station": "竹北",
+            "arrival": "00:35",
+            "departure": "00:36"
+          },
+          {
+            "station": "北新竹",
+            "arrival": "00:40",
+            "departure": "00:40"
+          },
+          {
+            "station": "新竹",
+            "arrival": "00:43",
+            "departure": "00:43"
+          }
+        ],
+        "區間",
+        "在埔心跨日。※配合「2026新北市歡樂耶誕活動」，本次車於12月12-13日(2天，各跨次日)延長行駛至【新竹站】。",
+        "西部幹線",
+        [
+          "2026-12-12",
+          "2026-12-13"
+        ],
+        "民國115年12月12、13日行駛。在埔心跨日。※配合「2026新北市歡樂耶誕活動」，本次車於12月12-13日(2天，各跨次日)延長行駛至【新竹站】。"
+      ],
+      [
+        "1477",
+        1477,
+        "2026-12-13",
+        "板橋",
+        "21:54",
+        "新竹",
+        "23:22",
+        "+",
+        [
+          {
+            "station": "板橋",
+            "arrival": "21:47",
+            "departure": "21:54"
+          },
+          {
+            "station": "浮洲",
+            "arrival": "21:57",
+            "departure": "21:57"
+          },
+          {
+            "station": "樹林",
+            "arrival": "22:01",
+            "departure": "22:02"
+          },
+          {
+            "station": "南樹林",
+            "arrival": "22:04",
+            "departure": "22:05"
+          },
+          {
+            "station": "山佳",
+            "arrival": "22:07",
+            "departure": "22:08"
+          },
+          {
+            "station": "鶯歌",
+            "arrival": "22:12",
+            "departure": "22:13"
+          },
+          {
+            "station": "鳳鳴",
+            "arrival": "22:17",
+            "departure": "22:17"
+          },
+          {
+            "station": "桃園",
+            "arrival": "22:21",
+            "departure": "22:22"
+          },
+          {
+            "station": "內壢",
+            "arrival": "22:27",
+            "departure": "22:27"
+          },
+          {
+            "station": "中壢",
+            "arrival": "22:32",
+            "departure": "22:33"
+          },
+          {
+            "station": "平鎮",
+            "arrival": "22:35",
+            "departure": "22:36"
+          },
+          {
+            "station": "埔心",
+            "arrival": "22:40",
+            "departure": "22:40"
+          },
+          {
+            "station": "楊梅",
+            "arrival": "22:44",
+            "departure": "22:50"
+          },
+          {
+            "station": "富岡",
+            "arrival": "22:55",
+            "departure": "22:55"
+          },
+          {
+            "station": "新富",
+            "arrival": "22:57",
+            "departure": "22:58"
+          },
+          {
+            "station": "北湖",
+            "arrival": "23:00",
+            "departure": "23:00"
+          },
+          {
+            "station": "湖口",
+            "arrival": "23:03",
+            "departure": "23:04"
+          },
+          {
+            "station": "新豐",
+            "arrival": "23:09",
+            "departure": "23:10"
+          },
+          {
+            "station": "竹北",
+            "arrival": "23:14",
+            "departure": "23:15"
+          },
+          {
+            "station": "北新竹",
+            "arrival": "23:19",
+            "departure": "23:19"
+          },
+          {
+            "station": "新竹",
+            "arrival": "23:22",
+            "departure": "23:22"
+          }
+        ],
+        "區間",
+        "",
+        "西部幹線",
+        [
+          "2026-12-12",
+          "2026-12-13"
+        ],
+        "民國115年12月12、13日行駛。"
+      ],
+      [
+        "1481",
+        1481,
+        "2026-12-13",
+        "板橋",
+        "22:20",
+        "湖口",
+        "23:25",
+        "+",
+        [
+          {
+            "station": "板橋",
+            "arrival": "22:15",
+            "departure": "22:20"
+          },
+          {
+            "station": "浮洲",
+            "arrival": "22:23",
+            "departure": "22:23"
+          },
+          {
+            "station": "樹林",
+            "arrival": "22:27",
+            "departure": "22:28"
+          },
+          {
+            "station": "南樹林",
+            "arrival": "22:30",
+            "departure": "22:31"
+          },
+          {
+            "station": "山佳",
+            "arrival": "22:33",
+            "departure": "22:34"
+          },
+          {
+            "station": "鶯歌",
+            "arrival": "22:38",
+            "departure": "22:39"
+          },
+          {
+            "station": "鳳鳴",
+            "arrival": "22:43",
+            "departure": "22:43"
+          },
+          {
+            "station": "桃園",
+            "arrival": "22:47",
+            "departure": "22:48"
+          },
+          {
+            "station": "內壢",
+            "arrival": "22:53",
+            "departure": "22:53"
+          },
+          {
+            "station": "中壢",
+            "arrival": "22:58",
+            "departure": "22:59"
+          },
+          {
+            "station": "平鎮",
+            "arrival": "23:01",
+            "departure": "23:02"
+          },
+          {
+            "station": "埔心",
+            "arrival": "23:06",
+            "departure": "23:06"
+          },
+          {
+            "station": "楊梅",
+            "arrival": "23:10",
+            "departure": "23:11"
+          },
+          {
+            "station": "富岡",
+            "arrival": "23:16",
+            "departure": "23:16"
+          },
+          {
+            "station": "新富",
+            "arrival": "23:18",
+            "departure": "23:19"
+          },
+          {
+            "station": "北湖",
+            "arrival": "23:21",
+            "departure": "23:21"
+          },
+          {
+            "station": "湖口",
+            "arrival": "23:25",
+            "departure": "23:25"
+          }
+        ],
+        "區間",
+        "",
+        "西部幹線",
+        [
+          "2026-12-12",
+          "2026-12-13"
+        ],
+        "民國115年12月12、13日行駛。"
+      ],
+      [
+        "1485",
+        1485,
+        "2026-12-13",
+        "板橋",
+        "22:30",
+        "新竹",
+        "23:56",
+        "+",
+        [
+          {
+            "station": "板橋",
+            "arrival": "22:30",
+            "departure": "22:30"
+          },
+          {
+            "station": "浮洲",
+            "arrival": "22:33",
+            "departure": "22:33"
+          },
+          {
+            "station": "樹林",
+            "arrival": "22:37",
+            "departure": "22:38"
+          },
+          {
+            "station": "南樹林",
+            "arrival": "22:40",
+            "departure": "22:41"
+          },
+          {
+            "station": "山佳",
+            "arrival": "22:43",
+            "departure": "22:44"
+          },
+          {
+            "station": "鶯歌",
+            "arrival": "22:48",
+            "departure": "22:49"
+          },
+          {
+            "station": "鳳鳴",
+            "arrival": "22:53",
+            "departure": "22:53"
+          },
+          {
+            "station": "桃園",
+            "arrival": "22:57",
+            "departure": "22:58"
+          },
+          {
+            "station": "內壢",
+            "arrival": "23:03",
+            "departure": "23:03"
+          },
+          {
+            "station": "中壢",
+            "arrival": "23:08",
+            "departure": "23:09"
+          },
+          {
+            "station": "平鎮",
+            "arrival": "23:11",
+            "departure": "23:12"
+          },
+          {
+            "station": "埔心",
+            "arrival": "23:16",
+            "departure": "23:17"
+          },
+          {
+            "station": "楊梅",
+            "arrival": "23:21",
+            "departure": "23:22"
+          },
+          {
+            "station": "富岡",
+            "arrival": "23:27",
+            "departure": "23:28"
+          },
+          {
+            "station": "新富",
+            "arrival": "23:30",
+            "departure": "23:30"
+          },
+          {
+            "station": "北湖",
+            "arrival": "23:32",
+            "departure": "23:33"
+          },
+          {
+            "station": "湖口",
+            "arrival": "23:36",
+            "departure": "23:37"
+          },
+          {
+            "station": "新豐",
+            "arrival": "23:42",
+            "departure": "23:43"
+          },
+          {
+            "station": "竹北",
+            "arrival": "23:48",
+            "departure": "23:49"
+          },
+          {
+            "station": "北新竹",
+            "arrival": "23:53",
+            "departure": "23:53"
+          },
+          {
+            "station": "新竹",
+            "arrival": "23:56",
+            "departure": "23:56"
+          }
+        ],
+        "區間",
+        "",
+        "西部幹線",
+        [
+          "2026-12-12",
+          "2026-12-13"
+        ],
+        "民國115年12月12、13日行駛。"
+      ],
       [
         "4023",
         4023,
@@ -4837,30 +6041,30 @@
         "民國115年11月22日，民國115年12月6、13、20日行駛。"
       ]
     ],
-    "tt_count": 927
+    "tt_count": 930
   },
   "2026-12-14": {
-    "last_modified": "Wed, 02 Dec 2026 21:59:59 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [],
     "tt_count": 911
   },
   "2026-12-15": {
-    "last_modified": "Wed, 02 Dec 2026 21:59:59 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [],
     "tt_count": 906
   },
   "2026-12-16": {
-    "last_modified": "Wed, 02 Dec 2026 01:10:05 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [],
     "tt_count": 907
   },
   "2026-12-17": {
-    "last_modified": "Wed, 02 Dec 2026 21:59:59 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [],
     "tt_count": 912
   },
   "2026-12-18": {
-    "last_modified": "Wed, 02 Dec 2026 21:59:59 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [
       [
         "5181",
@@ -5138,7 +6342,7 @@
     "tt_count": 936
   },
   "2026-12-19": {
-    "last_modified": "Fri, 04 Dec 2026 23:59:51 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [
       [
         "5262",
@@ -5216,7 +6420,7 @@
     "tt_count": 919
   },
   "2026-12-20": {
-    "last_modified": "Fri, 04 Dec 2026 23:59:51 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [
       [
         "5181",
@@ -5566,22 +6770,22 @@
     "tt_count": 926
   },
   "2026-12-21": {
-    "last_modified": "Wed, 02 Dec 2026 21:59:59 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [],
     "tt_count": 909
   },
   "2026-12-22": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [],
     "tt_count": 905
   },
   "2026-12-23": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [],
     "tt_count": 905
   },
   "2026-12-24": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [
       [
         "5119",
@@ -7234,7 +8438,7 @@
     "tt_count": 927
   },
   "2026-12-25": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [
       [
         "5105",
@@ -8395,15 +9599,15 @@
         "民國115年12月25日行駛。本列次不發售無座票，非持本班次車票旅客，請勿搭乘。"
       ]
     ],
-    "tt_count": 924
+    "tt_count": 926
   },
   "2026-12-26": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [],
-    "tt_count": 907
+    "tt_count": 908
   },
   "2026-12-27": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [
       [
         "5105",
@@ -9711,10 +10915,10 @@
         "民國115年12月27日行駛。"
       ]
     ],
-    "tt_count": 934
+    "tt_count": 935
   },
   "2026-12-28": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [
       [
         "5109",
@@ -9909,17 +11113,17 @@
     "tt_count": 911
   },
   "2026-12-29": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [],
-    "tt_count": 905
+    "tt_count": 908
   },
   "2026-12-30": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [],
-    "tt_count": 905
+    "tt_count": 909
   },
   "2026-12-31": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [
       [
         "5119",
@@ -11499,10 +12703,10 @@
         "民國115年12月31日行駛。"
       ]
     ],
-    "tt_count": 926
+    "tt_count": 929
   },
   "2027-01-01": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [
       [
         "1401",
@@ -15877,15 +17081,15 @@
         "民國116年1月1日行駛。本列次不發售無座票，非持本班次車票旅客，請勿搭乘。"
       ]
     ],
-    "tt_count": 950
+    "tt_count": 952
   },
   "2027-01-02": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [],
-    "tt_count": 905
+    "tt_count": 907
   },
   "2027-01-03": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [
       [
         "5105",
@@ -17099,10 +18303,10 @@
         "民國116年1月3日行駛。"
       ]
     ],
-    "tt_count": 928
+    "tt_count": 930
   },
   "2027-01-04": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [
       [
         "5109",
@@ -17294,91 +18498,91 @@
         "民國116年1月1、4日行駛。本列次不發售無座票，非持本班次車票旅客，請勿搭乘。"
       ]
     ],
-    "tt_count": 910
+    "tt_count": 913
   },
   "2027-01-05": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [],
-    "tt_count": 905
+    "tt_count": 908
   },
   "2027-01-06": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [],
-    "tt_count": 905
+    "tt_count": 908
   },
   "2027-01-07": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [],
-    "tt_count": 905
+    "tt_count": 908
   },
   "2027-01-08": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [],
-    "tt_count": 922
+    "tt_count": 925
   },
   "2027-01-09": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
-    "results": [],
-    "tt_count": 905
-  },
-  "2027-01-10": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
-    "results": [],
-    "tt_count": 914
-  },
-  "2027-01-11": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
-    "results": [],
-    "tt_count": 908
-  },
-  "2027-01-12": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
-    "results": [],
-    "tt_count": 905
-  },
-  "2027-01-13": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
-    "results": [],
-    "tt_count": 905
-  },
-  "2027-01-14": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
-    "results": [],
-    "tt_count": 905
-  },
-  "2027-01-15": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
-    "results": [],
-    "tt_count": 922
-  },
-  "2027-01-16": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
-    "results": [],
-    "tt_count": 905
-  },
-  "2027-01-17": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
-    "results": [],
-    "tt_count": 914
-  },
-  "2027-01-18": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
-    "results": [],
-    "tt_count": 908
-  },
-  "2027-01-19": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
-    "results": [],
-    "tt_count": 905
-  },
-  "2027-01-20": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
-    "results": [],
-    "tt_count": 905
-  },
-  "2027-01-21": {
-    "last_modified": "Tue, 24 Nov 2026 23:01:46 GMT",
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
     "results": [],
     "tt_count": 907
+  },
+  "2027-01-10": {
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
+    "results": [],
+    "tt_count": 916
+  },
+  "2027-01-11": {
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
+    "results": [],
+    "tt_count": 911
+  },
+  "2027-01-12": {
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
+    "results": [],
+    "tt_count": 908
+  },
+  "2027-01-13": {
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
+    "results": [],
+    "tt_count": 908
+  },
+  "2027-01-14": {
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
+    "results": [],
+    "tt_count": 908
+  },
+  "2027-01-15": {
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
+    "results": [],
+    "tt_count": 925
+  },
+  "2027-01-16": {
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
+    "results": [],
+    "tt_count": 907
+  },
+  "2027-01-17": {
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
+    "results": [],
+    "tt_count": 916
+  },
+  "2027-01-18": {
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
+    "results": [],
+    "tt_count": 911
+  },
+  "2027-01-19": {
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
+    "results": [],
+    "tt_count": 908
+  },
+  "2027-01-20": {
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
+    "results": [],
+    "tt_count": 908
+  },
+  "2027-01-21": {
+    "last_modified": "Mon, 07 Dec 2026 23:39:53 GMT",
+    "results": [],
+    "tt_count": 910
   }
 }
