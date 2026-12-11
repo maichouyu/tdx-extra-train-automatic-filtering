@@ -215,6 +215,7 @@
 
     .filter-bar { display: flex; flex-wrap: wrap; gap: 14px 16px; margin-bottom: 20px; width: 100%; }
     .filter-group { display: flex; flex-direction: column; gap: 6px; flex: 1 1 260px; min-width: 0; }
+    .filter-group-sort { flex: 0 1 300px; min-width: 256px; max-width: 320px; }
     .filter-group-dir { flex: 0 0 auto; }
     .filter-group-full { flex: 1 0 100%; }
     .filter-label { font-size: 0.84rem; color: var(--accent-color); font-weight: 800; padding-left: 4px; }
@@ -293,11 +294,11 @@
     }
 
     /* 方向篩選（順／逆）：M3 Expressive 摺疊打勾 Filter Chip（單選可取消；未選＝顯示全部） */
-    .dir-btn-group { display: inline-flex; align-items: center; gap: 6px; }
+    .dir-btn-group { display: inline-flex; align-items: center; gap: 8px; }
     .dir-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 0;
       background: var(--input-bg); border: 1.5px solid var(--border-color);
-      color: var(--text-muted); padding: 10px 16px; border-radius: 14px;
+      color: var(--text-muted); padding: 10px 20px; min-width: 64px; border-radius: 14px;
       font-size: 0.85rem; font-weight: 700; cursor: pointer; white-space: nowrap;
       user-select: none; -webkit-user-select: none;
       touch-action: manipulation; -webkit-tap-highlight-color: transparent;
@@ -561,9 +562,11 @@
       .update-time { grid-column: 1 / -1; grid-row: 3; justify-self: start; font-size: 0.72rem; margin-top: 2px; }
       .freshness-pill { padding: 4px 10px; gap: 6px; }
       .filter-group { flex: 1 1 auto; }
+      .filter-group-sort { flex: 1 1 auto; min-width: 0; max-width: none; }
       .filter-group-dir { flex: 0 0 auto; flex-direction: row; align-items: center; gap: 8px; }
       .filter-group-dir .filter-label { white-space: nowrap; }
-      .dir-btn { padding: 6px 13px; font-size: 0.8rem; border-radius: 12px; }
+      .dir-btn-group { gap: 6px; }
+      .dir-btn { padding: 6px 13px; min-width: 0; font-size: 0.8rem; border-radius: 12px; }
       .dir-btn.active { border-radius: 20px; }
       .train-card {
         width: 100% !important; flex-direction: column; align-items: stretch;
@@ -1001,7 +1004,7 @@
           <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="清除搜尋" title="清除搜尋" onclick="clearSearch()">✕</button>
         </div>
       </div>
-      <div class="filter-group">
+      <div class="filter-group filter-group-sort">
         <span class="filter-label">排序方式：</span>
         <div class="sort-btn-group" id="sort-btn-group" data-active="date-first" role="group" aria-label="排序方式">
           <span class="sort-thumb" aria-hidden="true"></span>
@@ -2119,8 +2122,7 @@
       }
 
       const diffMs = Math.max(0, Date.now() - parsed.ms);
-      const isToday = parsed.dateStr === getTodayStr();
-      const timeLabel = isToday ? parsed.hm : `${parsed.md} ${parsed.hm}`;
+      const timeLabel = `${parsed.md} ${parsed.hm}`;
       const elapsedHint = formatElapsedHint(diffMs);
 
       if (diffMs > FRESHNESS_STALE_MS) {
