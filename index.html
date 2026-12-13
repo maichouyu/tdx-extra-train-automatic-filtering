@@ -268,13 +268,21 @@
       width: calc(50% - 4px); border-radius: 999px;
       background: var(--accent-color);
       pointer-events: none; z-index: 0;
-      will-change: transform;
-      transform: translate3d(var(--thumb-x, 0px), 0, 0) scale(var(--thumb-sx, 1), var(--thumb-sy, 1));
-      transition: transform 0.44s var(--spring-bouncy), background 0.22s ease, box-shadow 0.22s ease;
+      will-change: translate, scale;
+      translate: var(--thumb-x, 0px) 0;
+      scale: var(--thumb-scale, 1);
+      transition:
+        translate 0.44s var(--spring-bouncy),
+        scale 0.32s var(--spring-bouncy),
+        background 0.22s ease;
     }
     .sort-btn-group.is-dragging .sort-thumb {
-      transition: background 0.18s ease, box-shadow 0.18s ease;
-      box-shadow: 0 4px 12px color-mix(in srgb, var(--accent-color) 36%, transparent);
+      transition:
+        scale 0.18s var(--spring-smooth),
+        background 0.18s ease;
+    }
+    .sort-btn-group.no-anim .sort-thumb {
+      transition: none;
     }
     .sort-btn {
       position: relative; z-index: 1; flex: 1;
@@ -1253,13 +1261,12 @@
       if (!group || !thumb) return;
       const idx = Math.max(0, SORT_KEYS.indexOf(currentSortType));
       const slotW = (group.clientWidth - 8) / 2;
-      if (!animate) group.classList.add('is-dragging');
+      if (!animate) group.classList.add('no-anim');
       group.style.setProperty('--thumb-x', `${idx * slotW}px`);
-      group.style.setProperty('--thumb-sx', '1');
-      group.style.setProperty('--thumb-sy', '1');
+      group.style.setProperty('--thumb-scale', '1');
       if (!animate) {
         void thumb.offsetWidth;
-        group.classList.remove('is-dragging');
+        group.classList.remove('no-anim');
       }
     }
 
@@ -1287,7 +1294,7 @@
       if (changed) filterAndRender();
     }
 
-    // M3 Expressive 連續拖曳跟手與磁吸回彈控制器（Zero-Reflow 快取尺寸版）
+    // M3 Expressive 連續拖曳跟手與磁吸回彈控制器（點擊無縮放、滑動縮小無陰影）
     (function initSortScrubber() {
       const grp = document.getElementById('sort-btn-group');
       if (!grp) return;
@@ -1297,9 +1304,8 @@
       let startThumbX = 0;
       let cachedSlotW = 0;
       let cachedMaxX = 0;
-      let lastX = 0;
-      let lastTime = 0;
       let hasDragged = false;
+      let downBtn = null;
       let previewKey = currentSortType;
 
       const applyRubberBand = (x, maxX) => {
@@ -1311,42 +1317,32 @@
       grp.addEventListener('pointerdown', (e) => {
         if (e.button !== 0 && e.pointerType === 'mouse') return;
         pointerId = e.pointerId;
+        downBtn = e.target && e.target.closest && e.target.closest('.sort-btn');
         grp.setPointerCapture(pointerId);
 
         cachedSlotW = (grp.clientWidth - 8) / 2;
         cachedMaxX = cachedSlotW;
         const idx = Math.max(0, SORT_KEYS.indexOf(currentSortType));
         startX = e.clientX;
-        lastX = e.clientX;
-        lastTime = performance.now();
         startThumbX = idx * cachedSlotW;
         hasDragged = false;
         previewKey = currentSortType;
-
-        grp.classList.add('is-dragging');
-        grp.style.setProperty('--thumb-x', `${startThumbX}px`);
-        grp.style.setProperty('--thumb-sx', '0.96');
-        grp.style.setProperty('--thumb-sy', '0.94');
       });
 
       grp.addEventListener('pointermove', (e) => {
         if (e.pointerId !== pointerId) return;
         const dx = e.clientX - startX;
-        if (Math.abs(dx) > 4) hasDragged = true;
+
+        if (!hasDragged) {
+          if (Math.abs(dx) <= 4) return;
+          hasDragged = true;
+          grp.classList.add('is-dragging');
+          grp.style.setProperty('--thumb-scale', '0.91');
+        }
 
         const rawX = startThumbX + dx;
         const clampedX = applyRubberBand(rawX, cachedMaxX);
-
-        const now = performance.now();
-        const dt = Math.max(8, now - lastTime);
-        const vx = Math.abs(e.clientX - lastX) / dt;
-        const stretch = Math.min(0.11, vx * 0.045);
-        lastX = e.clientX;
-        lastTime = now;
-
         grp.style.setProperty('--thumb-x', `${clampedX}px`);
-        grp.style.setProperty('--thumb-sx', (1 + stretch).toFixed(3));
-        grp.style.setProperty('--thumb-sy', (1 - stretch * 0.45).toFixed(3));
 
         const nearestIdx = cachedSlotW > 0 ? Math.max(0, Math.min(1, Math.round(rawX / cachedSlotW))) : 0;
         const nextKey = SORT_KEYS[nearestIdx];
@@ -1364,10 +1360,11 @@
 
         let targetKey = previewKey;
         if (!hasDragged) {
-          const btn = e.target && e.target.closest && e.target.closest('.sort-btn');
+          const btn = downBtn || (e.target && e.target.closest && e.target.closest('.sort-btn'));
           if (btn && btn.id === 'sort-date') targetKey = 'date-first';
           else if (btn && btn.id === 'sort-num') targetKey = 'number-first';
         }
+        downBtn = null;
 
         grp.classList.remove('is-dragging');
         setSortType(targetKey);
@@ -1447,7 +1444,6 @@
         return true;
       });
     }
-
     function onFacetFilterChanged() {
       if (currentDismissPopover) currentDismissPopover();
       syncDirFilterState();
