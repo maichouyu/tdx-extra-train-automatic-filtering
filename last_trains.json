@@ -1,72 +1,7 @@
 {
-  "last_updated": "2026-12-19 23:21:03",
+  "last_updated": "2026-12-20 03:28:52",
   "data": {
     "shun": {
-      "5262": {
-        "train_no": "5262",
-        "type": "太魯閣(太魯閣)",
-        "note": "",
-        "line_type": "東部幹線",
-        "dates": [
-          "2026-12-19+"
-        ],
-        "route": "樹林 09:30 -> 臺東 14:26",
-        "stops": [
-          {
-            "station": "樹林",
-            "arrival": "09:27",
-            "departure": "09:30"
-          },
-          {
-            "station": "板橋",
-            "arrival": "09:37",
-            "departure": "09:38"
-          },
-          {
-            "station": "臺北",
-            "arrival": "09:46",
-            "departure": "09:50"
-          },
-          {
-            "station": "松山",
-            "arrival": "09:56",
-            "departure": "09:57"
-          },
-          {
-            "station": "花蓮",
-            "arrival": "11:57",
-            "departure": "12:01"
-          },
-          {
-            "station": "瑞穗",
-            "arrival": "12:38",
-            "departure": "12:40"
-          },
-          {
-            "station": "玉里",
-            "arrival": "13:06",
-            "departure": "13:11"
-          },
-          {
-            "station": "池上",
-            "arrival": "13:37",
-            "departure": "13:38"
-          },
-          {
-            "station": "關山",
-            "arrival": "13:54",
-            "departure": "13:55"
-          },
-          {
-            "station": "臺東",
-            "arrival": "14:26",
-            "departure": "14:26"
-          }
-        ],
-        "date_types": {
-          "2026-12-19": "太魯閣(太魯閣)"
-        }
-      },
       "5182": {
         "train_no": "5182",
         "type": "自強(推拉式自強號且無自行車車廂)",
@@ -7111,6 +7046,6 @@
       }
     }
   },
-  "start_date": "2026-12-19",
-  "end_date": "2027-02-01"
+  "start_date": "2026-12-20",
+  "end_date": "2027-02-02"
 }
