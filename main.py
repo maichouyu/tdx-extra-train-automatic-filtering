@@ -62,6 +62,9 @@ EXCLUDE_TRAINS = []
 STATE_FILE = "last_trains.json"
 CACHE_FILE = "http_cache.json"  # 儲存 HTTP Cache (304 機制)
 
+FORCE_UPDATE_DAYS = 3           # 資料沒變動時，最少每幾天仍更新一次
+META_KEY = "_meta"              # http_cache.json 內記錄更新日期與待發布旗標
+
 # 每筆車次資料（list）各位置的意義：讀、寫都用這些名字，不要直接寫數字
 (
     IDX_TRAIN_NO, IDX_TRAIN_NUM, IDX_DATE, IDX_START_STN, IDX_START_TIME,
@@ -116,6 +119,20 @@ def save_http_cache(cache_data):
             json.dump(cache_data, f, ensure_ascii=False, indent=2)
     except Exception as e:
         print(f"[!] 儲存 HTTP Cache 失敗: {e}")
+
+
+def should_publish(meta, today):
+    """回傳 (是否要更新, 原因)"""
+    if meta.get("pending"):
+        return True, "快取資料有異動"
+    try:
+        last = datetime.strptime(meta.get("updated_date", ""), "%Y-%m-%d").date()
+    except ValueError:
+        return True, "快取沒有更新日期紀錄"
+    days = (today - last).days
+    if days >= FORCE_UPDATE_DAYS:
+        return True, f"距上次更新（{last}）已 {days} 天"
+    return False, f"快取無異動，上次更新 {last}（{days} 天前）"
 
 
 def get_tdx_token(client_id, client_secret):
@@ -576,6 +593,12 @@ def fetch_single_day(date_obj, http_cache):
                 results = parse_train_data(data, date_str)
                 tt_count = len(data.get("TrainTimetables", []))  # TDX 當天回傳的全部車次數
 
+                # 與舊快取比對內容（TDX 回 200 不代表資料真的有變）
+                old_results = http_cache.get(api_date_str, {}).get("results", [])
+                if json.loads(json.dumps(results)) != old_results:
+                    # pending 會一直保留到成功通知為止，避免發送失敗後漏掉這次異動
+                    http_cache.setdefault(META_KEY, {})["pending"] = True
+
                 http_cache[api_date_str] = {
                     "last_modified": new_last_modified,
                     "results": results,
@@ -996,6 +1019,14 @@ def main():
             sys.exit(1)
 
         save_http_cache(http_cache)
+
+        meta = http_cache.setdefault(META_KEY, {})
+        publish, reason = should_publish(meta, today_taipei)
+        if not publish:
+            print(f"[System] {reason}，本次不更新、不發送通知。")
+            return
+        print(f"[System] {reason}，執行更新。")
+
         new_items = compare_new_trains(prev_data, train_dates)
 
         print("\n[System] 資料比對完成，準備發送 TG 訊息...")
@@ -1006,7 +1037,11 @@ def main():
 
         # 通知成功後才更新狀態；否則下次執行仍會與「上次已通知的版本」比對
         if tg_ok:
-            save_current_trains(train_dates, start_str, end_str)
+            # 狀態存檔成功才記錄更新日期、清除待發布旗標
+            if save_current_trains(train_dates, start_str, end_str):
+                meta["updated_date"] = start_str
+                meta["pending"] = False
+                save_http_cache(http_cache)
         else:
             print("[Fatal Error] Telegram 通知失敗，未更新 last_trains.json，下次會重新比對。")
             sys.exit(1)
