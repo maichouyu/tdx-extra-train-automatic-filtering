@@ -1,121 +1,13 @@
 {
-  "last_updated": "2026-12-25 19:18:18",
+  "last_updated": "2026-12-26 01:01:13",
   "data": {
     "shun": {
-      "5114": {
-        "train_no": "5114",
-        "type": "自強(推拉式自強號且無自行車車廂)",
-        "note": "",
-        "line_type": "山線",
-        "dates": [
-          "2026-12-25+",
-          "2027-01-01+"
-        ],
-        "route": "潮州 08:26 -> 七堵 14:13",
-        "stops": [
-          {
-            "station": "潮州",
-            "arrival": "08:18",
-            "departure": "08:26"
-          },
-          {
-            "station": "屏東",
-            "arrival": "08:38",
-            "departure": "08:40"
-          },
-          {
-            "station": "鳳山",
-            "arrival": "08:51",
-            "departure": "08:53"
-          },
-          {
-            "station": "高雄",
-            "arrival": "08:59",
-            "departure": "09:03"
-          },
-          {
-            "station": "新左營",
-            "arrival": "09:11",
-            "departure": "09:12"
-          },
-          {
-            "station": "臺南",
-            "arrival": "09:37",
-            "departure": "09:38"
-          },
-          {
-            "station": "嘉義",
-            "arrival": "10:16",
-            "departure": "10:19"
-          },
-          {
-            "station": "彰化",
-            "arrival": "11:14",
-            "departure": "11:16"
-          },
-          {
-            "station": "臺中",
-            "arrival": "11:30",
-            "departure": "11:32"
-          },
-          {
-            "station": "豐原",
-            "arrival": "11:42",
-            "departure": "11:43"
-          },
-          {
-            "station": "新竹",
-            "arrival": "12:30",
-            "departure": "12:32"
-          },
-          {
-            "station": "中壢",
-            "arrival": "12:59",
-            "departure": "13:01"
-          },
-          {
-            "station": "桃園",
-            "arrival": "13:09",
-            "departure": "13:11"
-          },
-          {
-            "station": "板橋",
-            "arrival": "13:31",
-            "departure": "13:33"
-          },
-          {
-            "station": "臺北",
-            "arrival": "13:42",
-            "departure": "13:44"
-          },
-          {
-            "station": "松山",
-            "arrival": "13:51",
-            "departure": "13:53"
-          },
-          {
-            "station": "汐止",
-            "arrival": "14:02",
-            "departure": "14:03"
-          },
-          {
-            "station": "七堵",
-            "arrival": "14:13",
-            "departure": "14:13"
-          }
-        ],
-        "date_types": {
-          "2026-12-25": "自強(推拉式自強號且無自行車車廂)",
-          "2027-01-01": "自強(推拉式自強號且無自行車車廂)"
-        }
-      },
       "5120": {
         "train_no": "5120",
         "type": "自強(推拉式自強號且無自行車車廂)",
         "note": "",
         "line_type": "山線",
         "dates": [
-          "2026-12-25+",
           "2026-12-27+",
           "2027-01-01+",
           "2027-01-03+"
@@ -229,478 +121,9 @@
           }
         ],
         "date_types": {
-          "2026-12-25": "自強(推拉式自強號且無自行車車廂)",
           "2026-12-27": "自強(推拉式自強號且無自行車車廂)",
           "2027-01-01": "自強(推拉式自強號且無自行車車廂)",
           "2027-01-03": "自強(推拉式自強號且無自行車車廂)"
-        }
-      },
-      "5208": {
-        "train_no": "5208",
-        "type": "太魯閣(太魯閣)",
-        "note": "※115年行憲紀念日連假花東實名制班次。 本列次不發售無座票，非持本班次車票旅客，請勿搭乘。",
-        "line_type": "東部幹線",
-        "dates": [
-          "2026-12-25+",
-          "2027-01-01+"
-        ],
-        "route": "樹林 09:57 -> 花蓮 12:34",
-        "stops": [
-          {
-            "station": "樹林",
-            "arrival": "09:52",
-            "departure": "09:57"
-          },
-          {
-            "station": "板橋",
-            "arrival": "10:04",
-            "departure": "10:06"
-          },
-          {
-            "station": "臺北",
-            "arrival": "10:14",
-            "departure": "10:19"
-          },
-          {
-            "station": "松山",
-            "arrival": "10:25",
-            "departure": "10:27"
-          },
-          {
-            "station": "南港",
-            "arrival": "10:30",
-            "departure": "10:31"
-          },
-          {
-            "station": "花蓮",
-            "arrival": "12:34",
-            "departure": "12:34"
-          }
-        ],
-        "date_types": {
-          "2026-12-25": "太魯閣(太魯閣)",
-          "2027-01-01": "太魯閣(太魯閣)"
-        }
-      },
-      "5236": {
-        "train_no": "5236",
-        "type": "自強(3000)(EMU3000 型電車)",
-        "note": "※乘車當日限量發售無座票。    第6節為騰雲座艙，為本公司公告指定不發售無座位車票之車廂，持當日當次騰雲座艙車票旅客始可搭乘。",
-        "line_type": "東部幹線",
-        "dates": [
-          "2026-12-25+"
-        ],
-        "route": "樹林 08:50 -> 臺東 13:53",
-        "stops": [
-          {
-            "station": "樹林",
-            "arrival": "08:43",
-            "departure": "08:50"
-          },
-          {
-            "station": "板橋",
-            "arrival": "08:57",
-            "departure": "08:59"
-          },
-          {
-            "station": "臺北",
-            "arrival": "09:07",
-            "departure": "09:10"
-          },
-          {
-            "station": "松山",
-            "arrival": "09:16",
-            "departure": "09:17"
-          },
-          {
-            "station": "南港",
-            "arrival": "09:20",
-            "departure": "09:21"
-          },
-          {
-            "station": "宜蘭",
-            "arrival": "10:30",
-            "departure": "10:32"
-          },
-          {
-            "station": "羅東",
-            "arrival": "10:38",
-            "departure": "10:40"
-          },
-          {
-            "station": "花蓮",
-            "arrival": "11:37",
-            "departure": "11:45"
-          },
-          {
-            "station": "鳳林",
-            "arrival": "12:06",
-            "departure": "12:07"
-          },
-          {
-            "station": "光復",
-            "arrival": "12:15",
-            "departure": "12:21"
-          },
-          {
-            "station": "瑞穗",
-            "arrival": "12:33",
-            "departure": "12:34"
-          },
-          {
-            "station": "玉里",
-            "arrival": "12:47",
-            "departure": "12:49"
-          },
-          {
-            "station": "池上",
-            "arrival": "13:04",
-            "departure": "13:05"
-          },
-          {
-            "station": "關山",
-            "arrival": "13:15",
-            "departure": "13:20"
-          },
-          {
-            "station": "臺東",
-            "arrival": "13:53",
-            "departure": "13:53"
-          }
-        ],
-        "date_types": {
-          "2026-12-25": "自強(3000)(EMU3000 型電車)"
-        }
-      },
-      "5242": {
-        "train_no": "5242",
-        "type": "自強(推拉式自強號且無自行車車廂)",
-        "note": "",
-        "line_type": "東部幹線",
-        "dates": [
-          "2026-12-25+",
-          "2026-12-27+",
-          "2027-01-01+",
-          "2027-01-03+"
-        ],
-        "route": "樹林 08:07 -> 臺東 12:54",
-        "stops": [
-          {
-            "station": "樹林",
-            "arrival": "08:00",
-            "departure": "08:07"
-          },
-          {
-            "station": "板橋",
-            "arrival": "08:14",
-            "departure": "08:15"
-          },
-          {
-            "station": "臺北",
-            "arrival": "08:24",
-            "departure": "08:28"
-          },
-          {
-            "station": "松山",
-            "arrival": "08:35",
-            "departure": "08:36"
-          },
-          {
-            "station": "花蓮",
-            "arrival": "10:57",
-            "departure": "10:59"
-          },
-          {
-            "station": "瑞穗",
-            "arrival": "11:40",
-            "departure": "11:41"
-          },
-          {
-            "station": "玉里",
-            "arrival": "11:56",
-            "departure": "11:58"
-          },
-          {
-            "station": "池上",
-            "arrival": "12:16",
-            "departure": "12:17"
-          },
-          {
-            "station": "關山",
-            "arrival": "12:28",
-            "departure": "12:30"
-          },
-          {
-            "station": "臺東",
-            "arrival": "12:54",
-            "departure": "12:54"
-          }
-        ],
-        "date_types": {
-          "2026-12-25": "自強(推拉式自強號且無自行車車廂)",
-          "2026-12-27": "自強(推拉式自強號且無自行車車廂)",
-          "2027-01-01": "自強(推拉式自強號且無自行車車廂)",
-          "2027-01-03": "自強(推拉式自強號且無自行車車廂)"
-        }
-      },
-      "5244": {
-        "train_no": "5244",
-        "type": "自強(3000)(EMU3000 型電車)",
-        "note": "※乘車當日限量發售無座票。   第6節為騰雲座艙，為本公司公告指定不發售無座位車票之車廂，持當日當次騰雲座艙車票旅客始可搭乘。",
-        "line_type": "東部幹線",
-        "dates": [
-          "2026-12-25+",
-          "2027-01-01+"
-        ],
-        "route": "樹林 09:30 -> 臺東 14:07",
-        "stops": [
-          {
-            "station": "樹林",
-            "arrival": "09:21",
-            "departure": "09:30"
-          },
-          {
-            "station": "板橋",
-            "arrival": "09:37",
-            "departure": "09:39"
-          },
-          {
-            "station": "臺北",
-            "arrival": "09:47",
-            "departure": "09:50"
-          },
-          {
-            "station": "松山",
-            "arrival": "09:56",
-            "departure": "09:57"
-          },
-          {
-            "station": "花蓮",
-            "arrival": "12:07",
-            "departure": "12:10"
-          },
-          {
-            "station": "瑞穗",
-            "arrival": "12:50",
-            "departure": "12:52"
-          },
-          {
-            "station": "玉里",
-            "arrival": "13:06",
-            "departure": "13:08"
-          },
-          {
-            "station": "池上",
-            "arrival": "13:24",
-            "departure": "13:27"
-          },
-          {
-            "station": "關山",
-            "arrival": "13:37",
-            "departure": "13:42"
-          },
-          {
-            "station": "臺東",
-            "arrival": "14:07",
-            "departure": "14:07"
-          }
-        ],
-        "date_types": {
-          "2026-12-25": "自強(3000)(EMU3000 型電車)",
-          "2027-01-01": "自強(3000)(EMU3000 型電車)"
-        }
-      },
-      "5280": {
-        "train_no": "5280",
-        "type": "普悠瑪(普悠瑪)",
-        "note": "本列次不發售無座票，非持本班次車票旅客，請勿搭乘。",
-        "line_type": "山線",
-        "dates": [
-          "2026-12-25+",
-          "2026-12-28+",
-          "2027-01-01+",
-          "2027-01-04+"
-        ],
-        "route": "彰化 06:37 -> 花蓮 11:12",
-        "stops": [
-          {
-            "station": "彰化",
-            "arrival": "06:37",
-            "departure": "06:37"
-          },
-          {
-            "station": "臺中",
-            "arrival": "06:49",
-            "departure": "06:51"
-          },
-          {
-            "station": "豐原",
-            "arrival": "07:00",
-            "departure": "07:02"
-          },
-          {
-            "station": "板橋",
-            "arrival": "08:33",
-            "departure": "08:35"
-          },
-          {
-            "station": "臺北",
-            "arrival": "08:43",
-            "departure": "08:47"
-          },
-          {
-            "station": "松山",
-            "arrival": "08:53",
-            "departure": "08:54"
-          },
-          {
-            "station": "七堵",
-            "arrival": "09:08",
-            "departure": "09:10"
-          },
-          {
-            "station": "宜蘭",
-            "arrival": "10:05",
-            "departure": "10:07"
-          },
-          {
-            "station": "羅東",
-            "arrival": "10:13",
-            "departure": "10:15"
-          },
-          {
-            "station": "花蓮",
-            "arrival": "11:12",
-            "departure": "11:12"
-          }
-        ],
-        "date_types": {
-          "2026-12-25": "普悠瑪(普悠瑪)",
-          "2026-12-28": "普悠瑪(普悠瑪)",
-          "2027-01-01": "普悠瑪(普悠瑪)",
-          "2027-01-04": "普悠瑪(普悠瑪)"
-        }
-      },
-      "5372": {
-        "train_no": "5372",
-        "type": "普悠瑪(普悠瑪)",
-        "note": "本列次不發售無座票，非持本班次車票旅客，請勿搭乘。",
-        "line_type": "山線",
-        "dates": [
-          "2026-12-25+",
-          "2027-01-01+"
-        ],
-        "route": "臺東 07:45 -> 七堵 14:48",
-        "stops": [
-          {
-            "station": "臺東",
-            "arrival": "07:45",
-            "departure": "07:45"
-          },
-          {
-            "station": "枋寮",
-            "arrival": "09:02",
-            "departure": "09:08"
-          },
-          {
-            "station": "潮州",
-            "arrival": "09:25",
-            "departure": "09:27"
-          },
-          {
-            "station": "屏東",
-            "arrival": "09:37",
-            "departure": "09:38"
-          },
-          {
-            "station": "高雄",
-            "arrival": "09:52",
-            "departure": "09:55"
-          },
-          {
-            "station": "新左營",
-            "arrival": "10:02",
-            "departure": "10:03"
-          },
-          {
-            "station": "臺南",
-            "arrival": "10:27",
-            "departure": "10:29"
-          },
-          {
-            "station": "嘉義",
-            "arrival": "11:05",
-            "departure": "11:07"
-          },
-          {
-            "station": "斗六",
-            "arrival": "11:25",
-            "departure": "11:26"
-          },
-          {
-            "station": "彰化",
-            "arrival": "12:00",
-            "departure": "12:02"
-          },
-          {
-            "station": "臺中",
-            "arrival": "12:16",
-            "departure": "12:18"
-          },
-          {
-            "station": "豐原",
-            "arrival": "12:28",
-            "departure": "12:29"
-          },
-          {
-            "station": "苗栗",
-            "arrival": "12:50",
-            "departure": "12:51"
-          },
-          {
-            "station": "新竹",
-            "arrival": "13:13",
-            "departure": "13:15"
-          },
-          {
-            "station": "中壢",
-            "arrival": "13:39",
-            "departure": "13:41"
-          },
-          {
-            "station": "桃園",
-            "arrival": "13:48",
-            "departure": "13:50"
-          },
-          {
-            "station": "板橋",
-            "arrival": "14:08",
-            "departure": "14:10"
-          },
-          {
-            "station": "臺北",
-            "arrival": "14:19",
-            "departure": "14:22"
-          },
-          {
-            "station": "松山",
-            "arrival": "14:28",
-            "departure": "14:29"
-          },
-          {
-            "station": "南港",
-            "arrival": "14:31",
-            "departure": "14:32"
-          },
-          {
-            "station": "七堵",
-            "arrival": "14:48",
-            "departure": "14:48"
-          }
-        ],
-        "date_types": {
-          "2026-12-25": "普悠瑪(普悠瑪)",
-          "2027-01-01": "普悠瑪(普悠瑪)"
         }
       },
       "5122": {
@@ -950,6 +373,75 @@
         "date_types": {
           "2026-12-27": "自強(3000)(EMU3000 型電車)",
           "2027-01-03": "自強(3000)(EMU3000 型電車)"
+        }
+      },
+      "5242": {
+        "train_no": "5242",
+        "type": "自強(推拉式自強號且無自行車車廂)",
+        "note": "",
+        "line_type": "東部幹線",
+        "dates": [
+          "2026-12-27+",
+          "2027-01-01+",
+          "2027-01-03+"
+        ],
+        "route": "樹林 08:07 -> 臺東 12:54",
+        "stops": [
+          {
+            "station": "樹林",
+            "arrival": "08:00",
+            "departure": "08:07"
+          },
+          {
+            "station": "板橋",
+            "arrival": "08:14",
+            "departure": "08:15"
+          },
+          {
+            "station": "臺北",
+            "arrival": "08:24",
+            "departure": "08:28"
+          },
+          {
+            "station": "松山",
+            "arrival": "08:35",
+            "departure": "08:36"
+          },
+          {
+            "station": "花蓮",
+            "arrival": "10:57",
+            "departure": "10:59"
+          },
+          {
+            "station": "瑞穗",
+            "arrival": "11:40",
+            "departure": "11:41"
+          },
+          {
+            "station": "玉里",
+            "arrival": "11:56",
+            "departure": "11:58"
+          },
+          {
+            "station": "池上",
+            "arrival": "12:16",
+            "departure": "12:17"
+          },
+          {
+            "station": "關山",
+            "arrival": "12:28",
+            "departure": "12:30"
+          },
+          {
+            "station": "臺東",
+            "arrival": "12:54",
+            "departure": "12:54"
+          }
+        ],
+        "date_types": {
+          "2026-12-27": "自強(推拉式自強號且無自行車車廂)",
+          "2027-01-01": "自強(推拉式自強號且無自行車車廂)",
+          "2027-01-03": "自強(推拉式自強號且無自行車車廂)"
         }
       },
       "5254": {
@@ -1433,6 +925,75 @@
         "date_types": {
           "2026-12-28": "自強(3000)(EMU3000 型電車)",
           "2027-01-04": "自強(3000)(EMU3000 型電車)"
+        }
+      },
+      "5280": {
+        "train_no": "5280",
+        "type": "普悠瑪(普悠瑪)",
+        "note": "本列次不發售無座票，非持本班次車票旅客，請勿搭乘。",
+        "line_type": "山線",
+        "dates": [
+          "2026-12-28+",
+          "2027-01-01+",
+          "2027-01-04+"
+        ],
+        "route": "彰化 06:37 -> 花蓮 11:12",
+        "stops": [
+          {
+            "station": "彰化",
+            "arrival": "06:37",
+            "departure": "06:37"
+          },
+          {
+            "station": "臺中",
+            "arrival": "06:49",
+            "departure": "06:51"
+          },
+          {
+            "station": "豐原",
+            "arrival": "07:00",
+            "departure": "07:02"
+          },
+          {
+            "station": "板橋",
+            "arrival": "08:33",
+            "departure": "08:35"
+          },
+          {
+            "station": "臺北",
+            "arrival": "08:43",
+            "departure": "08:47"
+          },
+          {
+            "station": "松山",
+            "arrival": "08:53",
+            "departure": "08:54"
+          },
+          {
+            "station": "七堵",
+            "arrival": "09:08",
+            "departure": "09:10"
+          },
+          {
+            "station": "宜蘭",
+            "arrival": "10:05",
+            "departure": "10:07"
+          },
+          {
+            "station": "羅東",
+            "arrival": "10:13",
+            "departure": "10:15"
+          },
+          {
+            "station": "花蓮",
+            "arrival": "11:12",
+            "departure": "11:12"
+          }
+        ],
+        "date_types": {
+          "2026-12-28": "普悠瑪(普悠瑪)",
+          "2027-01-01": "普悠瑪(普悠瑪)",
+          "2027-01-04": "普悠瑪(普悠瑪)"
         }
       },
       "5138": {
@@ -3385,6 +2946,111 @@
           "2027-01-01": "區間"
         }
       },
+      "5114": {
+        "train_no": "5114",
+        "type": "自強(推拉式自強號且無自行車車廂)",
+        "note": "",
+        "line_type": "山線",
+        "dates": [
+          "2027-01-01+"
+        ],
+        "route": "潮州 08:26 -> 七堵 14:13",
+        "stops": [
+          {
+            "station": "潮州",
+            "arrival": "08:18",
+            "departure": "08:26"
+          },
+          {
+            "station": "屏東",
+            "arrival": "08:38",
+            "departure": "08:40"
+          },
+          {
+            "station": "鳳山",
+            "arrival": "08:51",
+            "departure": "08:53"
+          },
+          {
+            "station": "高雄",
+            "arrival": "08:59",
+            "departure": "09:03"
+          },
+          {
+            "station": "新左營",
+            "arrival": "09:11",
+            "departure": "09:12"
+          },
+          {
+            "station": "臺南",
+            "arrival": "09:37",
+            "departure": "09:38"
+          },
+          {
+            "station": "嘉義",
+            "arrival": "10:16",
+            "departure": "10:19"
+          },
+          {
+            "station": "彰化",
+            "arrival": "11:14",
+            "departure": "11:16"
+          },
+          {
+            "station": "臺中",
+            "arrival": "11:30",
+            "departure": "11:32"
+          },
+          {
+            "station": "豐原",
+            "arrival": "11:42",
+            "departure": "11:43"
+          },
+          {
+            "station": "新竹",
+            "arrival": "12:30",
+            "departure": "12:32"
+          },
+          {
+            "station": "中壢",
+            "arrival": "12:59",
+            "departure": "13:01"
+          },
+          {
+            "station": "桃園",
+            "arrival": "13:09",
+            "departure": "13:11"
+          },
+          {
+            "station": "板橋",
+            "arrival": "13:31",
+            "departure": "13:33"
+          },
+          {
+            "station": "臺北",
+            "arrival": "13:42",
+            "departure": "13:44"
+          },
+          {
+            "station": "松山",
+            "arrival": "13:51",
+            "departure": "13:53"
+          },
+          {
+            "station": "汐止",
+            "arrival": "14:02",
+            "departure": "14:03"
+          },
+          {
+            "station": "七堵",
+            "arrival": "14:13",
+            "departure": "14:13"
+          }
+        ],
+        "date_types": {
+          "2027-01-01": "自強(推拉式自強號且無自行車車廂)"
+        }
+      },
       "5148": {
         "train_no": "5148",
         "type": "普悠瑪(普悠瑪)",
@@ -3434,6 +3100,236 @@
         "date_types": {
           "2027-01-01": "普悠瑪(普悠瑪)"
         }
+      },
+      "5208": {
+        "train_no": "5208",
+        "type": "太魯閣(太魯閣)",
+        "note": "※115年元旦連假花東實名制班次。 本列次不發售無座票，非持本班次車票旅客，請勿搭乘。",
+        "line_type": "東部幹線",
+        "dates": [
+          "2027-01-01+"
+        ],
+        "route": "樹林 09:57 -> 花蓮 12:34",
+        "stops": [
+          {
+            "station": "樹林",
+            "arrival": "09:52",
+            "departure": "09:57"
+          },
+          {
+            "station": "板橋",
+            "arrival": "10:04",
+            "departure": "10:06"
+          },
+          {
+            "station": "臺北",
+            "arrival": "10:14",
+            "departure": "10:19"
+          },
+          {
+            "station": "松山",
+            "arrival": "10:25",
+            "departure": "10:27"
+          },
+          {
+            "station": "南港",
+            "arrival": "10:30",
+            "departure": "10:31"
+          },
+          {
+            "station": "花蓮",
+            "arrival": "12:34",
+            "departure": "12:34"
+          }
+        ],
+        "date_types": {
+          "2027-01-01": "太魯閣(太魯閣)"
+        }
+      },
+      "5244": {
+        "train_no": "5244",
+        "type": "自強(3000)(EMU3000 型電車)",
+        "note": "※乘車當日限量發售無座票。 第6節為騰雲座艙，為本公司公告指定不發售無座位車票之車廂，持當日當次騰雲座艙車票旅客始可搭乘。",
+        "line_type": "東部幹線",
+        "dates": [
+          "2027-01-01+"
+        ],
+        "route": "樹林 09:30 -> 臺東 14:07",
+        "stops": [
+          {
+            "station": "樹林",
+            "arrival": "09:21",
+            "departure": "09:30"
+          },
+          {
+            "station": "板橋",
+            "arrival": "09:37",
+            "departure": "09:39"
+          },
+          {
+            "station": "臺北",
+            "arrival": "09:47",
+            "departure": "09:50"
+          },
+          {
+            "station": "松山",
+            "arrival": "09:56",
+            "departure": "09:57"
+          },
+          {
+            "station": "花蓮",
+            "arrival": "12:07",
+            "departure": "12:10"
+          },
+          {
+            "station": "瑞穗",
+            "arrival": "12:50",
+            "departure": "12:52"
+          },
+          {
+            "station": "玉里",
+            "arrival": "13:06",
+            "departure": "13:08"
+          },
+          {
+            "station": "池上",
+            "arrival": "13:24",
+            "departure": "13:27"
+          },
+          {
+            "station": "關山",
+            "arrival": "13:37",
+            "departure": "13:42"
+          },
+          {
+            "station": "臺東",
+            "arrival": "14:07",
+            "departure": "14:07"
+          }
+        ],
+        "date_types": {
+          "2027-01-01": "自強(3000)(EMU3000 型電車)"
+        }
+      },
+      "5372": {
+        "train_no": "5372",
+        "type": "普悠瑪(普悠瑪)",
+        "note": "本列次不發售無座票，非持本班次車票旅客，請勿搭乘。",
+        "line_type": "山線",
+        "dates": [
+          "2027-01-01+"
+        ],
+        "route": "臺東 07:45 -> 七堵 14:48",
+        "stops": [
+          {
+            "station": "臺東",
+            "arrival": "07:45",
+            "departure": "07:45"
+          },
+          {
+            "station": "枋寮",
+            "arrival": "09:02",
+            "departure": "09:08"
+          },
+          {
+            "station": "潮州",
+            "arrival": "09:25",
+            "departure": "09:27"
+          },
+          {
+            "station": "屏東",
+            "arrival": "09:37",
+            "departure": "09:38"
+          },
+          {
+            "station": "高雄",
+            "arrival": "09:52",
+            "departure": "09:55"
+          },
+          {
+            "station": "新左營",
+            "arrival": "10:02",
+            "departure": "10:03"
+          },
+          {
+            "station": "臺南",
+            "arrival": "10:27",
+            "departure": "10:29"
+          },
+          {
+            "station": "嘉義",
+            "arrival": "11:05",
+            "departure": "11:07"
+          },
+          {
+            "station": "斗六",
+            "arrival": "11:25",
+            "departure": "11:26"
+          },
+          {
+            "station": "彰化",
+            "arrival": "12:00",
+            "departure": "12:02"
+          },
+          {
+            "station": "臺中",
+            "arrival": "12:16",
+            "departure": "12:18"
+          },
+          {
+            "station": "豐原",
+            "arrival": "12:28",
+            "departure": "12:29"
+          },
+          {
+            "station": "苗栗",
+            "arrival": "12:50",
+            "departure": "12:51"
+          },
+          {
+            "station": "新竹",
+            "arrival": "13:13",
+            "departure": "13:15"
+          },
+          {
+            "station": "中壢",
+            "arrival": "13:39",
+            "departure": "13:41"
+          },
+          {
+            "station": "桃園",
+            "arrival": "13:48",
+            "departure": "13:50"
+          },
+          {
+            "station": "板橋",
+            "arrival": "14:08",
+            "departure": "14:10"
+          },
+          {
+            "station": "臺北",
+            "arrival": "14:19",
+            "departure": "14:22"
+          },
+          {
+            "station": "松山",
+            "arrival": "14:28",
+            "departure": "14:29"
+          },
+          {
+            "station": "南港",
+            "arrival": "14:31",
+            "departure": "14:32"
+          },
+          {
+            "station": "七堵",
+            "arrival": "14:48",
+            "departure": "14:48"
+          }
+        ],
+        "date_types": {
+          "2027-01-01": "普悠瑪(普悠瑪)"
+        }
       }
     },
     "ni": {
@@ -3443,7 +3339,6 @@
         "note": "",
         "line_type": "山線",
         "dates": [
-          "2026-12-25+",
           "2026-12-27+",
           "2027-01-01+",
           "2027-01-03+"
@@ -3557,419 +3452,9 @@
           }
         ],
         "date_types": {
-          "2026-12-25": "自強(推拉式自強號且無自行車車廂)",
           "2026-12-27": "自強(推拉式自強號且無自行車車廂)",
           "2027-01-01": "自強(推拉式自強號且無自行車車廂)",
           "2027-01-03": "自強(推拉式自強號且無自行車車廂)"
-        }
-      },
-      "5107": {
-        "train_no": "5107",
-        "type": "自強(推拉式自強號且無自行車車廂)",
-        "note": "",
-        "line_type": "山線",
-        "dates": [
-          "2026-12-25+",
-          "2027-01-01+"
-        ],
-        "route": "七堵 08:20 -> 潮州 14:06",
-        "stops": [
-          {
-            "station": "七堵",
-            "arrival": "08:20",
-            "departure": "08:20"
-          },
-          {
-            "station": "松山",
-            "arrival": "08:37",
-            "departure": "08:38"
-          },
-          {
-            "station": "臺北",
-            "arrival": "08:45",
-            "departure": "08:47"
-          },
-          {
-            "station": "板橋",
-            "arrival": "08:55",
-            "departure": "08:57"
-          },
-          {
-            "station": "桃園",
-            "arrival": "09:17",
-            "departure": "09:19"
-          },
-          {
-            "station": "中壢",
-            "arrival": "09:28",
-            "departure": "09:30"
-          },
-          {
-            "station": "新竹",
-            "arrival": "09:58",
-            "departure": "10:00"
-          },
-          {
-            "station": "豐原",
-            "arrival": "10:47",
-            "departure": "10:49"
-          },
-          {
-            "station": "臺中",
-            "arrival": "10:59",
-            "departure": "11:01"
-          },
-          {
-            "station": "彰化",
-            "arrival": "11:15",
-            "departure": "11:19"
-          },
-          {
-            "station": "嘉義",
-            "arrival": "12:10",
-            "departure": "12:12"
-          },
-          {
-            "station": "臺南",
-            "arrival": "12:48",
-            "departure": "12:52"
-          },
-          {
-            "station": "新左營",
-            "arrival": "13:18",
-            "departure": "13:21"
-          },
-          {
-            "station": "高雄",
-            "arrival": "13:30",
-            "departure": "13:32"
-          },
-          {
-            "station": "鳳山",
-            "arrival": "13:37",
-            "departure": "13:38"
-          },
-          {
-            "station": "屏東",
-            "arrival": "13:51",
-            "departure": "13:53"
-          },
-          {
-            "station": "潮州",
-            "arrival": "14:06",
-            "departure": "14:09"
-          }
-        ],
-        "date_types": {
-          "2026-12-25": "自強(推拉式自強號且無自行車車廂)",
-          "2027-01-01": "自強(推拉式自強號且無自行車車廂)"
-        }
-      },
-      "5233": {
-        "train_no": "5233",
-        "type": "太魯閣(太魯閣)",
-        "note": "本列次不發售無座票，非持本班次車票旅客，請勿搭乘。",
-        "line_type": "東部幹線",
-        "dates": [
-          "2026-12-25+",
-          "2027-01-01+"
-        ],
-        "route": "花蓮 18:02 -> 樹林 20:41",
-        "stops": [
-          {
-            "station": "花蓮",
-            "arrival": "18:02",
-            "departure": "18:02"
-          },
-          {
-            "station": "羅東",
-            "arrival": "18:58",
-            "departure": "19:00"
-          },
-          {
-            "station": "宜蘭",
-            "arrival": "19:06",
-            "departure": "19:08"
-          },
-          {
-            "station": "松山",
-            "arrival": "20:12",
-            "departure": "20:13"
-          },
-          {
-            "station": "臺北",
-            "arrival": "20:20",
-            "departure": "20:25"
-          },
-          {
-            "station": "板橋",
-            "arrival": "20:32",
-            "departure": "20:35"
-          },
-          {
-            "station": "樹林",
-            "arrival": "20:41",
-            "departure": "20:44"
-          }
-        ],
-        "date_types": {
-          "2026-12-25": "太魯閣(太魯閣)",
-          "2027-01-01": "太魯閣(太魯閣)"
-        }
-      },
-      "5245": {
-        "train_no": "5245",
-        "type": "自強(3000)(EMU3000 型電車)",
-        "note": "※乘車當日限量發售無座票。    第6節為騰雲座艙，為本公司公告指定不發售無座位車票之車廂，持當日當次騰雲座艙車票旅客始可搭乘。",
-        "line_type": "東部幹線",
-        "dates": [
-          "2026-12-25+",
-          "2027-01-01+"
-        ],
-        "route": "臺東 16:42 -> 樹林 21:23",
-        "stops": [
-          {
-            "station": "臺東",
-            "arrival": "16:42",
-            "departure": "16:42"
-          },
-          {
-            "station": "關山",
-            "arrival": "17:07",
-            "departure": "17:08"
-          },
-          {
-            "station": "池上",
-            "arrival": "17:24",
-            "departure": "17:25"
-          },
-          {
-            "station": "玉里",
-            "arrival": "17:40",
-            "departure": "17:42"
-          },
-          {
-            "station": "瑞穗",
-            "arrival": "17:54",
-            "departure": "17:56"
-          },
-          {
-            "station": "花蓮",
-            "arrival": "18:44",
-            "departure": "18:47"
-          },
-          {
-            "station": "松山",
-            "arrival": "20:58",
-            "departure": "20:59"
-          },
-          {
-            "station": "臺北",
-            "arrival": "21:06",
-            "departure": "21:09"
-          },
-          {
-            "station": "板橋",
-            "arrival": "21:16",
-            "departure": "21:17"
-          },
-          {
-            "station": "樹林",
-            "arrival": "21:23",
-            "departure": "21:25"
-          }
-        ],
-        "date_types": {
-          "2026-12-25": "自強(3000)(EMU3000 型電車)",
-          "2027-01-01": "自強(3000)(EMU3000 型電車)"
-        }
-      },
-      "5249": {
-        "train_no": "5249",
-        "type": "自強(推拉式自強號且無自行車車廂)",
-        "note": "",
-        "line_type": "東部幹線",
-        "dates": [
-          "2026-12-25+",
-          "2026-12-27+",
-          "2027-01-01+",
-          "2027-01-03+"
-        ],
-        "route": "臺東 15:50 -> 樹林 21:12",
-        "stops": [
-          {
-            "station": "臺東",
-            "arrival": "15:50",
-            "departure": "15:50"
-          },
-          {
-            "station": "關山",
-            "arrival": "16:25",
-            "departure": "16:26"
-          },
-          {
-            "station": "池上",
-            "arrival": "16:36",
-            "departure": "16:38"
-          },
-          {
-            "station": "玉里",
-            "arrival": "17:02",
-            "departure": "17:05"
-          },
-          {
-            "station": "瑞穗",
-            "arrival": "17:20",
-            "departure": "17:21"
-          },
-          {
-            "station": "花蓮",
-            "arrival": "18:06",
-            "departure": "18:10"
-          },
-          {
-            "station": "松山",
-            "arrival": "20:44",
-            "departure": "20:45"
-          },
-          {
-            "station": "臺北",
-            "arrival": "20:52",
-            "departure": "20:55"
-          },
-          {
-            "station": "板橋",
-            "arrival": "21:03",
-            "departure": "21:05"
-          },
-          {
-            "station": "樹林",
-            "arrival": "21:12",
-            "departure": "21:12"
-          }
-        ],
-        "date_types": {
-          "2026-12-25": "自強(推拉式自強號且無自行車車廂)",
-          "2026-12-27": "自強(推拉式自強號且無自行車車廂)",
-          "2027-01-01": "自強(推拉式自強號且無自行車車廂)",
-          "2027-01-03": "自強(推拉式自強號且無自行車車廂)"
-        }
-      },
-      "5371": {
-        "train_no": "5371",
-        "type": "自強(3000)(EMU3000 型電車)",
-        "note": "※乘車當日限量發售無座票。   第6節為騰雲座艙，為本公司公告指定不發售無座位車票之車廂，持當日當次騰雲座艙車票旅客始可搭乘。",
-        "line_type": "山線",
-        "dates": [
-          "2026-12-25+",
-          "2027-01-01+"
-        ],
-        "route": "七堵 05:47 -> 臺東 13:01",
-        "stops": [
-          {
-            "station": "七堵",
-            "arrival": "05:47",
-            "departure": "05:47"
-          },
-          {
-            "station": "汐止",
-            "arrival": "05:55",
-            "departure": "05:56"
-          },
-          {
-            "station": "南港",
-            "arrival": "06:02",
-            "departure": "06:03"
-          },
-          {
-            "station": "松山",
-            "arrival": "06:06",
-            "departure": "06:07"
-          },
-          {
-            "station": "臺北",
-            "arrival": "06:14",
-            "departure": "06:17"
-          },
-          {
-            "station": "板橋",
-            "arrival": "06:24",
-            "departure": "06:25"
-          },
-          {
-            "station": "桃園",
-            "arrival": "06:44",
-            "departure": "06:46"
-          },
-          {
-            "station": "中壢",
-            "arrival": "06:54",
-            "departure": "06:56"
-          },
-          {
-            "station": "新竹",
-            "arrival": "07:22",
-            "departure": "07:25"
-          },
-          {
-            "station": "臺中",
-            "arrival": "08:17",
-            "departure": "08:19"
-          },
-          {
-            "station": "彰化",
-            "arrival": "08:32",
-            "departure": "08:34"
-          },
-          {
-            "station": "嘉義",
-            "arrival": "09:27",
-            "departure": "09:30"
-          },
-          {
-            "station": "臺南",
-            "arrival": "10:05",
-            "departure": "10:07"
-          },
-          {
-            "station": "新左營",
-            "arrival": "10:31",
-            "departure": "10:32"
-          },
-          {
-            "station": "高雄",
-            "arrival": "10:40",
-            "departure": "10:41"
-          },
-          {
-            "station": "鳳山",
-            "arrival": "10:46",
-            "departure": "10:47"
-          },
-          {
-            "station": "屏東",
-            "arrival": "10:58",
-            "departure": "10:59"
-          },
-          {
-            "station": "潮州",
-            "arrival": "11:10",
-            "departure": "11:12"
-          },
-          {
-            "station": "枋寮",
-            "arrival": "11:32",
-            "departure": "11:35"
-          },
-          {
-            "station": "臺東",
-            "arrival": "13:01",
-            "departure": "13:01"
-          }
-        ],
-        "date_types": {
-          "2026-12-25": "自強(3000)(EMU3000 型電車)",
-          "2027-01-01": "自強(3000)(EMU3000 型電車)"
         }
       },
       "5225": {
@@ -4196,6 +3681,75 @@
         "date_types": {
           "2026-12-27": "自強(3000)(EMU3000 型電車)",
           "2027-01-03": "自強(3000)(EMU3000 型電車)"
+        }
+      },
+      "5249": {
+        "train_no": "5249",
+        "type": "自強(推拉式自強號且無自行車車廂)",
+        "note": "",
+        "line_type": "東部幹線",
+        "dates": [
+          "2026-12-27+",
+          "2027-01-01+",
+          "2027-01-03+"
+        ],
+        "route": "臺東 15:50 -> 樹林 21:12",
+        "stops": [
+          {
+            "station": "臺東",
+            "arrival": "15:50",
+            "departure": "15:50"
+          },
+          {
+            "station": "關山",
+            "arrival": "16:25",
+            "departure": "16:26"
+          },
+          {
+            "station": "池上",
+            "arrival": "16:36",
+            "departure": "16:38"
+          },
+          {
+            "station": "玉里",
+            "arrival": "17:02",
+            "departure": "17:05"
+          },
+          {
+            "station": "瑞穗",
+            "arrival": "17:20",
+            "departure": "17:21"
+          },
+          {
+            "station": "花蓮",
+            "arrival": "18:06",
+            "departure": "18:10"
+          },
+          {
+            "station": "松山",
+            "arrival": "20:44",
+            "departure": "20:45"
+          },
+          {
+            "station": "臺北",
+            "arrival": "20:52",
+            "departure": "20:55"
+          },
+          {
+            "station": "板橋",
+            "arrival": "21:03",
+            "departure": "21:05"
+          },
+          {
+            "station": "樹林",
+            "arrival": "21:12",
+            "departure": "21:12"
+          }
+        ],
+        "date_types": {
+          "2026-12-27": "自強(推拉式自強號且無自行車車廂)",
+          "2027-01-01": "自強(推拉式自強號且無自行車車廂)",
+          "2027-01-03": "自強(推拉式自強號且無自行車車廂)"
         }
       },
       "5281": {
@@ -7348,6 +6902,106 @@
           "2027-01-01": "區間"
         }
       },
+      "5107": {
+        "train_no": "5107",
+        "type": "自強(推拉式自強號且無自行車車廂)",
+        "note": "",
+        "line_type": "山線",
+        "dates": [
+          "2027-01-01+"
+        ],
+        "route": "七堵 08:20 -> 潮州 14:06",
+        "stops": [
+          {
+            "station": "七堵",
+            "arrival": "08:20",
+            "departure": "08:20"
+          },
+          {
+            "station": "松山",
+            "arrival": "08:37",
+            "departure": "08:38"
+          },
+          {
+            "station": "臺北",
+            "arrival": "08:45",
+            "departure": "08:47"
+          },
+          {
+            "station": "板橋",
+            "arrival": "08:55",
+            "departure": "08:57"
+          },
+          {
+            "station": "桃園",
+            "arrival": "09:17",
+            "departure": "09:19"
+          },
+          {
+            "station": "中壢",
+            "arrival": "09:28",
+            "departure": "09:30"
+          },
+          {
+            "station": "新竹",
+            "arrival": "09:58",
+            "departure": "10:00"
+          },
+          {
+            "station": "豐原",
+            "arrival": "10:47",
+            "departure": "10:49"
+          },
+          {
+            "station": "臺中",
+            "arrival": "10:59",
+            "departure": "11:01"
+          },
+          {
+            "station": "彰化",
+            "arrival": "11:15",
+            "departure": "11:19"
+          },
+          {
+            "station": "嘉義",
+            "arrival": "12:10",
+            "departure": "12:12"
+          },
+          {
+            "station": "臺南",
+            "arrival": "12:48",
+            "departure": "12:52"
+          },
+          {
+            "station": "新左營",
+            "arrival": "13:18",
+            "departure": "13:21"
+          },
+          {
+            "station": "高雄",
+            "arrival": "13:30",
+            "departure": "13:32"
+          },
+          {
+            "station": "鳳山",
+            "arrival": "13:37",
+            "departure": "13:38"
+          },
+          {
+            "station": "屏東",
+            "arrival": "13:51",
+            "departure": "13:53"
+          },
+          {
+            "station": "潮州",
+            "arrival": "14:06",
+            "departure": "14:09"
+          }
+        ],
+        "date_types": {
+          "2027-01-01": "自強(推拉式自強號且無自行車車廂)"
+        }
+      },
       "5127": {
         "train_no": "5127",
         "type": "普悠瑪(普悠瑪)",
@@ -7391,6 +7045,236 @@
         ],
         "date_types": {
           "2027-01-01": "普悠瑪(普悠瑪)"
+        }
+      },
+      "5233": {
+        "train_no": "5233",
+        "type": "太魯閣(太魯閣)",
+        "note": "本列次不發售無座票，非持本班次車票旅客，請勿搭乘。",
+        "line_type": "東部幹線",
+        "dates": [
+          "2027-01-01+"
+        ],
+        "route": "花蓮 18:02 -> 樹林 20:41",
+        "stops": [
+          {
+            "station": "花蓮",
+            "arrival": "18:02",
+            "departure": "18:02"
+          },
+          {
+            "station": "羅東",
+            "arrival": "18:58",
+            "departure": "19:00"
+          },
+          {
+            "station": "宜蘭",
+            "arrival": "19:06",
+            "departure": "19:08"
+          },
+          {
+            "station": "松山",
+            "arrival": "20:12",
+            "departure": "20:13"
+          },
+          {
+            "station": "臺北",
+            "arrival": "20:20",
+            "departure": "20:25"
+          },
+          {
+            "station": "板橋",
+            "arrival": "20:32",
+            "departure": "20:35"
+          },
+          {
+            "station": "樹林",
+            "arrival": "20:41",
+            "departure": "20:44"
+          }
+        ],
+        "date_types": {
+          "2027-01-01": "太魯閣(太魯閣)"
+        }
+      },
+      "5245": {
+        "train_no": "5245",
+        "type": "自強(3000)(EMU3000 型電車)",
+        "note": "※乘車當日限量發售無座票。 第6節為騰雲座艙，為本公司公告指定不發售無座位車票之車廂，持當日當次騰雲座艙車票旅客始可搭乘。",
+        "line_type": "東部幹線",
+        "dates": [
+          "2027-01-01+"
+        ],
+        "route": "臺東 16:42 -> 樹林 21:23",
+        "stops": [
+          {
+            "station": "臺東",
+            "arrival": "16:42",
+            "departure": "16:42"
+          },
+          {
+            "station": "關山",
+            "arrival": "17:07",
+            "departure": "17:08"
+          },
+          {
+            "station": "池上",
+            "arrival": "17:24",
+            "departure": "17:25"
+          },
+          {
+            "station": "玉里",
+            "arrival": "17:40",
+            "departure": "17:42"
+          },
+          {
+            "station": "瑞穗",
+            "arrival": "17:54",
+            "departure": "17:56"
+          },
+          {
+            "station": "花蓮",
+            "arrival": "18:44",
+            "departure": "18:47"
+          },
+          {
+            "station": "松山",
+            "arrival": "20:58",
+            "departure": "20:59"
+          },
+          {
+            "station": "臺北",
+            "arrival": "21:06",
+            "departure": "21:09"
+          },
+          {
+            "station": "板橋",
+            "arrival": "21:16",
+            "departure": "21:17"
+          },
+          {
+            "station": "樹林",
+            "arrival": "21:23",
+            "departure": "21:25"
+          }
+        ],
+        "date_types": {
+          "2027-01-01": "自強(3000)(EMU3000 型電車)"
+        }
+      },
+      "5371": {
+        "train_no": "5371",
+        "type": "自強(3000)(EMU3000 型電車)",
+        "note": "※乘車當日限量發售無座票。 第6節為騰雲座艙，為本公司公告指定不發售無座位車票之車廂，持當日當次騰雲座艙車票旅客始可搭乘。",
+        "line_type": "山線",
+        "dates": [
+          "2027-01-01+"
+        ],
+        "route": "七堵 05:47 -> 臺東 13:01",
+        "stops": [
+          {
+            "station": "七堵",
+            "arrival": "05:47",
+            "departure": "05:47"
+          },
+          {
+            "station": "汐止",
+            "arrival": "05:55",
+            "departure": "05:56"
+          },
+          {
+            "station": "南港",
+            "arrival": "06:02",
+            "departure": "06:03"
+          },
+          {
+            "station": "松山",
+            "arrival": "06:06",
+            "departure": "06:07"
+          },
+          {
+            "station": "臺北",
+            "arrival": "06:14",
+            "departure": "06:17"
+          },
+          {
+            "station": "板橋",
+            "arrival": "06:24",
+            "departure": "06:25"
+          },
+          {
+            "station": "桃園",
+            "arrival": "06:44",
+            "departure": "06:46"
+          },
+          {
+            "station": "中壢",
+            "arrival": "06:54",
+            "departure": "06:56"
+          },
+          {
+            "station": "新竹",
+            "arrival": "07:22",
+            "departure": "07:25"
+          },
+          {
+            "station": "臺中",
+            "arrival": "08:17",
+            "departure": "08:19"
+          },
+          {
+            "station": "彰化",
+            "arrival": "08:32",
+            "departure": "08:34"
+          },
+          {
+            "station": "嘉義",
+            "arrival": "09:27",
+            "departure": "09:30"
+          },
+          {
+            "station": "臺南",
+            "arrival": "10:05",
+            "departure": "10:07"
+          },
+          {
+            "station": "新左營",
+            "arrival": "10:31",
+            "departure": "10:32"
+          },
+          {
+            "station": "高雄",
+            "arrival": "10:40",
+            "departure": "10:41"
+          },
+          {
+            "station": "鳳山",
+            "arrival": "10:46",
+            "departure": "10:47"
+          },
+          {
+            "station": "屏東",
+            "arrival": "10:58",
+            "departure": "10:59"
+          },
+          {
+            "station": "潮州",
+            "arrival": "11:10",
+            "departure": "11:12"
+          },
+          {
+            "station": "枋寮",
+            "arrival": "11:32",
+            "departure": "11:35"
+          },
+          {
+            "station": "臺東",
+            "arrival": "13:01",
+            "departure": "13:01"
+          }
+        ],
+        "date_types": {
+          "2027-01-01": "自強(3000)(EMU3000 型電車)"
         }
       },
       "327": {
@@ -7460,6 +7344,6 @@
       }
     }
   },
-  "start_date": "2026-12-25",
-  "end_date": "2027-02-07"
+  "start_date": "2026-12-26",
+  "end_date": "2027-02-08"
 }
