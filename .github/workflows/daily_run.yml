@@ -10,7 +10,7 @@ concurrency:
 jobs:
   run-bot:
     runs-on: ubuntu-latest
-    
+
     # 允許 Actions 寫入 Git 倉庫以儲存 JSON 狀態與 HTTP 快取檔
     permissions:
       contents: write
@@ -69,20 +69,46 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          
+
           # 確保切回主分支，避免排程觸發時處於 detached HEAD 狀態
           git checkout main || git checkout -b main
-          
-          # 拉取遠端最新變更並進行 rebase
-          git pull origin main --rebase || echo "No rebase needed"
-          
-          # 加入需要同步的檔案
-          git add last_trains.json http_cache.json
-          
+          git fetch origin main
+
+          # 若工作區有未暫存變更或新檔案，先暫存再 rebase，避免 pull --rebase 被擋
+          STASHED=0
+          if ! git diff --quiet || ! git diff --cached --quiet || [ -n "$(git ls-files --others --exclude-standard)" ]; then
+            git stash push -u -m "auto-bot-wip"
+            STASHED=1
+          fi
+
+          git pull --rebase origin main
+
+          if [ "$STASHED" -eq 1 ]; then
+            git stash pop || true
+          fi
+
+          # 只加入實際存在的狀態與快取檔
+          FILES_TO_ADD=""
+          for f in last_trains.json http_cache.json; do
+            if [ -e "$f" ]; then
+              FILES_TO_ADD="$FILES_TO_ADD $f"
+            fi
+          done
+
+          if [ -n "$FILES_TO_ADD" ]; then
+            git add $FILES_TO_ADD
+          fi
+
           # 檢查是否有任何變更（包含全新建立的未追蹤檔案）
           if git status --porcelain | grep -q .; then
             git commit -m "chore: auto update state and http cache"
-            git push origin main
+            for i in 1 2 3; do
+              if git push origin main; then
+                break
+              fi
+              echo "Push rejected, rebasing and retrying ($i/3)..."
+              git pull --rebase origin main
+            done
           else
             echo "No changes to commit"
           fi
