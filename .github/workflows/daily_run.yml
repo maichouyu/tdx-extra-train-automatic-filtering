@@ -1,14 +1,7 @@
 name: 自動監測45天內加減班車
 
 on:
-  schedule:
-    # 台灣時間 (UTC+8) 05:52、11:52、17:52、23:52 觸發
-    # 換算成 UTC：21:52（前一天）、03:52、09:52、15:52 執行
-    - cron: '52 21 * * *'   # 台灣 05:52
-    - cron: '52 3 * * *'    # 台灣 11:52
-    - cron: '52 9 * * *'    # 台灣 17:52
-    - cron: '52 15 * * *'   # 台灣 23:52
-  workflow_dispatch: # 支援在 GitHub 介面上隨時手動點擊執行
+  workflow_dispatch: # 改由 cron-job.org 透過 GitHub API 觸發
 
 concurrency:
   group: daily-tra-crawler
