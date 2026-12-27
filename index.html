@@ -1020,7 +1020,7 @@
         <div class="sort-btn-group" id="sort-btn-group" data-active="date-first" role="group" aria-label="排序方式">
           <span class="sort-thumb" aria-hidden="true"></span>
           <button type="button" class="sort-btn active" id="sort-date" aria-pressed="true" onclick="setSortType('date-first')">時間由先到後</button>
-          <button type="button" class="sort-btn" id="sort-num" aria-pressed="false" onclick="setSortType('number-first')">車次號碼由大到小</button>
+          <button type="button" class="sort-btn" id="sort-num" aria-pressed="false" onclick="setSortType('number-first')">車次號碼由小到大</button>
         </div>
       </div>
       <div class="filter-group filter-group-dir">
@@ -1740,10 +1740,9 @@
 
       displayTrains.sort((a, b) => {
         if (currentSortType === 'number-first') {
-          const numDiff = parseInt(b.trainNo, 10) - parseInt(a.trainNo, 10);
-          return numDiff !== 0 ? numDiff : String(b.trainNo).localeCompare(String(a.trainNo));
+          const numDiff = parseInt(a.trainNo, 10) - parseInt(b.trainNo, 10);
+          return numDiff !== 0 ? numDiff : String(a.trainNo).localeCompare(String(b.trainNo));
         }
-
         const timeKeyOf = (t) => {
           const date = (t.cleanDates && t.cleanDates[0]) || '';
           const st = findMatchedStop(t, keywords);
