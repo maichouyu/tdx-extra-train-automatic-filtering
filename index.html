@@ -1019,8 +1019,8 @@
         <span class="filter-label">排序方式：</span>
         <div class="sort-btn-group" id="sort-btn-group" data-active="date-first" role="group" aria-label="排序方式">
           <span class="sort-thumb" aria-hidden="true"></span>
-          <button type="button" class="sort-btn active" id="sort-date" aria-pressed="true" onclick="setSortType('date-first')">先日期再時間</button>
-          <button type="button" class="sort-btn" id="sort-num" aria-pressed="false" onclick="setSortType('number-first')">純車次號碼大小</button>
+          <button type="button" class="sort-btn active" id="sort-date" aria-pressed="true" onclick="setSortType('date-first')">時間由先到後</button>
+          <button type="button" class="sort-btn" id="sort-num" aria-pressed="false" onclick="setSortType('number-first')">車次號碼由大到小</button>
         </div>
       </div>
       <div class="filter-group filter-group-dir">
@@ -1688,7 +1688,6 @@
       layoutViewportWidth = screenWidth;
       syncSortThumbPosition(false);
     }
-
     let resizeTimer = null;
     function onViewportChange() {
       clearTimeout(resizeTimer);
@@ -1701,6 +1700,21 @@
     }
     window.addEventListener('resize', onViewportChange);
     window.addEventListener('orientationchange', onViewportChange);
+
+    function findMatchedStop(train, keywords) {
+      const stops = train.stops || [];
+      if (stops.length === 0) return {};
+      if (!keywords || keywords.length === 0) return stops[0];
+
+      // 依序比對搜尋關鍵字，取第一個符合停靠站的站名（優先完全比對，避免「新竹」誤中「北新竹」）
+      for (const kw of keywords) {
+        const exact = stops.find(st => normalizeSearchText(st.station) === kw);
+        if (exact) return exact;
+        const partial = stops.find(st => normalizeSearchText(st.station).includes(kw));
+        if (partial) return partial;
+      }
+      return stops[0];
+    }
 
     function filterAndRender() {
       const container = document.getElementById('train-list');
@@ -1725,10 +1739,14 @@
       }
 
       displayTrains.sort((a, b) => {
-        if (currentSortType === 'number-first') return parseInt(a.trainNo, 10) - parseInt(b.trainNo, 10);
+        if (currentSortType === 'number-first') {
+          const numDiff = parseInt(b.trainNo, 10) - parseInt(a.trainNo, 10);
+          return numDiff !== 0 ? numDiff : String(b.trainNo).localeCompare(String(a.trainNo));
+        }
+
         const timeKeyOf = (t) => {
           const date = (t.cleanDates && t.cleanDates[0]) || '';
-          const st = (t.stops && t.stops[0]) || {};
+          const st = findMatchedStop(t, keywords);
           const dep = st.departure || st.arrival || '99:99';
           return `${date} ${dep}`;
         };
