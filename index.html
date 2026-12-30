@@ -520,6 +520,27 @@
       -webkit-mask-position: center; mask-position: center;
     }
     .train-route { font-size: 1.08rem; font-weight: 800; color: var(--text-main); margin-top: 2px; letter-spacing: -0.01em; }
+
+    /* 搜尋站名時的停靠時刻膠囊：M3 Expressive Tonal Chip */
+    .route-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 2px; }
+    .route-row .train-route { margin-top: 0; }
+    .match-time-chip {
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+      padding: 4px 5px 4px 11px; border-radius: 999px; line-height: 1.3;
+      background: var(--accent-container); color: var(--accent-on-container);
+      border: 1px solid color-mix(in srgb, var(--accent-color) 45%, transparent);
+      font-size: 0.8rem; font-weight: 800;
+    }
+    .match-time-value {
+      font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+      background: var(--accent-color); color: #121212;
+      padding: 2px 9px; border-radius: 999px;
+    }
+    .match-time-chip.is-entering { animation: match-chip-in 0.36s var(--spring-bouncy) both; }
+    @keyframes match-chip-in {
+      from { opacity: 0; transform: translateX(8px) scale(0.8); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
     
     .train-dates {
       font-size: 0.76rem; color: var(--text-muted); background: var(--input-bg);
@@ -1701,19 +1722,36 @@
     window.addEventListener('resize', onViewportChange);
     window.addEventListener('orientationchange', onViewportChange);
 
-    function findMatchedStop(train, keywords) {
+    // 依序比對搜尋關鍵字，回傳符合的停靠站（每個關鍵字取一站；優先完全比對，避免「新竹」誤中「北新竹」）
+    function findKeywordStops(train, keywords) {
       const stops = train.stops || [];
-      if (stops.length === 0) return {};
-      if (!keywords || keywords.length === 0) return stops[0];
+      const matched = [];
+      (keywords || []).forEach(kw => {
+        const hit = stops.find(st => normalizeSearchText(st.station) === kw)
+          || stops.find(st => normalizeSearchText(st.station).includes(kw));
+        if (hit && !matched.includes(hit)) matched.push(hit);
+      });
+      return matched;
+    }
 
-      // 依序比對搜尋關鍵字，取第一個符合停靠站的站名（優先完全比對，避免「新竹」誤中「北新竹」）
-      for (const kw of keywords) {
-        const exact = stops.find(st => normalizeSearchText(st.station) === kw);
-        if (exact) return exact;
-        const partial = stops.find(st => normalizeSearchText(st.station).includes(kw));
-        if (partial) return partial;
-      }
-      return stops[0];
+    function findMatchedStop(train, keywords) {
+      return findKeywordStops(train, keywords)[0] || (train.stops || [])[0] || {};
+    }
+
+    let shownMatchChips = new Set(); // 已顯示過的膠囊，避免每次輸入都重播進場動畫
+
+    function buildMatchChipsHTML(train, keywords, nextShown) {
+      const stops = train.stops || [];
+      return findKeywordStops(train, keywords).map(st => {
+        // 終點站沒有發車時刻，改顯示抵達時刻
+        const isLast = stops.length > 1 && st === stops[stops.length - 1];
+        const time = isLast ? (st.arrival || st.departure) : (st.departure || st.arrival);
+        if (!time) return '';
+        const id = `${train.key}|${st.station}`;
+        nextShown.add(id);
+        const enter = shownMatchChips.has(id) ? '' : ' is-entering';
+        return `<span class="match-time-chip${enter}"><span>${escapeHtml(st.station)}</span><span class="match-time-value">${escapeHtml(time)} ${isLast ? '到' : '開'}</span></span>`;
+      }).join('');
     }
 
     function filterAndRender() {
@@ -1734,6 +1772,7 @@
       }
 
       if (displayTrains.length === 0) {
+        shownMatchChips = new Set();
         container.innerHTML = '<div class="status-msg">沒有找到符合搜尋條件的加班車資料。</div>';
         return;
       }
@@ -1755,6 +1794,7 @@
       });
 
       const frag = document.createDocumentFragment();
+      const nextShownChips = new Set();
       displayTrains.forEach((train, index) => {
         const card = document.createElement('div');
         card.className = 'train-card';
@@ -1780,7 +1820,7 @@
           <div class="train-info-sidebar">
             <span class="train-no" style="color:${themeColor};">${getTrainIcon(train.type)}${escapeHtml(train.trainNo)} 次</span>
             <div class="badge-group"><span class="train-type-badge" style="background:${themeColor};">${escapeHtml(train.type || '其他')}</span>${lineBadge}</div>
-            <div class="train-route">${escapeHtml(train.route)}</div>
+            <div class="route-row"><div class="train-route">${escapeHtml(train.route)}</div>${buildMatchChipsHTML(train, keywords, nextShownChips)}</div>
             <div class="train-dates"><div class="train-dates-title">開行日期</div>${formatDatesWithYear(train.cleanDates, train.date_types)}</div>
             ${noteHTML}
           </div>
@@ -1790,6 +1830,7 @@
         frag.appendChild(card);
       });
 
+      shownMatchChips = nextShownChips;
       container.innerHTML = '';
       container.appendChild(frag);
       setTimeout(() => updateContainerWidth(), 50);
