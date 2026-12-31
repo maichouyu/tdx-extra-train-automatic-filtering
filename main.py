@@ -1,51 +1,17 @@
-import collections
 import json
 import os
 import re
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
+from urllib.parse import parse_qs, urlparse
 import requests
+from bs4 import BeautifulSoup
 
 # 強制 Log 即時印出，不等待 Buffer
 sys.stdout.reconfigure(line_buffering=True)
 
-# ==========================================
-# 從 GitHub Secrets 讀取設定（支援多金鑰備援與多 Chat ID）
-# ==========================================
-KEY_PAIRS = []
-
-# 第一組金鑰（主 Key）
-client_id_1 = os.environ.get("TDX_CLIENT_ID")
-client_secret_1 = os.environ.get("TDX_CLIENT_SECRET")
-if client_id_1 and client_secret_1:
-    KEY_PAIRS.append({
-        "id": client_id_1.strip(),
-        "secret": client_secret_1.strip(),
-        "name": "主 Key (Key 1)",
-    })
-
-# 第二組金鑰（備援 Key 2）
-client_id_2 = os.environ.get("TDX_CLIENT_ID_2")
-client_secret_2 = os.environ.get("TDX_CLIENT_SECRET_2")
-if client_id_2 and client_secret_2:
-    KEY_PAIRS.append({
-        "id": client_id_2.strip(),
-        "secret": client_secret_2.strip(),
-        "name": "備用 Key (Key 2)",
-    })
-
-# 第三組金鑰（備援 Key 3）
-client_id_3 = os.environ.get("TDX_CLIENT_ID_3")
-client_secret_3 = os.environ.get("TDX_CLIENT_SECRET_3")
-if client_id_3 and client_secret_3:
-    KEY_PAIRS.append({
-        "id": client_id_3.strip(),
-        "secret": client_secret_3.strip(),
-        "name": "備用 Key (Key 3)",
-    })
-
+# 從 GitHub Secrets 讀取設定
 TG_BOT_TOKEN = os.environ.get("TG_BOT_TOKEN")
 
 # 讀取並彙整多個 Telegram Chat ID
@@ -60,7 +26,6 @@ TG_CHAT_ID = ",".join(tg_ids) if tg_ids else None
 DAYS_AHEAD = 45  # 統計天數設定為 45 天
 EXCLUDE_TRAINS = []
 STATE_FILE = "last_trains.json"
-CACHE_FILE = "http_cache.json"  # 儲存 HTTP Cache (304 機制)
 
 # 每筆車次資料（list）各位置的意義：讀、寫都用這些名字，不要直接寫數字
 (
@@ -69,106 +34,6 @@ CACHE_FILE = "http_cache.json"  # 儲存 HTTP Cache (304 機制)
     IDX_LINE_TYPE, IDX_RUN_DATES, IDX_RAW_NOTE,
 ) = range(14)
 ROW_LEN = 14
-
-# ==========================================
-# 金鑰與 Token 狀態管理
-# ==========================================
-current_key_index = 0
-current_token = None
-DEAD_KEYS = set()
-AUTH_FAILS = {}      # 各金鑰「連續」驗證失敗次數；連續 2 次才標記為失效
-FAILED_DAYS = []     # 重試用完、又沒有快取可用的日期（有的話本次不更新狀態）
-MAX_ATTEMPTS = 5     # 單日抓取最多嘗試次數
-
-REQUEST_TIMESTAMPS = collections.deque(maxlen=5)
-
-
-def wait_for_rate_limit():
-    """精準控制器：確保 60 秒內最多只發送 5 次 Request"""
-    now = time.time()
-    if len(REQUEST_TIMESTAMPS) == 5:
-        elapsed = now - REQUEST_TIMESTAMPS[0]
-        if elapsed < 60:
-            sleep_time = (60 - elapsed) + 0.5
-            print(
-                f"[Rate Limit] 60 秒內已達 5 次限制，動態冷卻 {sleep_time:.1f} 秒..."
-            )
-            time.sleep(sleep_time)
-    REQUEST_TIMESTAMPS.append(time.time())
-
-
-def load_http_cache():
-    """載入本地 HTTP 快取"""
-    if os.path.exists(CACHE_FILE):
-        try:
-            with open(CACHE_FILE, "r", encoding="utf-8") as f:
-                return json.load(f)
-        except Exception as e:
-            print(f"[!] 讀取 HTTP Cache 失敗: {e}")
-            return {}
-    return {}
-
-
-def save_http_cache(cache_data):
-    """儲存 HTTP 快取至檔案"""
-    try:
-        with open(CACHE_FILE, "w", encoding="utf-8") as f:
-            json.dump(cache_data, f, ensure_ascii=False, indent=2)
-    except Exception as e:
-        print(f"[!] 儲存 HTTP Cache 失敗: {e}")
-
-
-def get_tdx_token(client_id, client_secret):
-    """跟 TDX 拿 Token"""
-    auth_url = "https://tdx.transportdata.tw/auth/realms/TDXConnect/protocol/openid-connect/token"
-    headers = {"content-type": "application/x-www-form-urlencoded"}
-    data = {
-        "grant_type": "client_credentials",
-        "client_id": client_id,
-        "client_secret": client_secret,
-    }
-    try:
-        response = requests.post(
-            auth_url, headers=headers, data=data, timeout=12
-        )
-        if response.status_code == 200:
-            return response.json().get("access_token")
-        else:
-            print(
-                f"[!] 【HTTP {response.status_code}】金鑰驗證失敗:"
-                f" {response.text}"
-            )
-            return None
-    except Exception as e:
-        print(f"[!] 取得 Token 時發生連線錯誤: {e}")
-        return None
-
-
-def get_valid_token():
-    global current_key_index, current_token
-    alive_indices = [i for i in range(len(KEY_PAIRS)) if i not in DEAD_KEYS]
-
-    if not alive_indices:
-        print("[Fatal Error] ❌ 所有 TDX 金鑰皆已被標記為無效！")
-        sys.exit(1)
-
-    for idx in alive_indices:
-        key_info = KEY_PAIRS[idx]
-        print(f"[Key System] 嘗試驗證【{key_info['name']}】...")
-        token = get_tdx_token(key_info["id"], key_info["secret"])
-
-        if token:
-            current_key_index = idx
-            current_token = token
-            print(f"[Key System] 🎉 【{key_info['name']}】驗證成功並啟用！")
-            return current_token
-        else:
-            print(f"[Key System] ❌ 【{key_info['name']}】驗證失敗！")
-            DEAD_KEYS.add(idx)
-
-    print("[Fatal Error] ❌ 無可用金鑰！")
-    sys.exit(1)
-
 
 def parse_note_dates(note):
     """
@@ -531,104 +396,160 @@ def parse_train_data(data, date_str):
     return results
 
 
-def fetch_single_day(date_obj, http_cache):
-    global current_token, current_key_index
-    api_date_str = date_obj.strftime("%Y-%m-%d")
-    date_str = api_date_str  # 一律使用含年份的 ISO 格式，避免跨年錯亂
-    api_url = f"https://tdx.transportdata.tw/api/basic/v3/Rail/TRA/DailyTrainTimetable/TrainDate/{api_date_str}?$format=JSON"
+# ==========================================
+# 資料來源：官網車站查詢（找車）＋官網車次查詢（補停靠站）
+# ==========================================
+TIP_URL = "https://www.trc.com.tw/tra-tip-web/tip/tip001/tip112/"
+FAILED_DAYS = []
+QUERY_DELAY = 2.0    # 官網每次查詢間隔秒數
+MAX_ATTEMPTS = 3
 
-    attempt = 0
-    cached_info = http_cache.get(api_date_str, {})
+session = requests.Session()
+session.headers["User-Agent"] = (
+    "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36")
 
-    while attempt < MAX_ATTEMPTS:
+day_cache = {}       # 輸出成 http_cache.json（格式同舊版，供 Cloudflare KV 使用）
+found_trains = {}    # {"2027-02-03": {車次: 備註}}
+# 要掃描的車站。發現漏車時，把該車會停的車站加進來
+STATIONS = [
+    "1000-臺北", "1040-樹林", "7360-瑞芳", "7190-宜蘭", "7000-花蓮", "6000-臺東",
+    "1210-新竹", "1193-竹中", "1250-竹南", "2200-大甲", "3300-臺中", "3360-彰化",
+    "3430-二水", "4080-嘉義", "4220-臺南", "4400-高雄", "5050-潮州",
+]
+detail_cache = {}    # {(車次, 備註): (車種, 停靠站)}，同班車只查一次
+csrf_token = None
+
+
+def http_get(url):
+    for attempt in range(1, MAX_ATTEMPTS + 1):
         try:
-            attempt += 1
-            wait_for_rate_limit()
+            r = session.get(url, timeout=30)
+            r.raise_for_status()
+            return r
+        except Exception:
+            if attempt == MAX_ATTEMPTS:
+                raise
+            time.sleep(5)
 
-            headers = {
-                "authorization": f"Bearer {current_token}",
-                "accept": "json",
-            }
 
-            cached_info = http_cache.get(api_date_str, {})
-            last_modified = cached_info.get("last_modified")
-            # TDX 當天回傳 0 班車（資料尚未發布）時不送 If-Modified-Since，
-            # 避免日後資料進來了，卻被 304 沿用空的舊快取。舊快取沒有 tt_count，視為有資料。
-            if last_modified and cached_info.get("tt_count", 1) > 0:
-                headers["If-Modified-Since"] = last_modified
-
-            response = requests.get(api_url, headers=headers, timeout=15)
-
-            if response.status_code == 304:
-                print(f"[304 Cache Hit] {api_date_str} 資料未更新，使用快取")
-                cached_results = cached_info.get("results", [])
-                # 舊版快取的日期欄位是 MM/DD，這裡統一補成 ISO 日期
-                for cached_item in cached_results:
-                    cached_item[IDX_DATE] = api_date_str
-                    if len(cached_item) > IDX_LINE_TYPE and cached_item[IDX_STOPS]:
-                        cached_item[IDX_LINE_TYPE] = get_line_type(cached_item[IDX_STOPS])
-                AUTH_FAILS[current_key_index] = 0
-                return cached_results
-
-            elif response.status_code == 200:
-                data = response.json()
-                new_last_modified = response.headers.get("Last-Modified")
-                results = parse_train_data(data, date_str)
-                tt_count = len(data.get("TrainTimetables", []))  # TDX 當天回傳的全部車次數
-
-                http_cache[api_date_str] = {
-                    "last_modified": new_last_modified,
-                    "results": results,
-                    "tt_count": tt_count,
-                }
-
-                print(
-                    f"[V] {api_date_str} 抓取成功，TDX 共 {tt_count} 班、找到 {len(results)} 筆"
-                    f"（回應 {len(response.content) / 1024:.0f} KB）"
-                )
-                AUTH_FAILS[current_key_index] = 0
-                return results
-
-            elif response.status_code in [401, 403]:
-                AUTH_FAILS[current_key_index] = AUTH_FAILS.get(current_key_index, 0) + 1
-                if AUTH_FAILS[current_key_index] >= 2:
-                    print(f"[X] {api_date_str} 同一把 Key 連續驗證失敗，標記為失效並換 Key...")
-                    DEAD_KEYS.add(current_key_index)
-                    current_token = get_valid_token()
-                else:
-                    # 第一次可能只是 Token 過期或暫時性錯誤：同一把 Key 重新取一次 Token
-                    print(f"[X] {api_date_str} 驗證失敗（第 1 次），同一把 Key 重新取 Token...")
-                    key_info = KEY_PAIRS[current_key_index]
-                    new_token = get_tdx_token(key_info["id"], key_info["secret"])
-                    if new_token:
-                        current_token = new_token
-                    else:
-                        DEAD_KEYS.add(current_key_index)
-                        current_token = get_valid_token()
-                time.sleep(0.5)
-
-            elif response.status_code == 429:
-                print(f"[-] {api_date_str} 觸發 429 限速，等待 60 秒...")
-                time.sleep(60)
-
-            else:
-                print(f"[X] {api_date_str} HTTP {response.status_code}，重試...")
-                time.sleep(8.0)
-
+def query_station(date_str, station):
+    """回傳 [(行駛日期, 車次, 備註), ...]，含順行和逆行"""
+    global csrf_token
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        try:
+            time.sleep(QUERY_DELAY)
+            if not csrf_token:
+                page = BeautifulSoup(http_get(TIP_URL + "gobystation").text, "html.parser")
+                csrf_token = page.select_one('input[name="_csrf"]')["value"]
+            r = session.post(TIP_URL + "querybystation", timeout=60, data={
+                "_csrf": csrf_token,
+                "rideDate": date_str.replace("-", "/"),
+                "station": station})
+            r.raise_for_status()
+            return parse_station(r.text)
         except Exception as e:
-            print(f"[!] {api_date_str} 發生例外: {e}，重試...")
-            time.sleep(8.0)
+            csrf_token = None
+            print(f"[!] 查詢 {date_str} {station} 失敗（第 {attempt} 次）: {e}")
+    raise RuntimeError(f"{station} 查詢失敗")
 
-    # 重試次數用完：有舊快取就沿用，沒有就記錄為失敗日（main 會中止、不更新狀態）
-    cached_results = cached_info.get("results")
-    if cached_results:
-        print(f"[!] {api_date_str} 重試 {MAX_ATTEMPTS} 次仍失敗，沿用舊快取")
-        for cached_item in cached_results:
-            cached_item[IDX_DATE] = api_date_str
-        return cached_results
-    print(f"[X] {api_date_str} 重試 {MAX_ATTEMPTS} 次仍失敗，且沒有快取可用")
-    FAILED_DAYS.append(api_date_str)
-    return []
+
+def parse_station(html):
+    soup = BeautifulSoup(html, "html.parser")
+    rows = []
+    for block in soup.select("#clockwise div.body, #unclockwise div.body"):
+        link = block.select_one('a[href*="querybytrainno"]')
+        if not link:
+            continue
+        query = parse_qs(urlparse(link["href"]).query)
+        lines = block.select("div.grid.pvs")
+        note = lines[-1].find("span", recursive=False) if lines else None
+        rows.append((query["rideDate"][0].replace("/", "-"),
+                     query["trainNo"][0],
+                     note.get_text(strip=True) if note else ""))
+    if not rows:
+        raise ValueError("頁面沒有任何班次（車站代碼錯誤、日期未開放或版面改了）")
+    return rows
+
+
+def scan_stations(start_date):
+    # 多查一天：跨日車會出現在隔天的查詢結果，但連結帶的是原本的行駛日
+    for i in range(DAYS_AHEAD + 1):
+        date_str = (start_date + timedelta(days=i)).strftime("%Y-%m-%d")
+        for station in STATIONS:
+            try:
+                for ride_date, train_no, note in query_station(date_str, station):
+                    if (train_no.isdigit() and train_no not in EXCLUDE_TRAINS
+                            and is_extra_train("", note, int(train_no))):
+                        found_trains.setdefault(ride_date, {})[train_no] = note
+            except Exception as e:
+                print(f"[X] {date_str} {station}: {e}")
+                FAILED_DAYS.append(f"{date_str} {station}")
+                if len(FAILED_DAYS) >= 5:
+                    raise RuntimeError("連續多次查詢失敗，中止掃描")
+        print(f"[掃描] {date_str} 完成")
+
+
+def parse_detail(html, train_no):
+    soup = BeautifulSoup(html, "html.parser")
+    name = soup.select_one("i.fa-train + span")
+    train_type = re.sub(rf"\s*{train_no}$", "", name.get_text(strip=True)) if name else ""
+    stops = []
+    for row in soup.select("div.grid.pvs"):
+        c = [d.get_text(strip=True)
+             for d in row.find_all("div", class_="col", recursive=False)]
+        if len(c) == 4:
+            stops.append({"StationName": {"Zh_tw": c[0]},
+                          "ArrivalTime": c[1], "DepartureTime": c[2]})
+    return train_type, stops
+
+
+def query_train(date_str, train_no):
+    """官網車次查詢；查不到停靠站時丟出例外"""
+    global csrf_token
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        try:
+            time.sleep(QUERY_DELAY)
+            if not csrf_token:
+                page = BeautifulSoup(http_get(TIP_URL + "gobytrainno").text, "html.parser")
+                csrf_token = page.select_one('input[name="_csrf"]')["value"]
+            r = session.post(TIP_URL + "querybytrainno", timeout=20, data={
+                "_csrf": csrf_token,
+                "rideDate": date_str.replace("-", "/"),
+                "trainNo": train_no})
+            r.raise_for_status()
+            train_type, stops = parse_detail(r.text, train_no)
+            if stops:
+                return train_type, stops
+            raise ValueError("回應中沒有停靠站")
+        except Exception as e:
+            csrf_token = None
+            print(f"[!] 查詢 {date_str} {train_no}次 失敗（第 {attempt} 次）: {e}")
+    raise RuntimeError(f"{train_no}次 查詢失敗")
+
+
+def fetch_single_day(date_obj):
+    date_str = date_obj.strftime("%Y-%m-%d")
+    try:
+        timetables = []
+        for train_no, note in found_trains.get(date_str, {}).items():
+            cache_key = (train_no, note)
+            if cache_key not in detail_cache:
+                detail_cache[cache_key] = query_train(date_str, train_no)
+            train_type, stops = detail_cache[cache_key]
+            timetables.append({
+                "TrainInfo": {"TrainNo": train_no, "Note": note,
+                              "TrainTypeName": {"Zh_tw": train_type}},
+                "StopTimes": stops})
+        results = parse_train_data({"TrainTimetables": timetables}, date_str)
+        day_cache[date_str] = {"last_modified": None, "results": results,
+                               "tt_count": len(timetables)}
+        print(f"[V] {date_str} 找到 {len(results)} 筆")
+        return results
+    except Exception as e:
+        print(f"[X] {date_str} 抓取失敗: {e}")
+        FAILED_DAYS.append(date_str)
+        return []
 
 
 def normalize_date_entry(entry, ref_dt):
@@ -868,8 +789,6 @@ def format_telegram_report(start_str, end_str, total_found, train_dates, new_ite
 
 def main():
     missing_vars = []
-    if not KEY_PAIRS:
-        missing_vars.append("TDX_CLIENT_ID / TDX_CLIENT_SECRET")
     if not TG_BOT_TOKEN:
         missing_vars.append("TG_BOT_TOKEN")
     if not TG_CHAT_ID:
@@ -887,115 +806,105 @@ def main():
     end_str = end_date_taipei.strftime("%Y-%m-%d")
 
     prev_data = load_previous_trains()
-    http_cache = load_http_cache()
 
     train_dates = {"shun": {}, "ni": {}}
     total_found = 0
 
-    print(f"開始抓取 TDX 45 天加班車資料 ({start_str} ~ {end_str})...")
+    print(f"開始抓取臺鐵 45 天加班車資料 ({start_str} ~ {end_str})...")
 
     try:
-        get_valid_token()
-        date_list = [
-            today_taipei + timedelta(days=i) for i in range(DAYS_AHEAD)
-        ]
+        scan_stations(today_taipei)
+        for i in range(DAYS_AHEAD):
+            day_results = fetch_single_day(today_taipei + timedelta(days=i))
+            if day_results:
+                for item in day_results:
+                    # 舊快取的每筆資料只有前 12 欄（沒有備註行駛日、原始備註）
+                    run_dates = item[IDX_RUN_DATES] if len(item) > IDX_RUN_DATES else []
+                    raw_note = item[IDX_RAW_NOTE] if len(item) > IDX_RAW_NOTE else ""
+                    train_no = item[IDX_TRAIN_NO]
+                    train_num = item[IDX_TRAIN_NUM]
+                    date_str = item[IDX_DATE]
+                    start_station = item[IDX_START_STN]
+                    start_time = item[IDX_START_TIME]
+                    end_station = item[IDX_END_STN]
+                    end_time = item[IDX_END_TIME]
+                    status_sign = item[IDX_STATUS]
+                    stops = item[IDX_STOPS]
+                    train_type = item[IDX_TYPE]
+                    note = item[IDX_NOTE]
+                    line_type = item[IDX_LINE_TYPE]
+                    total_found += 1
+                    dir_key = "shun" if train_num % 2 == 0 else "ni"
 
-        with ThreadPoolExecutor(max_workers=1) as executor:
-            future_to_date = {
-                executor.submit(fetch_single_day, d, http_cache): d
-                for d in date_list
-            }
-            for future in as_completed(future_to_date):
-                day_results = future.result()
-                if day_results:
-                    for item in day_results:
-                        # 舊快取的每筆資料只有前 12 欄（沒有備註行駛日、原始備註）
-                        run_dates = item[IDX_RUN_DATES] if len(item) > IDX_RUN_DATES else []
-                        raw_note = item[IDX_RAW_NOTE] if len(item) > IDX_RAW_NOTE else ""
-                        train_no = item[IDX_TRAIN_NO]
-                        train_num = item[IDX_TRAIN_NUM]
-                        date_str = item[IDX_DATE]
-                        start_station = item[IDX_START_STN]
-                        start_time = item[IDX_START_TIME]
-                        end_station = item[IDX_END_STN]
-                        end_time = item[IDX_END_TIME]
-                        status_sign = item[IDX_STATUS]
-                        stops = item[IDX_STOPS]
-                        train_type = item[IDX_TYPE]
-                        note = item[IDX_NOTE]
-                        line_type = item[IDX_LINE_TYPE]
-                        total_found += 1
-                        dir_key = "shun" if train_num % 2 == 0 else "ni"
+                    if train_no not in train_dates[dir_key]:
+                        start_part = (
+                            f"{start_station} {start_time}"
+                            if start_time
+                            else start_station
+                        )
+                        end_part = (
+                            f"{end_station} {end_time}"
+                            if end_time
+                            else end_station
+                        )
+                        route_str = (
+                            f"{start_part} -> {end_part}"
+                            if start_station and end_station
+                            else "未知區間"
+                        )
 
-                        if train_no not in train_dates[dir_key]:
-                            start_part = (
-                                f"{start_station} {start_time}"
-                                if start_time
-                                else start_station
-                            )
-                            end_part = (
-                                f"{end_station} {end_time}"
-                                if end_time
-                                else end_station
-                            )
-                            route_str = (
-                                f"{start_part} -> {end_part}"
-                                if start_station and end_station
-                                else "未知區間"
-                            )
+                        train_dates[dir_key][train_no] = {
+                            "type": train_type,
+                            "note": note,
+                            "line_type": line_type,
+                            "dates": set(),
+                            "route": route_str,
+                            "stops": stops,
+                            "raw_note": raw_note,
+                        }
 
-                            train_dates[dir_key][train_no] = {
-                                "type": train_type,
-                                "note": note,
-                                "line_type": line_type,
-                                "dates": set(),
-                                "route": route_str,
-                                "stops": stops,
-                                "raw_note": raw_note,
-                            }
+                    date_entry = f"{date_str}{status_sign}"
+                    train_dates[dir_key][train_no]["dates"].add(date_entry)
 
-                        date_entry = f"{date_str}{status_sign}"
-                        train_dates[dir_key][train_no]["dates"].add(date_entry)
+                    # 同一車次在不同日期車種可能不同（例如 5145：11/27 為 3000、12/24 為推拉式）
+                    # 不同車種全部列出，用「 / 」串接，依首次出現順序
+                    cur = train_dates[dir_key][train_no]
+                    types_list = cur.setdefault("types", [])
+                    if train_type and train_type not in types_list:
+                        types_list.append(train_type)
+                        cur["type"] = " / ".join(types_list)
 
-                        # 同一車次在不同日期車種可能不同（例如 5145：11/27 為 3000、12/24 為推拉式）
-                        # 不同車種全部列出，用「 / 」串接，依首次出現順序
-                        cur = train_dates[dir_key][train_no]
-                        types_list = cur.setdefault("types", [])
-                        if train_type and train_type not in types_list:
-                            types_list.append(train_type)
-                            cur["type"] = " / ".join(types_list)
+                    # 每種車種各自的備註（不同車種的備註可能不同，例如無座票只適用於 3000）
+                    tn = cur.setdefault("type_notes", {})
+                    if train_type and train_type not in tn:
+                        tn[train_type] = note
 
-                        # 每種車種各自的備註（不同車種的備註可能不同，例如無座票只適用於 3000）
-                        tn = cur.setdefault("type_notes", {})
-                        if train_type and train_type not in tn:
-                            tn[train_type] = note
+                    # 每個日期各自的車種（TDX 當天的日期，以及備註補齊的行駛日）
+                    dt_map = cur.setdefault("date_types", {})
+                    dt_map.setdefault(date_str, train_type)
+                    for rd in run_dates:
+                        if start_str <= rd <= end_str:
+                            dt_map.setdefault(rd, train_type)
 
-                        # 每個日期各自的車種（TDX 當天的日期，以及備註補齊的行駛日）
-                        dt_map = cur.setdefault("date_types", {})
-                        dt_map.setdefault(date_str, train_type)
-                        for rd in run_dates:
-                            if start_str <= rd <= end_str:
-                                dt_map.setdefault(rd, train_type)
-
-                        # 以備註列出的行駛日補齊 TDX 缺漏的日期（取聯集，只保留統計範圍內）
-                        for rd in run_dates:
-                            if start_str <= rd <= end_str:
-                                train_dates[dir_key][train_no]["dates"].add(f"{rd}{status_sign}")
+                    # 以備註列出的行駛日補齊 TDX 缺漏的日期（取聯集，只保留統計範圍內）
+                    for rd in run_dates:
+                        if start_str <= rd <= end_str:
+                            train_dates[dir_key][train_no]["dates"].add(f"{rd}{status_sign}")
 
         # 防呆：API 異常回傳空資料時，不覆蓋舊狀態（否則下次全部變「全新車次」）
         prev_has_trains = any(
             prev_data.get("data", prev_data).get(k) for k in ("shun", "ni")
         ) if prev_data else False
         if FAILED_DAYS:
-            save_http_cache(http_cache)
-            print(f"[Fatal Error] 以下日期抓取失敗且沒有快取：{', '.join(sorted(FAILED_DAYS))}，本次不更新狀態。")
+            print(f"[Fatal Error] 以下日期抓取失敗：{', '.join(sorted(FAILED_DAYS))}，本次不更新狀態。")
             sys.exit(1)
 
         if total_found == 0 and prev_has_trains:
             print("[Fatal Error] 本次抓到 0 筆資料但上一期有資料，疑似 API 異常，保留舊狀態不覆蓋。")
             sys.exit(1)
 
-        save_http_cache(http_cache)
+        with open("http_cache.json", "w", encoding="utf-8") as f:
+            json.dump(day_cache, f, ensure_ascii=False, indent=2)
         new_items = compare_new_trains(prev_data, train_dates)
 
         print("\n[System] 資料比對完成，準備發送 TG 訊息...")
