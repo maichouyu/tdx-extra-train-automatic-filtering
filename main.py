@@ -1,4 +1,4 @@
-"""臺鐵官網 45 天內加減班車監測（單檔獨立執行版：23 站爬蟲 + 比對 + Telegram 通知 + 存檔）。"""
+"""臺鐵官網 45 天內加減班車監測（單檔獨立執行版：23 站爬蟲 + 比對 + Telegram 通知 + 存檔 + HTTP Cache 輸出）。"""
 import json
 import os
 import re
@@ -30,6 +30,7 @@ TG_CHAT_ID = ",".join(tg_ids) if tg_ids else None
 DAYS_AHEAD = 45  # 統計天數設定為 45 天
 EXCLUDE_TRAINS = []
 STATE_FILE = "last_trains.json"
+CACHE_FILE = "http_cache.json"  # 供上傳 Cloudflare KV 與備份使用
 
 # 每筆車次資料（list）各位置的意義：讀、寫都用這些名字，不要直接寫數字
 (
@@ -340,6 +341,16 @@ def parse_train_data(data, date_str):
 # ==========================================
 # 狀態存取、比對與 Telegram 通知函式
 # ==========================================
+def save_http_cache(cache_data):
+    """儲存 HTTP 快取至檔案，供 Cloudflare KV 上傳使用"""
+    try:
+        with open(CACHE_FILE, "w", encoding="utf-8") as f:
+            json.dump(cache_data, f, ensure_ascii=False, indent=2)
+        print(f"[System] 已儲存 {CACHE_FILE}，準備上傳 Cloudflare KV")
+    except Exception as e:
+        print(f"[!] 儲存 {CACHE_FILE} 失敗: {e}")
+
+
 def normalize_date_entry(entry, ref_dt):
     """把舊格式 'MM/DD+' 轉成 'YYYY-MM-DD+'（升級過渡用）；新格式原樣回傳。"""
     m = re.match(r"^(\d{2})/(\d{2})([+-]?)$", entry)
@@ -739,6 +750,7 @@ def run():
 
     prev_data = load_previous_trains()
     train_dates = {"shun": {}, "ni": {}}
+    http_cache = {}
     total_found = 0
 
     print(f"開始從臺鐵官網抓取 {DAYS_AHEAD} 天加班車資料 ({start_str} ~ {end_str})...")
@@ -749,6 +761,12 @@ def run():
             date_str = (today + timedelta(days=i)).strftime("%Y-%m-%d")
             day_results = fetch_day(date_str, found.get(date_str, {}))
             print(f"[V] {date_str} 找到 {len(day_results)} 筆")
+
+            http_cache[date_str] = {
+                "last_modified": None,
+                "results": day_results,
+                "tt_count": len(day_results),
+            }
 
             for item in day_results:
                 run_dates = item[IDX_RUN_DATES] if len(item) > IDX_RUN_DATES else []
@@ -815,6 +833,7 @@ def run():
             print("[Fatal Error] 本次抓到 0 筆資料但上一期有資料，疑似網站異常，保留舊狀態不覆蓋。")
             sys.exit(1)
 
+        save_http_cache(http_cache)
         new_items = compare_new_trains(prev_data, train_dates)
 
         print("\n[System] 資料比對完成，準備發送 TG 訊息...")
