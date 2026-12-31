@@ -1,7 +1,7 @@
-name: 自動監測45天內加減班車
+name: 臺鐵官網每日監測
 
 on:
-  workflow_dispatch: # 改由 cron-job.org 透過 GitHub API 觸發
+  workflow_dispatch: # 僅手動或透過外部 API 觸發
 
 concurrency:
   group: daily-tra-crawler
@@ -10,15 +10,16 @@ concurrency:
 jobs:
   run-bot:
     runs-on: ubuntu-latest
-    timeout-minutes: 120 # 官網逐站查詢耗時較長
+    timeout-minutes: 240 # 23 站 × 46 天含查明細可能超過 2 小時，拉高上限避免中途被砍
 
-    # 允許 Actions 寫入 Git 倉庫以儲存 JSON 狀態與 HTTP 快取檔
     permissions:
       contents: write
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
+        with:
+          ref: main   # 排隊等待後也拿到最新的資料檔
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -30,14 +31,12 @@ jobs:
           python -m pip install --upgrade pip
           pip install requests beautifulsoup4
 
-      - name: Run Main Script (Fetch 45 Days Data & Send TG)
+      - name: Run Script (tra.py)
         env:
-          # Telegram 設定 (設定兩個 Chat ID 確保同時傳送)
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           TG_CHAT_ID_2: ${{ secrets.TG_CHAT_ID_2 }}
-        run: |
-          python main.py
+        run: python tra.py
 
       - name: Upload HTTP Cache to Cloudflare KV
         if: success()
@@ -57,50 +56,42 @@ jobs:
             --data-binary @http_cache.json
           echo "快取已上傳至 KV（key: http_cache.json）"
 
-      - name: Save State and HTTP Cache to Repository
+      - name: Save State to Repository
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
 
-          # 確保切回主分支，避免排程觸發時處於 detached HEAD 狀態
-          git checkout main || git checkout -b main
-          git fetch origin main
+          STATE_FILES="last_trains.json http_cache.json tdx_cache.json tdx_rows.json tra_rows.json"
 
-          # 若工作區有未暫存變更或新檔案，先暫存再 rebase，避免 pull --rebase 被擋
-          STASHED=0
-          if ! git diff --quiet || ! git diff --cached --quiet || [ -n "$(git ls-files --others --exclude-standard)" ]; then
-            git stash push -u -m "auto-bot-wip"
-            STASHED=1
-          fi
-
-          git pull --rebase origin main
-
-          if [ "$STASHED" -eq 1 ]; then
-            git stash pop || true
-          fi
-
-          # 只加入實際存在的狀態與快取檔
-          FILES_TO_ADD=""
-          for f in last_trains.json http_cache.json; do
+          # 先備份這次剛產生的資料檔，避免 pull/stash 產生 <<<<<<< 衝突標記
+          mkdir -p /tmp/tra_state
+          for f in $STATE_FILES; do
             if [ -e "$f" ]; then
-              FILES_TO_ADD="$FILES_TO_ADD $f"
+              cp "$f" "/tmp/tra_state/$f"
             fi
           done
 
-          if [ -n "$FILES_TO_ADD" ]; then
-            git add $FILES_TO_ADD
-          fi
+          for i in 1 2 3; do
+            git fetch origin main
+            git checkout -B main origin/main
 
-          # 檢查是否有任何變更（包含全新建立的未追蹤檔案）
-          if git status --porcelain | grep -q .; then
-            git commit -m "chore: auto update state and http cache"
-            for i in 1 2 3; do
-              if git push origin main; then
-                break
+            for f in $STATE_FILES; do
+              if [ -e "/tmp/tra_state/$f" ]; then
+                cp "/tmp/tra_state/$f" "$f"
+                git add "$f"
               fi
-              echo "Push rejected, rebasing and retrying ($i/3)..."
-              git pull --rebase origin main
             done
-          else
-            echo "No changes to commit"
-          fi
+
+            if git diff --cached --quiet; then
+              echo "No changes to commit"
+              exit 0
+            fi
+
+            git commit -m "chore: auto update state"
+            if git push origin main; then
+              exit 0
+            fi
+            echo "Push rejected, retrying ($i/3)..."
+            sleep 5
+          done
+          exit 1
