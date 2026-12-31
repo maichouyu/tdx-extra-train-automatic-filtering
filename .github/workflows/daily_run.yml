@@ -1,4 +1,4 @@
-name: 自動監測45天內加減班車
+name: 臺鐵官網每日監測
 
 on:
   workflow_dispatch: # 僅手動或透過外部 API 觸發
@@ -10,7 +10,7 @@ concurrency:
 jobs:
   run-bot:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240 # 23 站 × 46 天含查明細可能超過 2 小時
 
     permissions:
       contents: write
@@ -33,12 +33,6 @@ jobs:
 
       - name: Run Main Script (main.py)
         env:
-          TDX_CLIENT_ID: ${{ secrets.TDX_CLIENT_ID }}
-          TDX_CLIENT_SECRET: ${{ secrets.TDX_CLIENT_SECRET }}
-          TDX_CLIENT_ID_2: ${{ secrets.TDX_CLIENT_ID_2 }}
-          TDX_CLIENT_SECRET_2: ${{ secrets.TDX_CLIENT_SECRET_2 }}
-          TDX_CLIENT_ID_3: ${{ secrets.TDX_CLIENT_ID_3 }}
-          TDX_CLIENT_SECRET_3: ${{ secrets.TDX_CLIENT_SECRET_3 }}
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           TG_CHAT_ID_2: ${{ secrets.TG_CHAT_ID_2 }}
