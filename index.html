@@ -1224,7 +1224,6 @@
       if (typeStr.includes('普悠瑪')) return '#e60021';
       if (typeStr.includes('太魯閣')) return '#f28500';
       if (typeStr.includes('3000') || typeStr.includes('新自強')) return '#d84315';
-      if (typeStr.includes('柴聯自強')) return '#8e5bd0';
       if (typeStr.includes('自強') || typeStr.includes('PP')) return '#ff6f00';
       if (typeStr.includes('莒光')) return '#ff9800';
       if (typeStr.includes('復興')) return '#0972B0';
@@ -1236,8 +1235,7 @@
       { id: 'puyuma',   name: '普悠瑪號',      sample: '普悠瑪' },
       { id: 'taroko',   name: '太魯閣號',      sample: '太魯閣' },
       { id: 'zq3000',   name: '新自強(3000)',  sample: '自強(3000)' },
-      { id: 'ziqiang',  name: '自強(推拉式)',  sample: '自強' },
-      { id: 'dmu',      name: '柴聯自強',      sample: '柴聯自強' },
+      { id: 'ziqiang',  name: '自強號 / PP',   sample: '自強' },
       { id: 'chukuang', name: '莒光號',        sample: '莒光' },
       { id: 'fuxing',   name: '復興號',        sample: '復興' },
       { id: 'local',    name: '區間車 / 區間快', sample: '區間' }
@@ -1248,7 +1246,7 @@
       return hit ? hit.id : 'local';
     }
 
-    const HM_TYPE_SAMPLES = ['普悠瑪', '太魯閣', '自強(3000)', '自強', '柴聯自強', '莒光', '復興', '區間'];
+    const HM_TYPE_SAMPLES = ['普悠瑪', '太魯閣', '自強(3000)', '自強', '莒光', '復興', '區間'];
 
     function buildHeatmapBars(trains) {
       const order = HM_TYPE_SAMPLES.map(s => getTrainTypeColor(s));
@@ -1534,7 +1532,6 @@
 
     function shortTypeLabel(t) {
       if (!t) return '';
-      if (t.includes('柴聯自強')) return '柴聯';
       if (t.includes('推拉式')) return '推拉式';
       if (t.includes('3000') || t.includes('新自強')) return '新自強';
       if (t.includes('莒光')) return '莒光';
@@ -2349,3 +2346,8 @@
       try {
         const json = await fetchLatestJson();
         const sig = getDataSig(json);
+        if (sig === currentDataSig) {
+          updateFreshnessStatus(json.last_updated);
+          pendingJson = null;
+          setUpdateBannerVisible(false);
+   
