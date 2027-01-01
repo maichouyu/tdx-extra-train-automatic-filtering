@@ -45,7 +45,8 @@ ROW_LEN = 14
 # ==========================================
 TIP_URL = "https://www.trc.com.tw/tra-tip-web/tip/tip001/tip112/"
 QUERY_DELAY = 2.0    # 官網每次查詢間隔秒數
-MAX_ATTEMPTS = 3
+MAX_ATTEMPTS = 4
+RETRY_WAITS = [30, 180, 600]  # 第 1、2、3 次失敗後等幾秒（官網擋人時要休息久一點）
 
 # 要掃描的車站（24 站）。發現漏車時，把該車會停的車站加進來
 STATIONS = [
@@ -627,14 +628,26 @@ def post_query(page_name, action, data, parse, label):
         try:
             time.sleep(QUERY_DELAY)
             if not csrf_token:
-                page = BeautifulSoup(http_get(TIP_URL + page_name).text, "html.parser")
-                csrf_token = page.select_one('input[name="_csrf"]')["value"]
+                res = http_get(TIP_URL + page_name)
+                page = BeautifulSoup(res.text, "html.parser")
+                tag = page.select_one('input[name="_csrf"]')
+                if not tag:
+                    # 印出官網實際回了什麼，方便判斷是被擋還是維護中
+                    text = " ".join(page.get_text(" ").split())[:150]
+                    raise RuntimeError(f"查詢頁異常（HTTP {res.status_code}）：{text}")
+                csrf_token = tag["value"]
             r = session.post(TIP_URL + action, timeout=60, data={"_csrf": csrf_token, **data})
             r.raise_for_status()
             return parse(r.text)
         except Exception as e:
             csrf_token = None
             print(f"[!] 查詢 {label} 失敗（第 {attempt} 次）: {e}")
+            if attempt < MAX_ATTEMPTS:
+                wait = RETRY_WAITS[attempt - 1]
+                print(f"[等待] {wait} 秒後換新連線重試")
+                session.cookies.clear()
+                session.close()
+                time.sleep(wait)
     raise RuntimeError(f"{label} 查詢失敗")
 
 
