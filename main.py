@@ -73,15 +73,18 @@ csrf_token = None
 # ==========================================
 # 判斷與解析函式
 # ==========================================
-def parse_note_dates(note):
+def is_special_train(train_type, note):
+    """專車、專開一律不抓（車種或備註出現皆排除）"""
+    return any(k in train_type or k in note for k in ("專車", "專開"))
+
+
+def parse_note_dates(text):
     """
-    解析備註中「月 + 日期清單」的寫法，回傳 {(月, 日), ...}。
+    解析「月 + 日期清單」的寫法，回傳 {(月, 日), ...}。
     支援：11月 14-15、21-22、28-29日及12月5-6、12-13日(共10天)
     """
     result = set()
-    if not note:
-        return result
-    parts = re.split(r"(\d{1,2})\s*月", note)
+    parts = re.split(r"(\d{1,2})\s*月", text)
     for i in range(1, len(parts) - 1, 2):
         month = int(parts[i])
         if not 1 <= month <= 12:
@@ -99,21 +102,22 @@ def parse_note_dates(note):
     return result
 
 
-def has_minguo_date(note):
-    """備註含「民國115年11月19」這類民國紀年的年月日寫法"""
-    return bool(re.search(r"民國\s*\d+\s*年\s*\d+\s*月\s*\d+", note))
-
-
-def is_extra_train(train_type, note, train_num):
-    # 專車、專開一律不抓（車種或備註出現皆排除）
-    if any(k in train_type or k in note for k in ("專車", "專開")):
-        return False
-    # 備註有「增停」或「民國x年x月x」就抓
-    if "增停" in note or has_minguo_date(note):
-        return True
-    # 備註有「?月?」格式，或車次在 6000~6999 之間
-    has_date = bool(re.search(r"\d+月\s*\d+", note))
-    return has_date or (6000 <= train_num <= 6999)
+def has_change_note(note, date_str):
+    """
+    備註有「增停」或「截短」，且適用於這一天。
+    只看提到增停／截短的那一句：句中有列日期就要符合當天；
+    沒列日期，或寫「X日起」「X日至Y日」的，一律算符合。
+    """
+    d = datetime.strptime(date_str, "%Y-%m-%d")
+    for sentence in re.split(r"[。※；;]", note):
+        if "增停" not in sentence and "截短" not in sentence:
+            continue
+        if re.search(r"日\s*(?:\([^)]*\))?\s*(?:起|至\s*\d)", sentence):
+            return True
+        listed = parse_note_dates(sentence)
+        if not listed or (d.month, d.day) in listed:
+            return True
+    return False
 
 
 def parse_run_dates(raw_note, ref_date_str):
@@ -265,16 +269,10 @@ def parse_train_data(data, date_str):
             )
 
             if (
-                is_extra_train(train_type, note_str, train_num)
+                not is_special_train(train_type, note_str)
                 and train_no not in EXCLUDE_TRAINS
             ):
-                if not re.search(r"\d+月\d+日", note_str):
-                    listed = parse_note_dates(note_str)
-                    d = datetime.strptime(date_str, "%Y-%m-%d")
-                    if listed and (d.month, d.day) not in listed:
-                        continue
-
-                if "增停" in note_str:
+                if "增停" in note_str or "截短" in note_str:
                     status_sign = "+"
                 else:
                     status_sign = "-" if "停駛" in note_str else "+"
@@ -332,7 +330,11 @@ def parse_train_data(data, date_str):
                 row[IDX_TYPE] = train_type
                 row[IDX_NOTE] = processed_note
                 row[IDX_LINE_TYPE] = line_type
-                row[IDX_RUN_DATES] = parse_run_dates(note_str, date_str)
+                # 增停／截短只適用特定日期，不依備註展開其他行駛日
+                row[IDX_RUN_DATES] = (
+                    [] if "增停" in note_str or "截短" in note_str
+                    else parse_run_dates(note_str, date_str)
+                )
                 row[IDX_RAW_NOTE] = note_str
                 results.append(row)
     return results
@@ -634,7 +636,7 @@ def post_query(page_name, action, data, parse, label):
 
 
 def parse_station(html):
-    """回傳 [(行駛日期, 車次, 備註), ...]，含順行和逆行"""
+    """回傳 [(行駛日期, 車次, 備註, 是否有加班列車圖示), ...]，含順行和逆行"""
     soup = BeautifulSoup(html, "html.parser")
     rows = []
     for block in soup.select("#clockwise div.body, #unclockwise div.body"):
@@ -648,6 +650,7 @@ def parse_station(html):
             query["rideDate"][0].replace("/", "-"),
             query["trainNo"][0],
             note.get_text(strip=True) if note else "",
+            block.select_one('img[src*="serve-overtime"]') is not None,
         ))
     if not rows:
         raise ValueError("頁面沒有任何班次（車站代碼錯誤、日期未開放或版面改了）")
@@ -686,17 +689,19 @@ def scan_stations(start_date):
         date_str = (start_date + timedelta(days=i)).strftime("%Y-%m-%d")
         for station in STATIONS:
             try:
-                for ride_date, train_no, note in post_query(
+                for ride_date, train_no, note, has_icon in post_query(
                     "gobystation",
                     "querybystation",
                     {"rideDate": date_str.replace("-", "/"), "station": station},
                     parse_station,
                     f"{date_str} {station}",
                 ):
+                    # 有「加班列車」圖示，或備註當天有增停／截短，任一成立就抓
                     if (
-                        train_no.isdigit()
+                        (has_icon or has_change_note(note, ride_date))
+                        and train_no.isdigit()
                         and train_no not in EXCLUDE_TRAINS
-                        and is_extra_train("", note, int(train_no))
+                        and not is_special_train("", note)
                     ):
                         found.setdefault(ride_date, {})[train_no] = note
             except Exception as e:
