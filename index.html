@@ -2350,4 +2350,63 @@
           updateFreshnessStatus(json.last_updated);
           pendingJson = null;
           setUpdateBannerVisible(false);
-   
+          return;
+        }
+        pendingJson = json;
+        if (sig !== dismissedSig) setUpdateBannerVisible(true);
+      } catch (err) {
+        console.warn('檢查更新失敗：', err.message);
+      }
+    }
+
+    function applyUpdate() {
+      setUpdateBannerVisible(false);
+      if (!pendingJson) return;
+      const json = pendingJson;
+      pendingJson = null;
+      if (currentDismissPopover) currentDismissPopover();
+      closeTimeDist();
+      const y = window.scrollY;
+      contentWidth = 0; layoutViewportWidth = null;
+      currentDataSig = getDataSig(json);
+      processJsonData(json);
+      requestAnimationFrame(() => window.scrollTo(0, y));
+    }
+
+    function dismissUpdateBanner() {
+      dismissedSig = pendingJson ? getDataSig(pendingJson) : '';
+      setUpdateBannerVisible(false);
+    }
+
+    function startUpdateWatcher() {
+      lastCheckAt = Date.now();
+      setInterval(checkForUpdate, UPDATE_CHECK_INTERVAL);
+      setInterval(() => { if (lastUpdatedRaw) updateFreshnessStatus(); }, FRESHNESS_TICK_INTERVAL);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          if (lastUpdatedRaw) updateFreshnessStatus();
+          checkForUpdate();
+        }
+      });
+    }
+
+    async function initApp() {
+      initTheme();
+      updateSearchClearBtn();
+      try {
+        const realJson = await fetchLatestJson();
+        currentDataSig = getDataSig(realJson);
+        processJsonData(realJson);
+        startUpdateWatcher();
+      } catch (err) {
+        console.error('讀取 JSON 資料失敗：', err.message);
+        updateFreshnessStatus(null, true);
+        document.getElementById('train-list').innerHTML = `<div class="status-msg" style="color: #ff5252;">資料讀取失敗，請確認 <code>last_trains.json</code> 和網頁放在同一處，且以網址開啟。</div>`;
+      }
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
+    else initApp();
+  </script>
+</body>
+</html>
