@@ -555,6 +555,10 @@
       border-left: 3px solid var(--accent-color); line-height: 1.4; font-weight: 600;
     }
 
+    .train-note-date { font-weight: 800; color: var(--text-main); padding-bottom: 3px; border-bottom: 1px solid var(--border-color); margin-bottom: 4px; }
+
+    .tt-date { grid-column: 1 / -1; font-size: 0.76rem; font-weight: 800; color: var(--text-muted); margin-top: 4px; }
+
     .stops-wrapper { flex: 1; min-width: 0; }
     .stops-grid { display: grid; grid-template-columns: repeat(4, max-content); gap: 8px; }
     .stop-item {
@@ -1584,6 +1588,34 @@
       }).join('');
     }
 
+    // 同一車次有不同備註時，逐一列出並標示適用日期（日期近的在上）
+    function buildNoteHTML(train) {
+      const valid = new Set(train.cleanDates);
+      const groups = (train.notes || [])
+        .map(g => ({ note: g.note, dates: (g.dates || []).filter(d => valid.has(d)).sort() }))
+        .filter(g => g.dates.length)
+        .sort((a, b) => a.dates[0].localeCompare(b.dates[0]));
+      if (groups.length < 2) {
+        const note = groups.length ? groups[0].note : train.note;
+        return note ? `<div class="train-note">備註：${escapeHtml(note)}</div>` : '';
+      }
+      return groups.map(g =>
+        `<div class="train-note"><div class="train-note-date">${formatDatesWithYear(g.dates, {})}</div>備註：${escapeHtml(g.note || '無')}</div>`
+      ).join('');
+    }
+
+    // 同一車次的時刻表：有多組時依適用日期分開（日期近的在前）
+    function getTimetables(train) {
+      const valid = new Set(train.cleanDates);
+      const groups = (train.timetables || [])
+        .map(g => ({ ...g, dates: (g.dates || []).filter(d => valid.has(d)).sort() }))
+        .filter(g => g.dates.length)
+        .sort((a, b) => a.dates[0].localeCompare(b.dates[0]));
+      if (groups.length > 1) return groups;
+      const only = groups[0] || train;
+      return [{ route: only.route, stops: only.stops || [], dates: train.cleanDates }];
+    }
+
     function processJsonData(json) {
       const rangeContainer = document.getElementById('date-range');
       updateFreshnessStatus(json.last_updated);
@@ -1610,7 +1642,7 @@
             cleanedDates.forEach(d => allDatesSet.add(d));
 
             const trainNo = String(trainData.train_no || trainKey.split('|')[0]);
-            const stops = trainData.stops || [];
+            const stops = (trainData.timetables || [trainData]).flatMap(g => g.stops || []);
             const searchText = normalizeSearchText([
               trainNo,
               trainData.route || '',
@@ -1801,30 +1833,41 @@
         card.dataset.key = train.key || '';
         const themeColor = getTrainTypeColor(train.type);
         card.style.borderLeft = `6px solid ${themeColor}`;
-        const totalStops = train.stops || [];
-        
-        const stopsHTML = totalStops.map((st, idx) => {
-          let timeText = '';
-          if (idx === 0) timeText = `${st.departure || st.arrival}開`;
-          else if (idx === totalStops.length - 1) timeText = `${st.arrival || st.departure}到`;
-          else if (st.arrival === st.departure) timeText = `${st.departure}開`;
-          else timeText = `${st.arrival}到→${st.departure}開`;
-          return `<div class="stop-item"><span class="station-name">${escapeHtml(st.station)}</span><span class="time-info" style="color: var(--accent-color); font-weight: 600;">${escapeHtml(timeText)}</span></div>`;
+        const timetables = getTimetables(train);
+        const multi = timetables.length > 1;
+        const totalStops = timetables[0].stops || [];
+        const dateLabel = g => multi ? `<div class="tt-date">${formatDatesWithYear(g.dates, {})}</div>` : '';
+
+        const stopsHTML = timetables.map(g => {
+          const list = g.stops || [];
+          return dateLabel(g) + list.map((st, idx) => {
+            let timeText = '';
+            if (idx === 0) timeText = `${st.departure || st.arrival}開`;
+            else if (idx === list.length - 1) timeText = `${st.arrival || st.departure}到`;
+            else if (st.arrival === st.departure) timeText = `${st.departure}開`;
+            else timeText = `${st.arrival}到→${st.departure}開`;
+            return `<div class="stop-item"><span class="station-name">${escapeHtml(st.station)}</span><span class="time-info" style="color: var(--accent-color); font-weight: 600;">${escapeHtml(timeText)}</span></div>`;
+          }).join('');
         }).join('');
 
+        const routeHTML = timetables.map(g =>
+          `${dateLabel(g)}<div class="route-row"><div class="train-route">${escapeHtml(g.route)}</div>${buildMatchChipsHTML({ key: train.key, stops: g.stops }, keywords, nextShownChips)}</div>`
+        ).join('');
+        const toggleLabel = multi ? `${timetables.length} 組時刻` : `${totalStops.length} 站`;
+
         const lineBadge = train.line_type ? `<span class="line-type-badge">${escapeHtml(train.line_type)}</span>` : '';
-        const noteHTML = train.note ? `<div class="train-note">備註：${escapeHtml(train.note)}</div>` : '';
+        const noteHTML = buildNoteHTML(train);
         const wrapperId = `stops-wrapper-${index}`;
 
         card.innerHTML = `
           <div class="train-info-sidebar">
             <span class="train-no" style="color:${themeColor};">${getTrainIcon(train.type)}${escapeHtml(train.trainNo)} 次</span>
             <div class="badge-group"><span class="train-type-badge" style="background:${themeColor};">${escapeHtml(train.type || '其他')}</span>${lineBadge}</div>
-            <div class="route-row"><div class="train-route">${escapeHtml(train.route)}</div>${buildMatchChipsHTML(train, keywords, nextShownChips)}</div>
+            ${routeHTML}
             <div class="train-dates"><div class="train-dates-title">開行日期</div>${formatDatesWithYear(train.cleanDates, train.date_types)}</div>
             ${noteHTML}
           </div>
-          <button type="button" class="toggle-btn" aria-expanded="false" aria-controls="${wrapperId}" onclick="toggleStops('${wrapperId}', this)"><span>查看詳細停靠站 (${totalStops.length} 站)</span><span class="icon" aria-hidden="true">▼</span></button>
+          <button type="button" class="toggle-btn" aria-expanded="false" aria-controls="${wrapperId}" onclick="toggleStops('${wrapperId}', this)"><span>查看詳細停靠站 (${toggleLabel})</span><span class="icon" aria-hidden="true">▼</span></button>
           <div id="${wrapperId}" class="stops-wrapper"><div class="stops-grid">${stopsHTML || '<div style="color:var(--text-hint);">無詳細停靠站資料</div>'}</div></div>
         `;
         frag.appendChild(card);
@@ -2006,7 +2049,7 @@
       if (currentDismissPopover) currentDismissPopover();
 
       popover.classList.remove('hm-popover--list');
-      const trains = sortTrainsByDeparture(dayTrains);
+      const trains = sortTrainsByDeparture(dayTrains, dateStr);
       const cellEl = event.currentTarget;
 
       popover.innerHTML = `<div style="width: 100%; text-align: center; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 4px;">本日共 ${trains.length} 班</div>` +
@@ -2150,7 +2193,7 @@
 
       const hourCounts = {};
       trains.forEach(t => {
-        const depTime = getDepartureTime(t.key);
+        const depTime = getDepartureTime(t.key, dateStr);
         if (depTime) {
           const hour = depTime.split(':')[0];
           hourCounts[hour] = (hourCounts[hour] || 0) + 1;
@@ -2180,15 +2223,18 @@
       document.getElementById('time-dist-widget').classList.remove('is-open');
     }
 
-    function getDepartureTime(key) {
+    function getDepartureTime(key, dateStr) {
       const fullTrain = cachedTrainMap.get(key);
-      if (!fullTrain || !fullTrain.stops || fullTrain.stops.length === 0) return '';
-      return fullTrain.stops[0].departure || fullTrain.stops[0].arrival || '';
+      if (!fullTrain) return '';
+      const groups = getTimetables(fullTrain);
+      const stops = (groups.find(g => g.dates.includes(dateStr)) || groups[0]).stops;
+      if (!stops || stops.length === 0) return '';
+      return stops[0].departure || stops[0].arrival || '';
     }
 
-    function sortTrainsByDeparture(trains) {
+    function sortTrainsByDeparture(trains, dateStr) {
       const toMinutes = (key) => {
-        const dep = getDepartureTime(key);
+        const dep = getDepartureTime(key, dateStr);
         if (!dep) return Infinity;
         const [h, m] = dep.split(':').map(Number);
         return h * 60 + m;
@@ -2216,7 +2262,7 @@
       const trains = window.currentDayTrains || [];
       const rows = [];
       trains.forEach(t => {
-        const dep = getDepartureTime(t.key);
+        const dep = getDepartureTime(t.key, dateStr);
         if (dep && dep.startsWith(hourStr + ':')) {
           rows.push({ key: t.key, trainNo: t.trainNo, color: t.color, dep });
         }      });
