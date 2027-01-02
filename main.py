@@ -399,6 +399,29 @@ def load_previous_trains():
     return {}
 
 
+def build_notes(all_notes, dates):
+    """依日期把備註分組：相同敘述合併，日期近的排前面。"""
+    groups = {}
+    for d in sorted({x[:10] for x in dates}):
+        note = all_notes.get(d, "")
+        # 只差在空白的視為同一種敘述
+        g = groups.setdefault(re.sub(r"\s+", "", note), {"note": note, "dates": []})
+        g["dates"].append(d)
+    return list(groups.values())
+
+
+def build_timetables(all_times, dates):
+    """依日期把時刻表分組：起訖與停靠時刻完全相同的合併，日期近的排前面。"""
+    groups = {}
+    for d in sorted({x[:10] for x in dates}):
+        tt = all_times.get(d)
+        if not tt:
+            continue
+        key = json.dumps([tt["route"], tt["stops"]], ensure_ascii=False, sort_keys=True)
+        groups.setdefault(key, {**tt, "dates": []})["dates"].append(d)
+    return list(groups.values())
+
+
 def save_current_trains(train_dates, start_str=None, end_str=None):
     """儲存含線路、車種、過濾後備註與站點的 JSON"""
     tz_taipei = timezone(timedelta(hours=8))
@@ -438,6 +461,25 @@ def save_current_trains(train_dates, start_str=None, end_str=None):
                         "stops": info.get("stops", []),
                         "date_types": {k: v for k, v in dt_map.items() if v == t},
                     }
+
+            # 當天實際查到的備註，優先於從其他日期備註展開的
+            all_notes = {**info.get("run_notes", {}), **info.get("date_notes", {})}
+            for key, entry in serializable[dir_key].items():
+                if key.split("|")[0] != train_no:
+                    continue
+                notes = build_notes(all_notes, entry["dates"])
+                if notes:
+                    entry["note"] = notes[0]["note"]
+                if len(notes) > 1:
+                    entry["notes"] = notes
+
+                all_times = {**info.get("run_times", {}), **info.get("date_times", {})}
+                timetables = build_timetables(all_times, entry["dates"])
+                if timetables:
+                    entry["route"] = timetables[0]["route"]
+                    entry["stops"] = timetables[0]["stops"]
+                if len(timetables) > 1:
+                    entry["timetables"] = timetables
 
     output_data = {"last_updated": now_str, "data": serializable}
     if start_str and end_str:
@@ -581,10 +623,17 @@ def format_telegram_report(start_str, end_str, total_found, train_dates, new_ite
 
         for train_no in sorted_train_nos:
             info = data_dict[train_no]
-            dates_str = fmt_dates(info["dates"])
-            route = info["route"]
+            # 起訖時間不同的日期分行列出
+            all_times = {**info.get("run_times", {}), **info.get("date_times", {})}
+            by_route = {}
+            for d in sorted(info["dates"]):
+                route = all_times.get(d[:10], {}).get("route", info["route"])
+                by_route.setdefault(route, []).append(d)
 
-            line = f"• *{train_no}次* ({route})：{dates_str}\n"
+            line = "".join(
+                f"• *{train_no}次* ({route})：{fmt_dates(ds)}\n"
+                for route, ds in by_route.items()
+            )
 
             if len(current_msg) + len(line) > 3800:
                 messages.append(current_msg)
@@ -822,14 +871,15 @@ def run():
                 total_found += 1
                 dir_key = "shun" if train_num % 2 == 0 else "ni"
 
+                start_part = f"{start_station} {start_time}" if start_time else start_station
+                end_part = f"{end_station} {end_time}" if end_time else end_station
+                route_str = (
+                    f"{start_part} -> {end_part}"
+                    if start_station and end_station
+                    else "未知區間"
+                )
+
                 if train_no not in train_dates[dir_key]:
-                    start_part = f"{start_station} {start_time}" if start_time else start_station
-                    end_part = f"{end_station} {end_time}" if end_time else end_station
-                    route_str = (
-                        f"{start_part} -> {end_part}"
-                        if start_station and end_station
-                        else "未知區間"
-                    )
                     train_dates[dir_key][train_no] = {
                         "type": train_type,
                         "note": note,
@@ -848,15 +898,17 @@ def run():
                     types_list.append(train_type)
                     cur["type"] = " / ".join(types_list)
 
-                tn = cur.setdefault("type_notes", {})
-                if train_type and train_type not in tn:
-                    tn[train_type] = note
+                cur.setdefault("date_notes", {})[item_date_str] = note
+                timetable = {"route": route_str, "stops": stops}
+                cur.setdefault("date_times", {})[item_date_str] = timetable
 
                 dt_map = cur.setdefault("date_types", {})
                 dt_map.setdefault(item_date_str, train_type)
                 for rd in run_dates:
                     if start_str <= rd <= end_str:
                         dt_map.setdefault(rd, train_type)
+                        cur.setdefault("run_notes", {}).setdefault(rd, note)
+                        cur.setdefault("run_times", {}).setdefault(rd, timetable)
                         cur["dates"].add(f"{rd}{status_sign}")
 
         prev_has_trains = (
