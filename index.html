@@ -559,6 +559,44 @@
 
     .tt-date { grid-column: 1 / -1; font-size: 0.76rem; font-weight: 800; color: var(--text-muted); margin-top: 4px; }
 
+    /* 多組時刻：Material Design 3 Expressive 分段群組容器 */
+    .stops-groups {
+      display: flex; flex-direction: column; gap: 6px;
+      width: 100%; min-width: 0;
+    }
+    .tt-group {
+      background: var(--input-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px;
+      transition: background 0.3s var(--spring-smooth), border-color 0.3s var(--spring-smooth);
+    }
+    .tt-group:first-child { border-top-left-radius: 18px; border-top-right-radius: 18px; }
+    .tt-group:last-child { border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; }
+    .tt-group-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap;
+      margin-bottom: 8px; padding-bottom: 7px;
+      border-bottom: 1px dashed var(--border-color);
+    }
+    .tt-group-header .tt-date {
+      margin-top: 0; color: var(--text-main); font-size: 0.78rem;
+    }
+    .tt-stop-count {
+      font-size: 0.72rem; font-weight: 800; white-space: nowrap;
+      color: var(--accent-on-container); background: var(--accent-container);
+      padding: 2px 9px; border-radius: 999px;
+    }
+    .tt-group .stop-item {
+      background: var(--card-bg);
+      border-color: var(--border-color);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .tt-group .stop-item:hover {
+        background: var(--surface-highest);
+      }
+    }
+
     .stops-wrapper { flex: 1; min-width: 0; }
     .stops-grid { display: grid; grid-template-columns: repeat(4, max-content); gap: 8px; }
     .stop-item {
@@ -661,17 +699,35 @@
         padding-top: 6px;
         pointer-events: auto;
       }
-      .stops-grid {
+      .stops-wrapper > .stops-grid,
+      .stops-wrapper > .stops-groups {
         overflow: hidden;
         min-height: 0;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 6px;
         width: 100%;
         min-width: 0;
         transform: translateY(-6px);
         transition: transform 0.34s var(--spring-smooth);
       }
-      .stops-wrapper.active .stops-grid { transform: translateY(0); }
+      .stops-wrapper.active > .stops-grid,
+      .stops-wrapper.active > .stops-groups {
+        transform: translateY(0);
+      }
+      .stops-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        width: 100%;
+        min-width: 0;
+      }
+      .tt-group {
+        padding: 10px 8px;
+      }
+      .tt-group-header {
+        margin-bottom: 6px;
+        padding-bottom: 6px;
+      }
+      .tt-group-header .tt-date {
+        font-size: 0.74rem;
+      }
       .stop-item {
         min-width: 0;
         padding: 6px 8px;
@@ -690,6 +746,7 @@
       .update-time { font-size: 0.72rem; }
       .train-card { padding: 14px 12px; }
       .stops-grid { gap: 5px; }
+      .tt-group { padding: 8px 6px; }
       .stop-item { padding: 6px 6px; border-radius: 8px; gap: 2px; }
       .station-name { font-size: 0.72rem; letter-spacing: -0.02em; }
       .time-info { font-size: 0.67rem; letter-spacing: -0.04em; }
@@ -1588,15 +1645,27 @@
       }).join('');
     }
 
-    // 同一車次有不同備註時，逐一列出並標示適用日期（日期近的在上）
+    // 同一車次有不同備註時，先整併敘述相同的項目；若全部一致則合併顯示且不列具體日期
     function buildNoteHTML(train) {
       const valid = new Set(train.cleanDates);
-      const groups = (train.notes || [])
-        .map(g => ({ note: g.note, dates: (g.dates || []).filter(d => valid.has(d)).sort() }))
-        .filter(g => g.dates.length)
+      const mergedMap = new Map();
+      (train.notes || []).forEach(g => {
+        const dates = (g.dates || []).filter(d => valid.has(d));
+        if (!dates.length) return;
+        const text = String(g.note == null ? '' : g.note).trim();
+        if (!mergedMap.has(text)) {
+          mergedMap.set(text, { note: text, dateSet: new Set() });
+        }
+        const entry = mergedMap.get(text);
+        dates.forEach(d => entry.dateSet.add(d));
+      });
+
+      const groups = Array.from(mergedMap.values())
+        .map(g => ({ note: g.note, dates: Array.from(g.dateSet).sort() }))
         .sort((a, b) => a.dates[0].localeCompare(b.dates[0]));
+
       if (groups.length < 2) {
-        const note = groups.length ? groups[0].note : train.note;
+        const note = groups.length ? groups[0].note : String(train.note == null ? '' : train.note).trim();
         return note ? `<div class="train-note">備註：${escapeHtml(note)}</div>` : '';
       }
       return groups.map(g =>
@@ -1675,7 +1744,6 @@
           ? `共 ${entryCount} 班，${trainNoSet.size} 個車次`
           : '';
       }
-
       if (json.start_date && json.end_date) {
         rangeContainer.textContent = `統計區間：${json.start_date} ～ ${json.end_date}`;
       } else if (allDatesSet.size > 0) {
@@ -1838,17 +1906,31 @@
         const totalStops = timetables[0].stops || [];
         const dateLabel = g => multi ? `<div class="tt-date">${formatDatesWithYear(g.dates, {})}</div>` : '';
 
-        const stopsHTML = timetables.map(g => {
-          const list = g.stops || [];
-          return dateLabel(g) + list.map((st, idx) => {
-            let timeText = '';
-            if (idx === 0) timeText = `${st.departure || st.arrival}開`;
-            else if (idx === list.length - 1) timeText = `${st.arrival || st.departure}到`;
-            else if (st.arrival === st.departure) timeText = `${st.departure}開`;
-            else timeText = `${st.arrival}到→${st.departure}開`;
-            return `<div class="stop-item"><span class="station-name">${escapeHtml(st.station)}</span><span class="time-info" style="color: var(--accent-color); font-weight: 600;">${escapeHtml(timeText)}</span></div>`;
-          }).join('');
+        const renderStopsItems = (list) => list.map((st, idx) => {
+          let timeText = '';
+          if (idx === 0) timeText = `${st.departure || st.arrival}開`;
+          else if (idx === list.length - 1) timeText = `${st.arrival || st.departure}到`;
+          else if (st.arrival === st.departure) timeText = `${st.departure}開`;
+          else timeText = `${st.arrival}到→${st.departure}開`;
+          return `<div class="stop-item"><span class="station-name">${escapeHtml(st.station)}</span><span class="time-info" style="color: var(--accent-color); font-weight: 600;">${escapeHtml(timeText)}</span></div>`;
         }).join('');
+
+        const stopsContentHTML = multi
+          ? `<div class="stops-groups">${timetables.map(g => {
+              const list = g.stops || [];
+              const itemsHTML = list.length
+                ? renderStopsItems(list)
+                : '<div style="color:var(--text-hint);">無詳細停靠站資料</div>';
+              return `
+                <div class="tt-group">
+                  <div class="tt-group-header">
+                    <div class="tt-date">${formatDatesWithYear(g.dates, {})}</div>
+                    <span class="tt-stop-count">${list.length} 站</span>
+                  </div>
+                  <div class="stops-grid">${itemsHTML}</div>
+                </div>`;
+            }).join('')}</div>`
+          : `<div class="stops-grid">${renderStopsItems(totalStops) || '<div style="color:var(--text-hint);">無詳細停靠站資料</div>'}</div>`;
 
         const routeHTML = timetables.map(g =>
           `${dateLabel(g)}<div class="route-row"><div class="train-route">${escapeHtml(g.route)}</div>${buildMatchChipsHTML({ key: train.key, stops: g.stops }, keywords, nextShownChips)}</div>`
@@ -1868,7 +1950,7 @@
             ${noteHTML}
           </div>
           <button type="button" class="toggle-btn" aria-expanded="false" aria-controls="${wrapperId}" onclick="toggleStops('${wrapperId}', this)"><span>查看詳細停靠站 (${toggleLabel})</span><span class="icon" aria-hidden="true">▼</span></button>
-          <div id="${wrapperId}" class="stops-wrapper"><div class="stops-grid">${stopsHTML || '<div style="color:var(--text-hint);">無詳細停靠站資料</div>'}</div></div>
+          <div id="${wrapperId}" class="stops-wrapper">${stopsContentHTML}</div>
         `;
         frag.appendChild(card);
       });
