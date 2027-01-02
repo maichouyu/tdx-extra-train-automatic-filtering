@@ -348,11 +348,18 @@ def parse_train_data(data, date_str):
 # 狀態存取、比對與 Telegram 通知函式
 # ==========================================
 def save_http_cache(cache_data):
-    """儲存 HTTP 快取至檔案，供 Cloudflare KV 上傳使用"""
+    """儲存 HTTP 快取至檔案，供 Cloudflare KV 上傳使用。
+    保留舊快取中的過去日期，本次有抓的日期以新資料覆蓋。"""
+    history = {}
+    if os.path.exists(CACHE_FILE):
+        # 舊檔讀不了就讓程式中止，避免把歷史紀錄蓋掉
+        with open(CACHE_FILE, "r", encoding="utf-8") as f:
+            history = json.load(f)
+    history.update(cache_data)
     try:
         with open(CACHE_FILE, "w", encoding="utf-8") as f:
-            json.dump(cache_data, f, ensure_ascii=False, indent=2)
-        print(f"[System] 已儲存 {CACHE_FILE}，準備上傳 Cloudflare KV")
+            json.dump(dict(sorted(history.items())), f, ensure_ascii=False, indent=2)
+        print(f"[System] 已儲存 {CACHE_FILE}（累積 {len(history)} 天），準備上傳 Cloudflare KV")
     except Exception as e:
         print(f"[!] 儲存 {CACHE_FILE} 失敗: {e}")
 
@@ -624,6 +631,7 @@ def http_get(url):
 def post_query(page_name, action, data, parse, label):
     """取得 CSRF token 後送出查詢；失敗自動重試"""
     global csrf_token
+    no_form = 0  # 查詢頁沒有查詢表單的次數
     for attempt in range(1, MAX_ATTEMPTS + 1):
         try:
             time.sleep(QUERY_DELAY)
@@ -634,6 +642,12 @@ def post_query(page_name, action, data, parse, label):
                 if not tag:
                     # 印出官網實際回了什麼，方便判斷是被擋還是維護中
                     text = " ".join(page.get_text(" ").split())[:150]
+                    no_form += 1
+                    if no_form >= 2:
+                        # 官網切成精簡版時重試沒用，直接結束（SystemExit 不會被下面的 except 接住）
+                        print(f"[Fatal Error] 連續兩次拿不到查詢表單（HTTP {res.status_code}）：{text}")
+                        print("[Fatal Error] 保留舊資料，等下一次排程再執行")
+                        sys.exit(1)
                     raise RuntimeError(f"查詢頁異常（HTTP {res.status_code}）：{text}")
                 csrf_token = tag["value"]
             r = session.post(TIP_URL + action, timeout=60, data={"_csrf": csrf_token, **data})
