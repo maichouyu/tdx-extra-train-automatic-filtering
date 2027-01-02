@@ -559,28 +559,54 @@
 
     .tt-date { grid-column: 1 / -1; font-size: 0.76rem; font-weight: 800; color: var(--text-muted); margin-top: 4px; }
 
-    /* 多組時刻：Material Design 3 Expressive 分段群組容器 */
-    .stops-groups {
+    /* 多組時刻／起訖區間／備註：Material Design 3 Expressive 分段群組容器 */
+    .stops-groups,
+    .route-groups,
+    .note-groups {
       display: flex; flex-direction: column; gap: 6px;
       width: 100%; min-width: 0;
     }
-    .tt-group {
+    .route-groups,
+    .note-groups { margin-top: 2px; }
+    .tt-group,
+    .route-group,
+    .note-group {
       background: var(--input-bg);
       border: 1px solid var(--border-color);
       border-radius: 8px;
       padding: 12px;
       transition: background 0.3s var(--spring-smooth), border-color 0.3s var(--spring-smooth);
     }
-    .tt-group:first-child { border-top-left-radius: 18px; border-top-right-radius: 18px; }
-    .tt-group:last-child { border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; }
+    .route-group,
+    .note-group { padding: 9px 11px; }
+    .tt-group:first-child,
+    .route-group:first-child,
+    .note-group:first-child { border-top-left-radius: 18px; border-top-right-radius: 18px; }
+    .tt-group:last-child,
+    .route-group:last-child,
+    .note-group:last-child { border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; }
     .tt-group-header {
       display: flex; align-items: center; justify-content: space-between;
       gap: 8px; flex-wrap: wrap;
       margin-bottom: 8px; padding-bottom: 7px;
       border-bottom: 1px dashed var(--border-color);
     }
+    .route-group .tt-group-header,
+    .note-group .tt-group-header {
+      margin-bottom: 6px; padding-bottom: 6px;
+    }
     .tt-group-header .tt-date {
       margin-top: 0; color: var(--text-main); font-size: 0.78rem;
+      line-height: 1.4; word-break: break-word;
+    }
+    .route-group .tt-group-header .tt-date,
+    .note-group .tt-group-header .tt-date {
+      font-size: 0.75rem;
+    }
+    .route-group .route-row { margin-top: 0; }
+    .note-group .train-note {
+      margin-top: 0;
+      border-radius: 10px;
     }
     .tt-stop-count {
       font-size: 0.72rem; font-weight: 800; white-space: nowrap;
@@ -1668,9 +1694,12 @@
         const note = groups.length ? groups[0].note : String(train.note == null ? '' : train.note).trim();
         return note ? `<div class="train-note">備註：${escapeHtml(note)}</div>` : '';
       }
-      return groups.map(g =>
-        `<div class="train-note"><div class="train-note-date">${formatDatesWithYear(g.dates, {})}</div>備註：${escapeHtml(g.note || '無')}</div>`
-      ).join('');
+      return `<div class="note-groups">${groups.map(g =>
+        `<div class="note-group">` +
+          `<div class="tt-group-header"><div class="tt-date">${formatDatesWithYear(g.dates, {})}</div></div>` +
+          `<div class="train-note">備註：${escapeHtml(g.note || '無')}</div>` +
+        `</div>`
+      ).join('')}</div>`;
     }
 
     // 同一車次的時刻表：有多組時依適用日期分開（日期近的在前）
@@ -1904,7 +1933,6 @@
         const timetables = getTimetables(train);
         const multi = timetables.length > 1;
         const totalStops = timetables[0].stops || [];
-        const dateLabel = g => multi ? `<div class="tt-date">${formatDatesWithYear(g.dates, {})}</div>` : '';
 
         const renderStopsItems = (list) => list.map((st, idx) => {
           let timeText = '';
@@ -1932,9 +1960,16 @@
             }).join('')}</div>`
           : `<div class="stops-grid">${renderStopsItems(totalStops) || '<div style="color:var(--text-hint);">無詳細停靠站資料</div>'}</div>`;
 
-        const routeHTML = timetables.map(g =>
-          `${dateLabel(g)}<div class="route-row"><div class="train-route">${escapeHtml(g.route)}</div>${buildMatchChipsHTML({ key: train.key, stops: g.stops }, keywords, nextShownChips)}</div>`
-        ).join('');
+        const routeHTML = multi
+          ? `<div class="route-groups">${timetables.map(g =>
+              `<div class="route-group">` +
+                `<div class="tt-group-header"><div class="tt-date">${formatDatesWithYear(g.dates, {})}</div></div>` +
+                `<div class="route-row"><div class="train-route">${escapeHtml(g.route)}</div>${buildMatchChipsHTML({ key: train.key, stops: g.stops }, keywords, nextShownChips)}</div>` +
+              `</div>`
+            ).join('')}</div>`
+          : timetables.map(g =>
+              `<div class="route-row"><div class="train-route">${escapeHtml(g.route)}</div>${buildMatchChipsHTML({ key: train.key, stops: g.stops }, keywords, nextShownChips)}</div>`
+            ).join('');
         const toggleLabel = multi ? `${timetables.length} 組時刻` : `${totalStops.length} 站`;
 
         const lineBadge = train.line_type ? `<span class="line-type-badge">${escapeHtml(train.line_type)}</span>` : '';
